@@ -61,6 +61,7 @@ button.go{background:var(--sun);color:#3b2a00}
 <p class="e">I'm <b>Primo</b>, a robot who loves numbers. Some numbers are so stubborn they only divide by 1 and themselves. They're called <b>prime numbers</b>. Let's hunt them together!</p>
 <p class="e" style="background:#ffffff26;border-radius:16px;padding:10px 14px"><b>The story:</b> Primo's ship crashed on <b>Number Island</b>! To get home he needs <b>11 prime crystals</b> hidden at 11 stations. Every station you win brings back a crystal 💎. The last station holds the big boss: the Number Maze!</p>
 <div class="map" id="map"></div>
+<a href="island.html" style="display:flex;align-items:center;gap:12px;margin-top:14px;background:#2fbf71;color:#fff;text-decoration:none;border-radius:20px;padding:12px 16px;box-shadow:0 6px 0 #0002;font-weight:800;font-size:20px"><span style="font-size:34px">🗺️</span><span><span class="a">وضع الاستكشاف: تجوّل في جزيرة الأعداد! اجمع الجواهر الأولية، افتح الصناديق، واهزم الوحوش المركّبة.</span><span class="e">Explore mode: walk around Prime Island! Collect prime gems, open chests and zap composite monsters.</span></span></a>
 </div>
 <svg id="robot" viewBox="0 0 220 240" aria-label="Primo the robot">
 <ellipse cx="110" cy="230" rx="70" ry="8" fill="#0003"/>
@@ -226,7 +227,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 let ST={};try{ST=JSON.parse(localStorage.getItem('kidstars'))||{}}catch{}
 const LV=[['L1','مكعبات','Blocks'],['L2','الغربال','Sieve'],['L3','الفقاعات','Bubbles'],['L4','سر 6','Secret of 6'],['L5','التوائم','Twins'],['L6','جولدباخ','Goldbach'],['L7','الخزنة','Safe'],['L8','الحلزون','Spiral'],['L9','السباق','Race'],['L10','الشجرة','Tree'],['L11','المتاهة','Maze']];
 let BD={};try{BD=JSON.parse(localStorage.getItem('kidbadges'))||{}}catch{}
-const BADGES=[['first','🥉','أول بلورة','First crystal'],['speed','⚡','النجم السريع','Speed star'],['tree','🌳','بستاني العوامل','Tree master'],['maze','🗝️','بطل المتاهة','Maze hero'],['all','🏆','منقذ الجزيرة','Island saviour']];
+const BADGES=[['first','🥉','أول بلورة','First crystal'],['speed','⚡','النجم السريع','Speed star'],['tree','🌳','بستاني العوامل','Tree master'],['maze','🗝️','بطل المتاهة','Maze hero'],['all','🏆','منقذ الجزيرة','Island saviour'],['island','🗺️','مستكشف الجزيرة','Island explorer']];
 function badge(k){if(BD[k])return;BD[k]=1;try{localStorage.setItem('kidbadges',JSON.stringify(BD))}catch{}cert()}
 function star(l,n){const was=ST[l]||0;ST[l]=Math.max(was,Math.min(3,n));if(n>0&&!was){confetti();badge('first')}if(LV.every(([id])=>ST[id]))badge('all');try{localStorage.setItem('kidstars',JSON.stringify(ST))}catch{}stars()}
 function stars(){const s=Object.values(ST).reduce((a,b)=>a+b,0),c=LV.filter(([id])=>ST[id]).length;$('stars').textContent='💎 '+c+'/11 · ★ '+s+'/33';

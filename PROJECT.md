@@ -37,3 +37,9 @@ python tests/audit.py http://localhost:8000   # page audit (needs playwright)
 ```
 
 Research claims on recent results (Riemann hypothesis proof announcement, 2026 prime-gap preprints, record primes) were checked against primary sources on 29 December 2026; see the references in the article.
+
+## Evidence log (new ideas)
+
+| Date | Idea | Evidence | Verdict |
+|---|---|---|---|
+| 2026-12-29 | 2D island explore mode with enemies (`island.html`) | Meta-analyses: digital game-based STEM learning shows a moderate effect (ES 0.667, 33 studies, Wang et al. 2022), but for children with maths difficulties videogames added nothing over digital drill (Benavides-Varela et al. 2020). So the maths must sit inside the core loop, not beside it: every pickup is a prime/not-prime decision and every enemy is beaten by its smallest prime factor. Scripted playthrough: 0 errors, movement by keys and touch pad, trap, chest, 10 gems open the gate, monster quiz, win, all pass; ship reachable from the start (map search). | **Test**: with one child, 10 minutes. Pass mark: starts a second island unprompted, and gets at least 8 of 10 in the Race station afterwards. |

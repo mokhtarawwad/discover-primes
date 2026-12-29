@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="en">
+<head>
+<meta charset="utf-8">
+<title>Prime Island explorer</title>
+<meta name="claude:search" content="A bilingual English and Arabic top-down 2D exploration game for children. Primo the robot walks around an island with grass, trees, a river and a beach, collecting gems with prime numbers, avoiding composite traps, opening treasure chests with facts, and zapping wandering composite monsters by choosing their smallest prime factor. Ten prime gems open the gate to the ship. Arrow keys or an on-screen pad.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d2a44;--sun:#ffd23f;--coral:#ff5d73;--sea:#1b6fd6;--grass:#2fbf71}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#123047;color:#fff;font:17px/1.45 "Baloo Bhaijaan 2",Tahoma,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+html:not(.en) .e,html.en .a{display:none!important}
+button{font:inherit;color:var(--ink);border:0;border-radius:14px;min-height:46px;min-width:46px;padding:0 14px;font-weight:700;background:#fff;box-shadow:0 4px 0 #0003;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#app{display:flex;flex-direction:column;height:100%}
+.hud{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#0b2233;flex-wrap:wrap}
+.hud b{font-size:16px}.hud .sp{flex:1}
+.chip{background:#ffffff1a;border-radius:20px;padding:2px 12px;font-weight:700;white-space:nowrap;direction:ltr}
+#stage{flex:1;position:relative;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pad{position:absolute;bottom:14px;inset-inline-start:14px;display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:4px;opacity:.9}
+.pad button{min-width:0;padding:0;font-size:24px;border-radius:16px;background:#ffffffd9}
+.pad .u{grid-column:2}.pad .l{grid-row:2;grid-column:1}.pad .r{grid-row:2;grid-column:3}.pad .d{grid-row:3;grid-column:2}
+#tip{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#0b2233e6;border-radius:14px;padding:6px 14px;max-width:min(560px,92%);text-align:center;font-weight:700}
+.modal{position:absolute;inset:0;background:#0009;display:grid;place-items:center;padding:16px}.modal[hidden]{display:none}
+.card{background:#fff;color:var(--ink);border-radius:24px;padding:20px;max-width:440px;width:100%;text-align:center;box-shadow:0 10px 0 #0003}
+.card h2{margin:0 0 6px;font-size:28px;line-height:1.15}.card p{margin:0 0 12px}
+.big{font-size:52px;font-weight:800;color:#8a5cff;direction:ltr}
+.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.opts button{min-width:76px;font-size:24px;background:#e9f6ff}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="hud"><b><span class="a">جزيرة الأعداد</span><span class="e">Prime Island</span></b>
+<span class="chip" id="hp">❤️❤️❤️</span><span class="chip" id="gm">💎 0/10</span><span class="chip" id="ds">📜 0/5</span><span class="chip" id="zp">⚡ 0</span>
+<span class="sp"></span><a href="kids.html" style="color:#ffd23f;font-weight:700"><span class="a">← المحطات</span><span class="e">← Stations</span></a><button id="lang" style="min-height:38px">العربية</button></div>
+<div id="stage"><canvas id="c" aria-label="Island map"></canvas>
+<div id="tip" aria-live="polite"></div>
+<div class="pad" aria-label="Move"><button class="u" data-k="u" aria-label="up">▲</button><button class="l" data-k="l" aria-label="left">◀</button><button class="r" data-k="r" aria-label="right">▶</button><button class="d" data-k="d" aria-label="down">▼</button></div>
+<div class="modal" id="mod" hidden><div class="card" id="card"></div></div>
+</div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),L=()=>document.documentElement.classList.contains('en'),t=(a,e)=>L()?e:a;
+const isP=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const fa=n=>{const a=[];for(let p=2;p*p<=n;p++)while(n%p===0){a.push(p);n/=p}if(n>1)a.push(n);return a};
+const PR=[];for(let n=2;n<100;n++)if(isP(n))PR.push(n);const CO=[];for(let n=4;n<100;n++)if(!isP(n))CO.push(n);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+// the island: W water, S sand, G grass, T tree, F flowers, R river, B bridge, X fence (gate), D dock, A apple tree
+const MAP=[
+'WWWWWWWWWWWWWWWWWWWWWWWWWW',
+'WWSSSSSSSSWWWWWWSSSSSSSSWW',
+'WSSGGGGGGSSSSSSSSGGGGGGSSW',
+'WSGGTTGGGGGFGGGGGGTGGGGGSW',
+'WSGGTGGGFGGGGTTGGGGGGAGGSW',
+'WSGGGGGGGGGGGTGGGGFGGGGGSW',
+'WSGFGGRRRRRRBRRRRRRGGGTGSW',
+'WSGGGGRGGGGGGGGGGGRGGGGGSW',
+'WSGTGGRGGTGGFGGTGGRGGFGGSW',
+'WSGTGGBGGGGGGGGGGGBGGGGGSW',
+'WSGGGGRGGGAGGGGGFGRGGTTGSW',
+'WSGGFGRGGGGGTGGGGGRGGGGGSW',
+'WSGGGGRRRRRRBRRRRRRGGXXXSW',
+'WSGTGGGGGGGGGGGFGGGGGXDDSW',
+'WSGGGGFGGTGGGGGGGGGGGXDDSW',
+'WSSGGGGGGGGGTGGGGAGGGXDDSW',
+'WWSSSSSSSSSSSSSSSSSSSSSSWW',
+'WWWWWWWWWWWWWWWWWWWWWWWWWW'];
+const MW=MAP[0].length,MH=MAP.length,T=44;
+const tile=(x,y)=>MAP[y]&&MAP[y][x]||'W';
+let gateOpen=false;
+const solid=(x,y)=>{const c=tile(x,y);return c==='W'||c==='T'||c==='A'||c==='R'||(c==='X'&&!gateOpen)};
+const FACTS=[['2 هو العدد الأولي الزوجي الوحيد في الكون كله!','2 is the only even prime in the whole universe!'],
+['الأعداد الأولية لا تنتهي أبداً. أثبت ذلك إقليدس قبل أكثر من 2000 سنة.','Primes never run out. Euclid proved it over 2,000 years ago.'],
+['حشرات السيكادا تخرج كل 13 أو 17 سنة، وكلاهما عدد أولي.','Cicadas come out every 13 or 17 years, and both are prime.'],
+['أكبر عدد أولي معروف فيه 41,024,320 رقماً!','The biggest known prime has 41,024,320 digits!'],
+['كل عدد أولي بعد 3 يجلس بجوار مضاعف للرقم 6.','Every prime after 3 sits right next to a multiple of 6.']];
+let S;
+function free(){for(;;){const x=1+Math.floor(Math.random()*(MW-2)),y=1+Math.floor(Math.random()*(MH-2));const c=tile(x,y);if((c==='G'||c==='F'||c==='S')&&!(x>18&&y>10))return{x,y}}}
+function newGame(){gateOpen=false;S={p:{x:3.5,y:3.5,f:1},hp:3,gems:0,disc:0,zap:0,inv:0,items:[],mon:[],over:false,won:false};
+  const used=new Set(),put=(o)=>{let q;do q=free();while(used.has(q.x+','+q.y)||(Math.abs(q.x-3)+Math.abs(q.y-3)<4));used.add(q.x+','+q.y);o.x=q.x+.5;o.y=q.y+.5;S.items.push(o)};
+  for(let i=0;i<16;i++)put({k:'gem',n:rnd(PR)});for(let i=0;i<9;i++)put({k:'gem',n:rnd(CO.filter(n=>n%2))});
+  FACTS.forEach((f,i)=>put({k:'chest',i}));for(let i=0;i<3;i++)put({k:'apple'});
+  for(let i=0;i<6;i++){let q;do q=free();while(Math.abs(q.x-3)+Math.abs(q.y-3)<7);S.mon.push({x:q.x+.5,y:q.y+.5,n:rnd(CO.filter(n=>n>9)),vx:0,vy:0,tm:0,hit:0})}
+  tip(t('اجمع 10 جواهر عليها أعداد أولية لتفتح بوابة السفينة. احذر الجواهر المزيفة والوحوش المركّبة!','Collect 10 gems with prime numbers to open the ship gate. Watch out for fake gems and composite monsters!'));hud()}
+function hud(){$('hp').textContent='❤️'.repeat(Math.max(0,S.hp))+'🤍'.repeat(Math.max(0,3-S.hp));$('gm').textContent=`💎 ${S.gems}/10`;$('ds').textContent=`📜 ${S.disc}/5`;$('zp').textContent=`⚡ ${S.zap}`}
+let tipT=0;function tip(s){$('tip').innerHTML=s;$('tip').style.opacity=1;clearTimeout(tipT);tipT=setTimeout(()=>$('tip').style.opacity=.0,4200)}
+const keys={};let paused=false;
+function modal(html){paused=true;$('card').innerHTML=html;$('mod').hidden=false;const b=$('card').querySelector('button');b&&b.focus()}
+function close(){$('mod').hidden=true;paused=false}
+function hurt(why){if(S.inv>0)return;S.hp--;S.inv=1.6;hud();tip(why);if(S.hp<=0){S.over=true;modal(`<h2>${t('أوه! نفدت القلوب','Oh no! Out of hearts')}</h2><p>${t('لا بأس، العلماء يخطئون كثيراً قبل أن يكتشفوا. حاول مرة أخرى!','That\'s okay: scientists get it wrong many times before they discover. Try again!')}</p><button id="again" class="go" style="background:var(--sun)">${t('العب من جديد','Play again')}</button>`);$('again').onclick=()=>{close();newGame()}}}
+function zapQuiz(m){const sp=fa(m.n)[0],opts=new Set([sp]);while(opts.size<3)opts.add(rnd(PR.filter(p=>p<20)));const list=[...opts].sort((a,b)=>a-b);
+  modal(`<h2>${t('وحش مركّب!','A composite monster!')}</h2><div class="big">${m.n}</div><p>${t('اهزمه: اختر <b>أصغر عدد أولي</b> يقسمه.','Defeat it: pick the <b>smallest prime</b> that divides it.')}</p><div class="opts">${list.map(p=>`<button data-z="${p}">${p}</button>`).join('')}</div>`);
+  $('card').querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const p=+b.dataset.z;close();
+    if(p===sp){S.mon.splice(S.mon.indexOf(m),1);S.zap++;burst(m.x,m.y,'#ffd23f');hud();tip(t(`⚡ صح! ${m.n} = ${fa(m.n).join(' × ')}. اختفى الوحش!`,`⚡ Right! ${m.n} = ${fa(m.n).join(' × ')}. The monster vanished!`))}
+    else{m.x+=Math.sign(m.x-S.p.x)*1.5;m.y+=Math.sign(m.y-S.p.y)*1.5;hurt(t(`${p} لا يقسم ${m.n}${m.n%p?'':' أو ليس الأصغر'}. أصغر قاسم أولي هو ${sp}.`,`${p} isn't the smallest prime factor of ${m.n}. It's ${sp}.`))}})}
+const parts=[];function burst(x,y,c){for(let i=0;i<18;i++)parts.push({x,y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,l:.8,c})}
+function touch(){for(const it of [...S.items]){if(Math.hypot(it.x-S.p.x,it.y-S.p.y)>.6)continue;S.items.splice(S.items.indexOf(it),1);
+    if(it.k==='gem'){if(isP(it.n)){S.gems++;burst(it.x,it.y,'#5ef0a6');tip(t(`💎 ${it.n} أولي! (${S.gems}/10)`,`💎 ${it.n} is prime! (${S.gems}/10)`));if(S.gems===10){gateOpen=true;tip(t('🔓 انفتحت البوابة! اذهب إلى السفينة في الزاوية.','🔓 The gate is open! Head to the ship in the corner.'))}}
+      else hurt(t(`💥 فخ! ${it.n} = ${fa(it.n).join(' × ')}، ليس أولياً.`,`💥 A trap! ${it.n} = ${fa(it.n).join(' × ')}, not prime.`))}
+    else if(it.k==='chest'){S.disc++;const f=FACTS[it.i];modal(`<h2>📜 ${t('اكتشاف!','Discovery!')}</h2><p style="font-size:20px">${t(f[0],f[1])}</p><button id="ok" style="background:var(--sun)">${t('رائع!','Cool!')}</button>`);$('ok').onclick=close}
+    else if(it.k==='apple'){S.hp=Math.min(3,S.hp+1);tip(t('🍎 تفاحة! استعدت قلباً.','🍎 An apple! You got a heart back.'))}hud()}
+  if(tile(Math.floor(S.p.x),Math.floor(S.p.y))==='D'&&!S.won){S.won=true;win()}}
+function win(){paused=true;let BD={};try{BD=JSON.parse(localStorage.getItem('kidbadges'))||{};BD.island=1;localStorage.setItem('kidbadges',JSON.stringify(BD))}catch{}
+  for(let i=0;i<6;i++)setTimeout(()=>burst(S.p.x+(Math.random()-.5)*3,S.p.y+(Math.random()-.5)*3,['#ffd23f','#ff5d73','#5ef0a6','#7fd4ff'][i%4]),i*150);
+  modal(`<h2>🚀 ${t('بريمو عاد إلى بيته!','Primo is going home!')}</h2><p>${t(`جمعت 10 جواهر أولية، واكتشفت ${S.disc} من 5 أسرار، وهزمت ${S.zap} وحوش. ربحت وسام «مستكشف الجزيرة» 🗺️`,`You collected 10 prime gems, found ${S.disc} of 5 secrets and zapped ${S.zap} monsters. You earned the "Island explorer" badge 🗺️`)}</p><button id="again" style="background:var(--sun)">${t('جزيرة جديدة','New island')}</button>`);$('again').onclick=()=>{close();newGame()}}
+
+// loop
+const cv=$('c'),g=cv.getContext('2d');let W=0,H=0,last=performance.now();
+function size(){const d=devicePixelRatio||1,r=$('stage').getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(size).observe($('stage'));
+function step(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(S&&!paused&&!S.over){
+    let dx=(keys.r?1:0)-(keys.l?1:0),dy=(keys.d?1:0)-(keys.u?1:0);if(dx&&dy){dx*=.7071;dy*=.7071}const sp=4.2*dt;
+    if(dx){const nx=S.p.x+dx*sp,ex=nx+Math.sign(dx)*.32;if(!solid(Math.floor(ex),Math.floor(S.p.y-.25))&&!solid(Math.floor(ex),Math.floor(S.p.y+.25)))S.p.x=nx;S.p.f=dx>0?1:-1}
+    if(dy){const ny=S.p.y+dy*sp,ey=ny+Math.sign(dy)*.32;if(!solid(Math.floor(S.p.x-.25),Math.floor(ey))&&!solid(Math.floor(S.p.x+.25),Math.floor(ey)))S.p.y=ny}
+    S.inv=Math.max(0,S.inv-dt);touch();
+    for(const m of S.mon){const d=Math.hypot(S.p.x-m.x,S.p.y-m.y);m.tm-=dt;
+      if(d<4.5){const s=1.6;m.vx=(S.p.x-m.x)/d*s;m.vy=(S.p.y-m.y)/d*s}else if(m.tm<=0){const a=Math.random()*6.28;m.vx=Math.cos(a)*.9;m.vy=Math.sin(a)*.9;m.tm=1+Math.random()*2}
+      const nx=m.x+m.vx*dt,ny=m.y+m.vy*dt;if(!solid(Math.floor(nx),Math.floor(m.y)))m.x=nx;else m.tm=0;if(!solid(Math.floor(m.x),Math.floor(ny)))m.y=ny;else m.tm=0;
+      if(d<.7&&S.inv<=0&&!paused){zapQuiz(m);break}}}
+  for(const q of parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt}for(let i=parts.length-1;i>=0;i--)if(parts[i].l<=0)parts.splice(i,1);
+  draw(now/1000);requestAnimationFrame(step)}
+const COL={W:'#2b8fd6',S:'#f3dc9a',G:'#7ccf6b',F:'#7ccf6b',T:'#7ccf6b',A:'#7ccf6b',R:'#3aa6ff',B:'#b07a43',X:'#7ccf6b',D:'#c9935a'};
+function draw(tm){if(!S||!W)return;const cx=Math.max(W/2,Math.min(MW*T-W/2,S.p.x*T)),cy=Math.max(H/2,Math.min(MH*T-H/2,S.p.y*T)),ox=W/2-cx,oy=H/2-cy;
+  g.fillStyle='#2b8fd6';g.fillRect(0,0,W,H);
+  const x0=Math.max(0,Math.floor(-ox/T)),y0=Math.max(0,Math.floor(-oy/T)),x1=Math.min(MW,Math.ceil((W-ox)/T)),y1=Math.min(MH,Math.ceil((H-oy)/T));
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const c=tile(x,y),X=ox+x*T,Y=oy+y*T;g.fillStyle=COL[c];g.fillRect(X,Y,T+1,T+1);
+    if(c==='W'||c==='R'){g.strokeStyle='#ffffff55';g.lineWidth=2;g.beginPath();const w=Math.sin(tm*2+x+y)*3;g.moveTo(X+6,Y+18+w);g.quadraticCurveTo(X+22,Y+12+w,X+38,Y+18+w);g.stroke()}
+    if(c==='G'&&(x*7+y*3)%5===0){g.fillStyle='#69bd5a';g.fillRect(X+10,Y+28,3,7);g.fillRect(X+16,Y+24,3,11)}
+    if(c==='F'){for(const[a,b,k]of[[12,14,'#ff5d73'],[30,24,'#ffd23f'],[18,32,'#fff']]){g.fillStyle=k;g.beginPath();g.arc(X+a,Y+b,4,0,7);g.fill()}}
+    if(c==='T'||c==='A'){g.fillStyle='#0002';g.beginPath();g.ellipse(X+22,Y+36,16,6,0,0,7);g.fill();g.fillStyle='#8b5a2b';g.fillRect(X+18,Y+22,8,14);g.fillStyle='#2f9e57';g.beginPath();g.arc(X+22,Y+18,16,0,7);g.fill();g.fillStyle='#3fb86a';g.beginPath();g.arc(X+17,Y+13,8,0,7);g.fill();
+      if(c==='A'){g.fillStyle='#ff4d4d';for(const[a,b]of[[14,20],[28,14],[26,26]]){g.beginPath();g.arc(X+a,Y+b,3.5,0,7);g.fill()}}}
+    if(c==='B'){g.fillStyle='#8a5a2e';for(let i=4;i<T;i+=10)g.fillRect(X+i,Y,4,T)}
+    if(c==='X'&&!gateOpen){g.fillStyle='#8b5a2b';for(let i=4;i<T;i+=12)g.fillRect(X+i,Y+6,6,32);g.fillRect(X,Y+14,T,5);g.fillRect(X,Y+28,T,5)}
+    if(c==='D'){g.strokeStyle='#a57441';for(let i=0;i<T;i+=11){g.beginPath();g.moveTo(X,Y+i);g.lineTo(X+T,Y+i);g.stroke()}}}
+  // ship
+  const sx=ox+22.6*T,sy=oy+14*T;g.fillStyle='#fff';g.beginPath();g.moveTo(sx,sy-38);g.lineTo(sx+18,sy+4);g.lineTo(sx-18,sy+4);g.closePath();g.fill();g.fillStyle='#ff5d73';g.beginPath();g.arc(sx,sy-10,7,0,7);g.fill();g.fillStyle='#ffd23f';g.beginPath();g.moveTo(sx-10,sy+4);g.lineTo(sx,sy+18+Math.sin(tm*12)*4);g.lineTo(sx+10,sy+4);g.fill();
+  g.textAlign='center';g.textBaseline='middle';
+  for(const it of S.items){const X=ox+it.x*T,Y=oy+it.y*T+Math.sin(tm*3+it.x)*2;if(X<-30||Y<-30||X>W+30||Y>H+30)continue;
+    if(it.k==='gem'){g.fillStyle='#0002';g.beginPath();g.ellipse(X,Y+14,11,4,0,0,7);g.fill();g.fillStyle='#8a5cff';g.beginPath();g.moveTo(X,Y-16);g.lineTo(X+15,Y-3);g.lineTo(X,Y+12);g.lineTo(X-15,Y-3);g.closePath();g.fill();g.fillStyle='#b9a2ff';g.beginPath();g.moveTo(X,Y-16);g.lineTo(X+6,Y-3);g.lineTo(X-6,Y-3);g.closePath();g.fill();
+      g.fillStyle='#fff';g.font='800 13px Arial';g.fillText(it.n,X,Y-1)}
+    else if(it.k==='chest'){g.fillStyle='#8b5a2b';g.fillRect(X-14,Y-8,28,20);g.fillStyle='#c98a3c';g.fillRect(X-14,Y-14,28,9);g.fillStyle='#ffd23f';g.fillRect(X-3,Y-6,6,7)}
+    else{g.fillStyle='#ff4d4d';g.beginPath();g.arc(X,Y,8,0,7);g.fill();g.fillStyle='#2f9e57';g.fillRect(X-1,Y-13,3,6)}}
+  for(const m of S.mon){const X=ox+m.x*T,Y=oy+m.y*T,b=Math.sin(tm*6+m.x)*2;g.fillStyle='#0003';g.beginPath();g.ellipse(X,Y+16,14,5,0,0,7);g.fill();
+    g.fillStyle='#5b3fa8';g.beginPath();g.moveTo(X-16,Y+12);g.quadraticCurveTo(X-18,Y-18+b,X,Y-18+b);g.quadraticCurveTo(X+18,Y-18+b,X+16,Y+12);g.closePath();g.fill();
+    g.fillStyle='#fff';g.beginPath();g.arc(X-6,Y-6,5,0,7);g.arc(X+6,Y-6,5,0,7);g.fill();g.fillStyle='#1d2a44';g.beginPath();g.arc(X-6+Math.sign(S.p.x-m.x)*2,Y-6,2.4,0,7);g.arc(X+6+Math.sign(S.p.x-m.x)*2,Y-6,2.4,0,7);g.fill();
+    g.fillStyle='#ffd23f';g.font='800 12px Arial';g.fillText(m.n,X,Y+6)}
+  const P=S.p,X=ox+P.x*T,Y=oy+P.y*T;if(!(S.inv>0&&Math.floor(tm*10)%2)){g.fillStyle='#0003';g.beginPath();g.ellipse(X,Y+17,13,5,0,0,7);g.fill();
+    g.fillStyle='#fff';g.strokeStyle='#1d2a44';g.lineWidth=3;g.beginPath();g.roundRect(X-14,Y-16,28,22,8);g.fill();g.stroke();g.fillStyle='#1d2a44';g.beginPath();g.roundRect(X-10,Y-12,20,12,4);g.fill();
+    g.fillStyle='#5ef0a6';g.beginPath();g.arc(X-4+P.f,Y-6,2.6,0,7);g.arc(X+4+P.f,Y-6,2.6,0,7);g.fill();g.fillStyle='#ff5d73';g.beginPath();g.roundRect(X-11,Y+6,22,10,4);g.fill();g.stroke();
+    g.strokeStyle='#1d2a44';g.beginPath();g.moveTo(X,Y-16);g.lineTo(X,Y-23);g.stroke();g.fillStyle='#ffd23f';g.beginPath();g.arc(X,Y-25,3.5,0,7);g.fill()}
+  for(const q of parts){g.globalAlpha=Math.max(0,q.l);g.fillStyle=q.c;g.beginPath();g.arc(ox+q.x*T,oy+q.y*T,4,0,7);g.fill()}g.globalAlpha=1}
+
+// controls
+const KM={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',W:'u',S:'d',A:'l',D:'r'};
+addEventListener('keydown',e=>{const k=KM[e.key];if(k&&$('mod').hidden){keys[k]=1;e.preventDefault()}});addEventListener('keyup',e=>{const k=KM[e.key];if(k)keys[k]=0});
+document.querySelectorAll('.pad [data-k]').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();keys[k]=1},off=()=>keys[k]=0;b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
+$('lang').onclick=()=>{const en=document.documentElement.classList.toggle('en');document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';document.title=en?'Prime Island explorer':'مستكشف جزيرة الأعداد';try{localStorage.setItem('lang',en?'en':'ar')}catch{}if(S&&!paused)tip(t('اجمع 10 جواهر أولية، وتجنب الفخاخ والوحوش!','Collect 10 prime gems, and avoid traps and monsters!'))};
+try{if(localStorage.getItem('lang')==='ar')$('lang').click()}catch{}
+newGame();requestAnimationFrame(step);
+window.__isl={get S(){return S},keys,solid,tile};
+}
+</script>
+</body>
+</html>
