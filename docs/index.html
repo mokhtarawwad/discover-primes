@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr" class="en">
 <head>
 <meta charset="utf-8">
-<title>اكتشف الأعداد الأولية بنفسك</title>
+<title>Discover the primes yourself</title>
 <meta name="claude:search" content="A bilingual Arabic and English interactive journey through prime numbers. The reader builds dot rectangles, runs a sieve, spins a number spiral, counts primes in the columns of a cylinder, uses the formula 30k + r, counts primes up to one billion in the browser, and tests Goldbach, Legendre, n²+1, Mersenne and twin prime conjectures. It ends with recent results, open problems and why primes matter, with a toy RSA demo. Teal, ivory, red and gold.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
@@ -69,7 +69,7 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.steps span{background:#17575e;border-radius:20px;padding:4px 12px;font-size:14px}
 </style>
 <div id="bar"></div>
-<header class="top"><button id="lang" aria-label="Switch language">English</button>
+<header class="top"><button id="lang" data-x aria-label="Switch language">العربية</button>
 <nav aria-label="Chapters">
 <a href="#c1"><span class="a">ما الأولي</span><span class="e">What is prime</span></a><a href="#c2"><span class="a">الغربال</span><span class="e">Sieve</span></a><a href="#c3"><span class="a">الحلزون</span><span class="e">Spiral</span></a><a href="#c4"><span class="a">الأسطوانة</span><span class="e">Cylinder</span></a><a href="#c5"><span class="a">المعادلة</span><span class="e">Formula</span></a><a href="#c6"><span class="a">حتى مليار</span><span class="e">To a billion</span></a><a href="#c7"><span class="a">السباق</span><span class="e">The race</span></a><a href="#c7b"><span class="a">التوائم</span><span class="e">Twins</span></a><a href="#c8"><span class="a">الحدسيات</span><span class="e">Conjectures</span></a><a href="#c9"><span class="a">معادلة سحرية؟</span><span class="e">Magic formula?</span></a><a href="#c10"><span class="a">لماذا تهم</span><span class="e">Why they matter</span></a><a href="#c11"><span class="a">الجديد</span><span class="e">What's new</span></a><a href="#c12"><span class="a">ما لم يُحل</span><span class="e">Unsolved</span></a><a href="#c13"><span class="a">الخلاصة</span><span class="e">Takeaway</span></a>
 </nav></header>
@@ -452,7 +452,7 @@ function texts(){
 
 function all(){c1(+$('n1').value);c2();c3();c4();c5();c7();c7b();c8();c9();c10();texts();if(!$('o6').textContent)$('o6').innerHTML=t('اختر حداً.','Pick a limit.')}
 addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-try{if(localStorage.getItem('lang')==='en')$('lang').click();else all()}catch{all()}
+try{if(localStorage.getItem('lang')==='ar')$('lang').click();else all()}catch{all()}
 }
 </script>
 </body>

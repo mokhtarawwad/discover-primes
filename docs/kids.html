@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr" class="en">
 <head>
 <meta charset="utf-8">
-<title>مغامرة الأعداد الأولية</title>
+<title>The Prime Number Adventure</title>
 <meta name="claude:search" content="A bilingual Arabic and English game for children about prime numbers. A small robot guide leads eight levels: building rectangles from blocks, a magic sieve to tap away multiples, a timed prime-catching bubble game, a secret of six columns puzzle, finding twin primes, a Goldbach sum puzzle, cracking a secret code by factoring, and a spiral to watch. Stars are collected and a certificate appears at the end. Bright sky blue, sunny yellow, coral and grass green.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
@@ -51,7 +51,7 @@ button.go{background:var(--sun);color:#3b2a00}
 @media(max-width:560px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #robot{width:min(360px,80%);margin:auto;display:block;animation:bob 3s ease-in-out infinite}
 </style>
-<div class="top"><b><span class="a">مغامرة الأعداد الأولية</span><span class="e">The Prime Number Adventure</span></b><span id="stars">★ 0 / 24</span><button id="lang">English</button></div>
+<div class="top"><b><span class="a">مغامرة الأعداد الأولية</span><span class="e">The Prime Number Adventure</span></b><span id="stars">★ 0 / 24</span><button id="lang" data-x>العربية</button></div>
 
 <section class="hero band"><div class="in two"><div>
 <h1><span class="a">أهلاً يا مكتشف!</span><span class="e">Hello, explorer!</span></h1>
@@ -276,7 +276,7 @@ $('nm').oninput=()=>{try{localStorage.setItem('kidname',$('nm').value)}catch{}ce
 
 function all(){stars();L1();L2();L4();L5();L6();L7();cert();if(!$('m3').textContent)say('m3','اضغط «ابدأ»!','Press "Start"!')}
 $('lang').onclick=()=>{const en=document.documentElement.classList.toggle('en');document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';document.title=en?'The Prime Number Adventure':'مغامرة الأعداد الأولية';try{localStorage.setItem('lang',en?'en':'ar')}catch{}all()};
-try{if(localStorage.getItem('lang')==='en')$('lang').click();else all()}catch{all()}
+try{if(localStorage.getItem('lang')==='ar')$('lang').click();else all()}catch{all()}
 }
 </script>
 </body>
