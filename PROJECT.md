@@ -1,0 +1,39 @@
+# Project notes: principles, goals, evidence
+
+How decisions in this project are made, how success is measured, and what has been checked.
+
+## Design principles (durable)
+
+1. **Discover before naming.** Every idea starts as a picture or an experiment; the textbook name comes after the reader has seen the pattern.
+2. **Every claim is checkable.** Numbers come from code in this repository and are re-run by `verify.py`. Open problems are called open; preprints are called unrefereed; nothing is claimed as new mathematics.
+3. **Simple to deep, one idea per step.** Four stops (start, patterns, formula, frontier); each chapter adds exactly one idea.
+4. **Hands on.** Every chapter and every kids' station has a live interaction, not just text.
+5. **Two languages, equal.** English by default, Arabic complete; no string left untranslated in either.
+6. **Works anywhere.** A phone at 360 px, no install, no account, no tracking; libraries only where they do real work (three.js for 3D).
+7. **Children learn by playing.** The kids' page follows game-design basics: a story and a goal (11 crystals), a map of progress, immediate feedback, a gentle difficulty curve ending in a boss, collectibles (stars, crystals, badges) and a celebration on success, while every station stays open to play in any order.
+
+## Goals and how they are measured
+
+| Goal | Measure | Target | Result |
+|---|---|---|---|
+| Correct mathematics | Prime counts to 10ⁿ match the published values (OEIS A006880) | all, to 10⁹ | ✅ 9 of 9, to 1,000,000,000 (`results/results.md`) |
+| Correct code | `is_prime` and the generators against independent trial division, every n | 0 errors to 10⁶ | ✅ 0 errors |
+| Column law | φ(m) red, ω(m) yellow, rest empty | m = 1…1000 | ✅ 1000 of 1000 |
+| Twin families | counts per family to 10⁶ | match computation | ✅ 2,736 / 2,734 / 2,697 + 2 = 8,169 |
+| Interactive coverage | chapters / stations with a live experiment | 100% | ✅ 14 of 14 chapters, 11 of 11 stations |
+| Bilingual | Arabic strings left on the English pages | 0 | ✅ 0 on all four pages (`results/audit.md`) |
+| Mobile | horizontal overflow at 360 px | 0 px | ✅ 0 px on all pages, both languages |
+| Robustness | JavaScript errors on load, 360 and 820 px, both languages | 0 | ✅ 0 |
+| Speed | page load on a local server | < 1 s | ✅ 0.1–0.7 s |
+| Tap targets | controls smaller than 32 px at 360 px | 0 outside number grids | ⚠️ only grid cells of 1–100 boards (sieve, twins, six) fall below; kept for overview, each still tappable |
+
+## Empirical checks (how to re-run)
+
+```bash
+python verify.py                      # mathematics, to one billion (~30 s)
+python conjectures.py                 # conjectures and Chebyshev's race (~2 min)
+python -m http.server -d docs 8000 &  # then:
+python tests/audit.py http://localhost:8000   # page audit (needs playwright)
+```
+
+Research claims on recent results (Riemann hypothesis proof announcement, 2026 prime-gap preprints, record primes) were checked against primary sources on 29 December 2026; see the references in the article.

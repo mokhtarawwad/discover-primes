@@ -288,9 +288,12 @@ The real lesson: mathematics is not memorising results but a way of thinking. **
 
 ## 16. Try it yourself
 
+How this project decides and measures quality: [`PROJECT.md`](PROJECT.md).
+
+
 | Page | What's in it |
 |---|---|
-| [`docs/kids.html`](docs/kids.html) | For children: an 8-level game with Primo the robot, with blocks, a sieve, bubble catching, puzzles, a secret safe, stars and a certificate, in Arabic and English |
+| [`docs/kids.html`](docs/kids.html) | For children: an 11-station island quest with Primo the robot: blocks, a sieve, bubble catching, puzzles, a speed race, factor trees, a boss maze, crystals, badges and a certificate, in Arabic and English |
 | [`docs/index.html`](docs/index.html) | The whole journey in Arabic and English, a live experiment in every chapter, every conjecture testable, and a count to a billion in the browser |
 | [`docs/spiral.html`](docs/spiral.html) | Spiral to one million; 3D cone, cylinder and landscape; sequence colouring; lines between primes; column counts; comparing turn lengths 1–1000 (Arabic interface) |
 | [`docs/lesson.html`](docs/lesson.html) | A 13-part lesson: rectangles, factorisation, sieve, Euclid, 6n ± 1, Fermat, Goldbach, Riemann, quiz (Arabic) |
