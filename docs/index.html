@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>اكتشف الأعداد الأولية بنفسك</title>
+<meta name="claude:search" content="A bilingual Arabic and English interactive journey through prime numbers. The reader builds dot rectangles, runs a sieve, spins a number spiral, counts primes in the columns of a cylinder, uses the formula 30k + r, counts primes up to one billion in the browser, and tests Goldbach, Legendre, n²+1, Mersenne and twin prime conjectures. It ends with recent results, open problems and why primes matter, with a toy RSA demo. Teal, ivory, red and gold.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--teal:#0d474d;--deep:#083339;--iv:#fbf5e6;--ink:#14262a;--red:#e02745;--gold:#ffc94a;--grey:#a9b4b0;--blue:#1668c7;--soft:#5b6f72}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--iv);color:var(--ink);font:16.5px/1.75 Alexandria,Tahoma,system-ui,sans-serif;overflow-x:clip}
+html.en body{line-height:1.65}
+html:not(.en) .e,html.en .a{display:none!important}
+h1{font-size:clamp(34px,6.5vw,56px);line-height:1.1;font-weight:800;margin:0 0 14px}
+h2{font-size:clamp(25px,4.4vw,36px);line-height:1.2;font-weight:800;margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--blue)}
+.band{padding:clamp(34px,5vw,70px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto;display:grid;gap:22px}
+@media(min-width:960px){.two{grid-template-columns:5fr 6fr;align-items:start;gap:44px}}
+.dark{background:var(--teal);color:var(--iv)}.dark a{color:var(--gold)}
+.deep{background:var(--deep);color:var(--iv)}
+.lab{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 0 #e7dfc9,0 8px 24px #0d474d14}
+.dark .lab,.deep .lab{background:var(--deep);box-shadow:none}.deep .lab{background:#0b3d43}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;min-width:44px;border:0;border-radius:10px;background:#e9e2cf;padding:0 14px;cursor:pointer}
+.dark button,.deep button{background:#17575e}
+button.go,button[aria-pressed=true]{background:var(--gold);color:#2a2000;font-weight:600}
+input[type=number],input[type=text]{height:44px;width:120px;border:2px solid #d9d0b8;border-radius:10px;background:#fff;color:var(--ink);text-align:center;font-size:16px;font-weight:600}
+.dark input[type=number],.deep input[type=number]{border:0}
+input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--red);direction:ltr}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.say{font-weight:600;margin:12px 0 0;min-height:28px}.say b,.k{color:var(--red)}.dark .say b,.deep .say b,.dark .k{color:var(--gold)}
+.chip{display:inline-block;border-radius:8px;padding:2px 10px;font-weight:600;background:var(--red);color:#fff;margin:2px}.chip.c{background:#e3dccb;color:var(--ink)}.chip.y{background:var(--gold);color:#2a2000}
+bdi,.n{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.n{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;border-bottom:1px solid #0d474d22;text-align:start}.dark th,.dark td,.deep th,.deep td{border-color:#ffffff22}
+.note{font-size:14px;color:var(--soft)}.dark .note,.deep .note{color:#bfd8d6}
+.g{display:grid;gap:3px;direction:ltr}.g>*{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font-size:13px;background:#efe8d6;line-height:1;padding:0;min-height:0}
+canvas{display:block;width:100%}
+.stage{background:linear-gradient(90deg,#e02745,#ff7a3d);color:#fff;padding:22px max(5vw,16px)}.stage .in{grid-template-columns:auto 1fr;align-items:center;gap:18px}
+.stage .num{font-size:clamp(44px,8vw,72px);font-weight:800;line-height:1;opacity:.95}.stage h2{margin:0}.stage p{margin:2px 0 0;font-size:16px}
+.stage.s2{background:linear-gradient(90deg,#1668c7,#0d9fb0)}.stage.s3{background:linear-gradient(90deg,#c27a00,#e8a813)}.stage.s4{background:linear-gradient(90deg,#4b2a8a,#8a3fb0)}
+.disc{border-inline-start:5px solid var(--gold);background:#fff7d9;color:#3a2d00;border-radius:10px;padding:10px 14px;margin-top:14px;font-weight:600;max-width:68ch}.disc b{color:#b06a00}
+.dark .disc,.deep .disc{background:#ffffff12;color:var(--iv)}.dark .disc b,.deep .disc b{color:var(--gold)}
+#bar{position:fixed;top:0;inset-inline-start:0;height:3px;background:var(--gold);z-index:9;width:0}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}.map a{text-decoration:none;color:#fff;border-radius:12px;padding:10px;font-size:14px;line-height:1.35;background:#e02745}.map a:nth-child(2){background:#1668c7}.map a:nth-child(3){background:#c27a00}.map a:nth-child(4){background:#6a35a8}.map b{display:block;font-size:22px}
+@media(max-width:520px){.map{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--iv);display:flex;align-items:center;gap:6px;padding:4px max(3vw,10px)}
+header.top nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;padding:10px 10px;border-radius:8px}header.top nav a:hover{background:#17575e}
+#lang{background:var(--gold);color:#2a2000;font-weight:600;min-height:38px;font-size:14px}
+.hero{background:var(--teal);color:var(--iv);padding:clamp(28px,4vw,56px) max(5vw,16px) 0;overflow:hidden}
+.hero .in{align-items:center}
+@media(min-width:960px){.hero .in{grid-template-columns:1fr 1fr}}
+.hero p{font-size:18px;color:#e5efe9}
+#hero{width:100%;aspect-ratio:1;max-width:560px;margin:0 auto -6%;cursor:pointer}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.steps span{background:#17575e;border-radius:20px;padding:4px 12px;font-size:14px}
+</style>
+<div id="bar"></div>
+<header class="top"><button id="lang" aria-label="Switch language">English</button>
+<nav aria-label="Chapters">
+<a href="#c1"><span class="a">ما الأولي</span><span class="e">What is prime</span></a><a href="#c2"><span class="a">الغربال</span><span class="e">Sieve</span></a><a href="#c3"><span class="a">الحلزون</span><span class="e">Spiral</span></a><a href="#c4"><span class="a">الأسطوانة</span><span class="e">Cylinder</span></a><a href="#c5"><span class="a">المعادلة</span><span class="e">Formula</span></a><a href="#c6"><span class="a">حتى مليار</span><span class="e">To a billion</span></a><a href="#c7"><span class="a">السباق</span><span class="e">The race</span></a><a href="#c8"><span class="a">الحدسيات</span><span class="e">Conjectures</span></a><a href="#c9"><span class="a">معادلة سحرية؟</span><span class="e">Magic formula?</span></a><a href="#c10"><span class="a">لماذا تهم</span><span class="e">Why they matter</span></a><a href="#c11"><span class="a">الجديد</span><span class="e">What's new</span></a><a href="#c12"><span class="a">ما لم يُحل</span><span class="e">Unsolved</span></a><a href="#c13"><span class="a">الخلاصة</span><span class="e">Takeaway</span></a>
+</nav></header>
+
+<section class="hero"><div class="in"><div>
+<h1><span class="a">اكتشف الأعداد الأولية بنفسك</span><span class="e">Discover the primes yourself</span></h1>
+<p class="a">رحلة من صورة حلزون إلى معادلة تولّد كل الأعداد الأولية حتى مليار. كل رسمة هنا تعمل: حرّكها، غيّر الأرقام، واختبر الحدسيات الكبرى بنفسك.</p>
+<p class="e">A journey from a picture of a spiral to a formula that produces every prime up to one billion. Every figure here is live: move it, change the numbers, and test the big conjectures yourself.</p>
+<div class="map">
+<a href="#st1"><b>1</b><span class="a">البداية: ما الأولي وكيف نصطاده</span><span class="e">Start: what a prime is and how to catch one</span></a>
+<a href="#st2"><b>2</b><span class="a">الأنماط: خطوط وأعمدة</span><span class="e">Patterns: lines and columns</span></a>
+<a href="#st3"><b>3</b><span class="a">المعادلة: حتى مليار</span><span class="e">The formula: to a billion</span></a>
+<a href="#st4"><b>4</b><span class="a">حدود المعرفة: ما لم يُحل</span><span class="e">The frontier: what's unsolved</span></a></div>
+<p class="note" style="margin-top:16px"><span class="a">مقال تعليمي. لا يقدّم نتائج جديدة على الرياضيات، لكنه يريك كيف تصل إليها بنفسك. الكود والنتائج في <a href="https://github.com/mokhtarawwad/discover-primes">المستودع</a>.</span><span class="e">An educational article. It claims nothing new to mathematics; it shows how you can reach known results on your own. Code and results live in the <a href="https://github.com/mokhtarawwad/discover-primes">repository</a>.</span></p>
+</div><canvas id="hero" aria-label="Sacks spiral of the primes up to 20,000"></canvas></div></section>
+
+<section class="stage " id="st1"><div class="in"><div class="num"><span class="a">١</span><span class="e">1</span></div><div><h2><span class="a">المحطة ١ · البداية</span><span class="e">Stop 1 · The start</span></h2><p><span class="a">سهل · ما العدد الأولي؟ وكيف نصطاده من بين الأعداد؟</span><span class="e">Easy · What is a prime, and how do we catch one?</span></p></div></div></section>
+<section id="c1" class="band"><div class="in two"><div>
+<h2><span class="a">١. العدد الأولي لا يُرصّ في مستطيل</span><span class="e">1. A prime can't be arranged in a rectangle</span></h2>
+<p class="a">العدد الأولي أكبر من 1 ولا يقبل القسمة إلا على 1 وعلى نفسه. رصّ النقاط: إذا لم ينجح إلا صف واحد طويل، فالعدد <b>أولي</b>. وإن نجح مستطيل آخر، فهو <b>مركّب</b>.</p>
+<p class="e">A prime is a number above 1 divisible only by 1 and itself. Arrange the dots: if only one long row works, the number is <b>prime</b>. If any other rectangle works, it is <b>composite</b>.</p>
+<p class="a">كل عدد أكبر من 1 إما أولي، أو حاصل ضرب أوليات بطريقة واحدة فقط. لهذا نسميها ذرّات الأعداد. ولماذا 1 ليس أولياً؟ لأنه لو كان، لأمكن إضافة × 1 بلا نهاية، ولضاع التحليل الوحيد.</p>
+<p class="e">Every number above 1 is either prime or a product of primes in exactly one way, which is why primes are called the atoms of arithmetic. Why isn't 1 prime? If it were, you could tack on × 1 forever and lose that unique factorisation.</p>
+<p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">كل عدد له «بصمة» واحدة فقط من الأوليات، مثل 360 = 2³ × 3² × 5.</span><span class="e">Every number has exactly one prime "fingerprint", like 360 = 2³ × 3² × 5.</span></p></div><div class="lab">
+<div class="row"><label for="n1" class="a">العدد</label><label for="n1" class="e">Number</label><input id="n1" type="number" min="1" max="60" value="12"><input id="n1r" type="range" min="1" max="60" value="12" aria-label="number"></div>
+<div id="rects" style="margin-top:10px;display:grid;gap:10px;direction:ltr"></div><p class="say" id="o1" aria-live="polite"></p>
+</div></div></section>
+
+<section id="c2" class="band dark"><div class="in two"><div>
+<h2><span class="a">٢. امسح المضاعفات، وما يبقى أولي</span><span class="e">2. Cross out the multiples; what's left is prime</span></h2>
+<p class="a">هذا غربال إراتوستينس، عمره أكثر من 2000 سنة. امسح مضاعفات 2، ثم 3، ثم 5، ثم 7. حتى 120 يكفي أن تتوقف عند 7، لأن 11 × 11 = 121 أكبر من 120.</p>
+<p class="e">This is the sieve of Eratosthenes, more than 2,000 years old. Cross out the multiples of 2, then 3, 5 and 7. Up to 120 you can stop at 7, because 11 × 11 = 121 is already past 120.</p>
+<p class="a"><b class="k">القاعدة المهمة:</b> لتعرف هل n أولي، يكفي تجربة القسمة حتى √n. إذا كان n = a × b، فأحدهما لا بد أن يكون ≤ √n.</p>
+<p class="e"><b class="k">The key rule:</b> to test n, try divisors only up to √n. If n = a × b, one of them must be ≤ √n.</p>
+<p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">لا تحتاج أن تختبر كل القواسم. يكفي أن تصل إلى الجذر التربيعي.</span><span class="e">You never need to test every divisor. The square root is enough.</span></p></div><div class="lab"><div class="row" id="sb"></div><div class="g" id="sieve" style="grid-template-columns:repeat(12,1fr);margin-top:10px"></div><p class="say" id="o2" aria-live="polite"></p></div></div></section>
+
+<section class="stage s2" id="st2"><div class="in"><div class="num"><span class="a">٢</span><span class="e">2</span></div><div><h2><span class="a">المحطة ٢ · الأنماط</span><span class="e">Stop 2 · Patterns</span></h2><p><span class="a">متوسط · نرسم الأعداد فتظهر خطوط وأعمدة لم نتوقعها.</span><span class="e">Medium · Draw the numbers and unexpected lines and columns appear.</span></p></div></div></section>
+<section id="c3" class="band"><div class="in two"><div>
+<h2><span class="a">٣. على الحلزون، الأوليات تصطف في خطوط</span><span class="e">3. On a spiral, the primes line up</span></h2>
+<p class="a">ضع العدد n على بعد √n من المركز وبزاوية دورة كاملة لكل √n. هذا حلزون ساكس (1994)، ابن عمّ حلزون أولام (1963). لوّن الأوليات، وستراها تتجمع على منحنيات.</p>
+<p class="e">Place n at distance √n from the centre, one full turn per unit of √n. This is the Sacks spiral (1994), cousin of the Ulam spiral (1963). Colour the primes and they gather along curves.</p>
+<p class="a">كل لفة تبدأ بمربع، لذلك تقع الأعداد k² + c على خط، و k² + k + c على خط آخر. أشهرها معادلة أويلر <bdi>k² + k + 41</bdi>: أولية لكل k من 0 إلى 39، ثم تفشل عند 40 لأن الناتج 41².</p>
+<p class="e">Each turn starts at a square, so numbers k² + c sit on one curve and k² + k + c on another. The famous one is Euler's <bdi>k² + k + 41</bdi>: prime for every k from 0 to 39, failing at 40 because it gives 41².</p>
+<p><a href="spiral.html"><span class="a">افتح الأداة الكاملة: حلزون حتى مليون، ومخروط، وأسطوانة، وتضاريس ←</span><span class="e">Open the full tool: a spiral to one million, plus cone, cylinder and landscape →</span></a></p>
+<p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">الأوليات ليست رذاذاً عشوائياً: منحنى أويلر أغنى بالأوليات بحوالي 8 مرات من المتوسط.</span><span class="e">Primes are not random spray: Euler's curve is about 8 times richer in primes than average.</span></p></div><div class="lab"><canvas id="sp" style="aspect-ratio:1" aria-label="Sacks spiral"></canvas>
+<div class="row"><label for="spN" class="a">حتى</label><label for="spN" class="e">Up to</label><input id="spN" type="range" min="2" max="5" step="0.05" value="4" aria-label="spiral size"><output id="spO" class="n"></output></div>
+<div class="row"><button id="euler" aria-pressed="false"><span class="a">أبرز معادلة أويلر</span><span class="e">Highlight Euler's curve</span></button></div><p class="say" id="o3" aria-live="polite"></p></div></div></section>
+
+<section id="c4" class="band dark"><div class="in two"><div>
+<h2><span class="a">٤. على الأسطوانة، أعمدة كاملة فارغة</span><span class="e">4. On a cylinder, whole columns are empty</span></h2>
+<p class="a">اجعل كل لفة بطول ثابت m. الآن كل عمود رأسي أعداد لها نفس باقي القسمة على m. بعض الأعمدة مليئة بالأوليات، وبعضها فارغ تماماً. لماذا؟</p>
+<p class="e">Make every turn the same length m. Now each vertical column holds numbers with the same remainder mod m. Some columns are full of primes and some are completely empty. Why?</p>
+<p class="a">إذا شارك رقم العمود m في قاسم، فكل أعداد العمود تقبل القسمة عليه، فلا أولي فيه، إلا القاسم نفسه إن كان أولياً. فيظهر <b class="k">قانون الأعمدة الثلاثة</b>:</p>
+<p class="e">If the column number shares a factor with m, every number in that column is divisible by it, so no prime can live there, except that factor itself. That gives the <b class="k">three-column law</b>:</p>
+<div class="scroll"><table><tr><th><span class="a">العمود</span><span class="e">Column</span></th><th><span class="a">عدده</span><span class="e">How many</span></th></tr>
+<tr><td><span class="chip">●</span> <span class="a">فيه أوليات كثيرة</span><span class="e">many primes</span></td><td><b>φ(m)</b> <span class="note a">دالة أويلر</span><span class="note e">Euler's totient</span></td></tr>
+<tr><td><span class="chip y">●</span> <span class="a">أولي واحد فقط</span><span class="e">exactly one prime</span></td><td><b>ω(m)</b> <span class="note a">عدد قواسم m الأولية</span><span class="note e">distinct prime factors of m</span></td></tr>
+<tr><td><span class="chip c">●</span> <span class="a">فارغ</span><span class="e">empty</span></td><td><b>m − φ(m) − ω(m)</b></td></tr></table></div>
+<p class="note"><span class="a">تحققنا منه على كل لفة من 1 إلى 1000 بالأوليات حتى مليون: صحيح في 1000 من 1000.</span><span class="e">Checked on every m from 1 to 1000 with the primes up to one million: true in 1000 of 1000.</span></p>
+<p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">في لفة 42، يستحيل أن يظهر أولي في 27 عموداً من 42. وفي لفة 41 المجاورة، لا يوجد عمود فارغ واحد.</span><span class="e">With 42 per turn, no prime can ever appear in 27 of the 42 columns. With 41, not a single column is empty.</span></p></div><div class="lab">
+<div class="row"><label for="m4" class="a">أرقام اللفة</label><label for="m4" class="e">Numbers per turn</label><input id="m4" type="number" min="1" max="1000" value="42"><button data-m="14">14</button><button data-m="30">30</button><button data-m="41">41</button><button data-m="42">42</button><button data-m="840">840</button></div>
+<canvas id="cyl" style="height:210px;margin-top:10px" aria-label="Primes per column"></canvas>
+<p class="say" id="o4" aria-live="polite"></p>
+<h3><span class="a">كل اللفات من 1 إلى 1000</span><span class="e">Every turn length from 1 to 1000</span></h3>
+<p class="note"><span class="a">ارتفاع النقطة = نسبة الأعمدة الفارغة. المس نقطة لفتحها.</span><span class="e">Height = share of empty columns. Tap a dot to open it.</span></p>
+<canvas id="cmp" style="height:190px;cursor:pointer" aria-label="Share of empty columns for m = 1 to 1000"></canvas>
+</div></div></section>
+
+<section class="stage s3" id="st3"><div class="in"><div class="num"><span class="a">٣</span><span class="e">3</span></div><div><h2><span class="a">المحطة ٣ · المعادلة</span><span class="e">Stop 3 · The formula</span></h2><p><span class="a">أعمق · نحوّل النمط إلى معادلة، ونختبرها حتى مليار.</span><span class="e">Deeper · Turn the pattern into a formula and test it to a billion.</span></p></div></div></section>
+<section id="c5" class="band"><div class="in two"><div>
+<h2><span class="a">٥. المعادلة: <bdi>p = 30k + r</bdi></span><span class="e">5. The formula: <bdi>p = 30k + r</bdi></span></h2>
+<p class="a">في لفة 30 = 2 × 3 × 5، الأعمدة الحمراء ثمانية فقط: <b class="k">1، 7، 11، 13، 17، 19، 23، 29</b>. إذن كل عدد أولي بعد 5 على الصورة 30k + r.</p>
+<p class="e">With 30 = 2 × 3 × 5 numbers per turn, only eight columns are red: <b class="k">1, 7, 11, 13, 17, 19, 23, 29</b>. So every prime after 5 has the form 30k + r.</p>
+<p class="a">لكن ليس كل ما تولّده المعادلة أولياً: 30 × 1 + 19 = 49 = 7 × 7. لذلك نضيف شرطاً: الناتج لا يقبل القسمة على أي أولي من 7 حتى جذره. القسمة على 2 و3 و5 لا نحتاجها أصلاً.</p>
+<p class="e">But not everything it produces is prime: 30 × 1 + 19 = 49 = 7 × 7. So we add one condition: no prime from 7 up to its square root divides it. Division by 2, 3 and 5 is never needed.</p>
+<p class="a"><b class="k">الفائدة:</b> نفحص 8 أعداد من كل 30، أي 27%. اسمها في الرياضيات <b>تحليل العجلة</b>.</p>
+<p class="e"><b class="k">The payoff:</b> we test 8 numbers in every 30, about 27%. Mathematicians call this <b>wheel factorisation</b>.</p>
+<p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">نستبعد 73% من الأعداد دون أن نختبرها أصلاً.</span><span class="e">We rule out 73% of all numbers without testing them at all.</span></p></div><div class="lab">
+<div class="row"><label for="k5">k</label><input id="k5" type="number" min="0" max="33333333" value="1"><button id="k5m">−</button><button id="k5p">+</button><button id="k5r"><span class="a">عشوائي</span><span class="e">Random</span></button></div>
+<div id="gen" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:12px"></div>
+<p class="say" id="o5" aria-live="polite"></p>
+<h3><span class="a">كم نتخطى؟</span><span class="e">How much do we skip?</span></h3><div id="skip"></div>
+</div></div></section>
+
+<style>#bill .bar{height:12px;border-radius:6px;background:#ffffff22;overflow:hidden}#bill .bar i{display:block;height:100%;background:var(--gold);width:0}</style>
+<section id="c6" class="band deep"><div class="in two"><div>
+<h2><span class="a">٦. جرّبها حتى مليار، في متصفحك</span><span class="e">6. Run it to a billion, in your browser</span></h2>
+<p class="a">اضغط الزر وسيعدّ متصفحك الأوليات بالمعادلة، جزءاً بعد جزء، ثم يقارن النتيجة بالأعداد المنشورة في الأدبيات. حتى مليار قد يأخذ من 10 إلى 60 ثانية حسب جهازك.</p>
+<p class="e">Press a button and your browser counts the primes with the formula, chunk by chunk, then checks the total against the published values. A billion may take 10 to 60 seconds depending on your device.</p>
+<p class="a">وفي المستودع تحققنا بطرق مستقلة: كل رقم حتى مليون مقابل قسمة بسيطة ومكتبة sympy، ومطابقة رقماً برقم حتى 100 مليون، والعدد حتى مليار. آخر أولي قبل مليار: <b class="k n">999,999,937</b>.</p>
+<p class="e">In the repository we verified it independently: every number to one million against plain trial division and the sympy library, number-for-number to 100 million, and the count to one billion. The last prime below a billion: <b class="k n">999,999,937</b>.</p>
+<p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">50,847,534 عدداً أولياً تحت المليار، وكل عمود من الثمانية يأخذ حصة شبه متساوية: الفرق 0.02%.</span><span class="e">50,847,534 primes below a billion, and each of the eight columns takes an almost equal share: a 0.02% gap.</span></p></div><div class="lab" id="bill">
+<div class="row"><button class="go" data-to="1e7">10,000,000</button><button class="go" data-to="1e8">100,000,000</button><button class="go" data-to="1e9">1,000,000,000</button><button id="stopB"><span class="a">إيقاف</span><span class="e">Stop</span></button></div>
+<div class="bar" style="margin-top:12px"><i id="prog"></i></div>
+<p class="say" id="o6" aria-live="polite"></p>
+<div class="scroll"><table id="cols6"></table></div>
+</div></div></section>
+
+<section id="c7" class="band"><div class="in two"><div>
+<h2><span class="a">٧. أي عمود يكسب؟ سباق تشيبيشيف</span><span class="e">7. Which column wins? Chebyshev's race</span></h2>
+<p class="a">الأعمدة تتعادل على المدى الطويل (مبرهنة ديريشليه، 1837)، لكن الفرق الصغير له نمط: العمود الذي رقمه <b>ليس مربعاً</b> يتقدم في الغالب. في لفة 4، العمود 3 يسبق العمود 1 معظم الطريق، لأن 1 = 1².</p>
+<p class="e">Columns even out in the long run (Dirichlet's theorem, 1837), yet the small gap has a pattern: the column whose number is <b>not a square</b> usually leads. With 4 per turn, column 3 stays ahead of column 1 most of the way, because 1 = 1².</p>
+<p class="a">من 998 لفة (3 إلى 1000)، الأعمدة غير المربعة كسبت في <b class="k">921 (92%)</b> حتى مليون. لاحظه تشيبيشيف سنة 1853، وفسّره Rubinstein و Sarnak سنة 1994.</p>
+<p class="e">Across 998 turn lengths (3 to 1000), non-square columns won in <b class="k">921 (92%)</b> up to one million. Chebyshev noticed it in 1853; Rubinstein and Sarnak explained it in 1994.</p>
+<p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">حتى في التعادل يوجد انحياز خفي، والمربعات تتأخر دائماً تقريباً.</span><span class="e">Even a tie hides a bias: squares nearly always trail.</span></p></div><div class="lab">
+<div class="row"><button data-r="4" aria-pressed="true"><span class="a">لفة 4: 3 ضد 1</span><span class="e">mod 4: 3 vs 1</span></button><button data-r="3" aria-pressed="false"><span class="a">لفة 3: 2 ضد 1</span><span class="e">mod 3: 2 vs 1</span></button></div>
+<canvas id="race" style="height:220px;margin-top:10px" aria-label="Chebyshev bias race"></canvas><p class="say" id="o7" aria-live="polite"></p></div></div></section>
+
+<style>.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#pairs{max-height:180px;overflow-y:auto;margin-top:8px}</style>
+<section class="stage s4" id="st4"><div class="in"><div class="num"><span class="a">٤</span><span class="e">4</span></div><div><h2><span class="a">المحطة ٤ · حدود المعرفة</span><span class="e">Stop 4 · The frontier</span></h2><p><span class="a">الحدود · أسئلة بسيطة لم يحلها أحد، وأحدث الاكتشافات، ولماذا يهم كل هذا.</span><span class="e">The edge · Simple questions nobody has solved, the latest discoveries, and why it matters.</span></p></div></div></section>
+<section id="c8" class="band dark"><div class="in">
+<div><h2><span class="a">٨. اختبر الحدسيات الكبرى بنفسك</span><span class="e">8. Test the great conjectures yourself</span></h2>
+<p class="a">كل واحدة منها سؤال بسيط لم يثبته أحد بعد. جرّب أي رقم، وحاول أن تجد مثالاً يكسرها. تذكّر: لا استثناء حتى مليون <b>ليس إثباتاً</b>.</p>
+<p class="e">Each is a simple question nobody has proved. Try any number and hunt for a counterexample. Remember: no exception up to a million is <b>not a proof</b>.</p><p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">أسئلة يفهمها طفل في العاشرة، وعجز عنها أعظم الرياضيين لقرون.</span><span class="e">Questions a ten-year-old understands have defeated the greatest mathematicians for centuries.</span></p></div>
+<div class="lab">
+<div class="tabs" id="tabs8"></div>
+<div id="t8"></div>
+</div></div></section>
+
+<section id="c9" class="band"><div class="in two"><div>
+<h2><span class="a">٩. هل توجد معادلة سحرية؟</span><span class="e">9. Is there a magic formula?</span></h2>
+<p class="a"><b class="k">لا توجد كثيرة حدود</b> مثل an² + bn + c تعطي أوليات فقط، وهذا مثبت. حتى معادلة أويلر تفشل عند 40.</p>
+<p class="e"><b class="k">No polynomial</b> like an² + bn + c gives only primes; that is proved. Even Euler's fails at 40.</p>
+<p class="a">لكن توجد معادلة صحيحة تماماً، مبنية على مبرهنة ويلسون: n + 1 أولي إذا وفقط إذا كان n! يترك باقياً n عند قسمته على n + 1.</p>
+<p class="e">There is, however, a perfectly correct one, built on Wilson's theorem: n + 1 is prime exactly when n! leaves remainder n on division by n + 1.</p>
+<p style="font-size:20px;direction:ltr;text-align:center"><bdi>f(n) = 2 + (n − 1) · ⌊ (n! mod (n+1)) / n ⌋</bdi></p>
+<p class="a">تعطي n + 1 إن كان أولياً، وإلا 2. أي كل الأوليات، وفقط الأوليات. لكنها غير عملية: n! يكبر بسرعة رهيبة. جرّبها وانظر طول n!.</p>
+<p class="e">It returns n + 1 when that is prime, and 2 otherwise: every prime and nothing else. It is hopeless in practice because n! explodes. Try it and watch the length of n!.</p>
+<p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">توجد معادلة تولّد الأوليات فقط، لكنها أبطأ من العدّ واحداً واحداً.</span><span class="e">A formula that produces only primes exists, yet it is slower than counting one by one.</span></p></div><div class="lab">
+<div class="row"><label for="w9">n</label><input id="w9" type="number" min="1" max="3000" value="10"><input id="w9r" type="range" min="1" max="3000" value="10" aria-label="n"></div>
+<p class="say" id="o9" aria-live="polite"></p><div id="w9l" class="row"></div></div></div></section>
+
+<section id="c10" class="band deep"><div class="in two"><div>
+<h2><span class="a">١٠. لماذا تهم الأعداد الأولية؟</span><span class="e">10. Why primes matter</span></h2>
+<p class="a"><b class="k">الأمان على الإنترنت.</b> ضرب عددين أوليين كبيرين سهل جداً، لكن عكس العملية، أي تحليل الناتج، صعب جداً. على هذه الفكرة قام تشفير RSA الذي يحمي كثيراً من الاتصالات.</p>
+<p class="e"><b class="k">Security online.</b> Multiplying two large primes is easy; undoing it, factoring the product, is very hard. RSA encryption, which protects much of our communication, rests on this.</p>
+<p class="a"><b class="k">في كل مكان آخر:</b> الأكواد التي تصحح الأخطاء، وتوزيع البيانات في الجداول، وتوليد الأعداد العشوائية، وحتى دورات حياة حشرات السيكادا (13 و17 سنة).</p>
+<p class="e"><b class="k">And elsewhere:</b> error-correcting codes, hash tables, random number generators, even the 13- and 17-year life cycles of cicadas.</p>
+<p class="a"><b class="k">وكمرآة للرياضيات:</b> أسئلة الأوليات البسيطة قادت إلى أعمق أدوات التحليل والجبر.</p>
+<p class="e"><b class="k">And as a mirror of mathematics:</b> simple questions about primes drove the invention of deep tools in analysis and algebra.</p>
+<p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">أمان رسائلك يعتمد على شيء واحد: أن تحليل عدد كبير إلى أولياته صعب جداً.</span><span class="e">The safety of your messages rests on one thing: factoring a large number into primes is very hard.</span></p></div><div class="lab">
+<h3 style="margin-top:0"><span class="a">جرّب: اضرب سهل، حلّل صعب</span><span class="e">Try it: multiply is easy, factor is hard</span></h3>
+<div class="row"><label for="dg" class="a">أرقام كل عدد أولي</label><label for="dg" class="e">Digits per prime</label><input id="dg" type="range" min="2" max="8" value="5" aria-label="digits"><output id="dgO" class="n"></output><button class="go" id="rsa"><span class="a">ولّد وحلّل</span><span class="e">Make and factor</span></button></div>
+<div id="o10" class="say" aria-live="polite"></div>
+<p class="note"><span class="a">هنا 8 أرقام كحد أقصى. مفاتيح RSA الحقيقية فيها أوليات من حوالي 300 رقم، ولا يوجد حاسوب معروف يحللها.</span><span class="e">Capped at 8 digits here. Real RSA keys use primes of about 300 digits, and no known computer can factor their product.</span></p>
+</div></div></section>
+
+<style>.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.card{background:#fff;border-radius:14px;padding:16px}.card b.y{display:inline-block;background:var(--teal);color:var(--gold);border-radius:8px;padding:0 8px;font-size:14px;margin-bottom:6px}.card p{font-size:15px;margin:0}</style>
+<section id="c11" class="band"><div class="in">
+<div><h2><span class="a">١١. الجديد في عالم الأوليات</span><span class="e">11. What's new in the world of primes</span></h2>
+<p class="a">الأوليات ليست موضوعاً منتهياً. هذه بعض أهم النتائج في العقدين الأخيرين.</p><p class="e">Primes are not a finished subject. Some of the biggest results of the last two decades:</p></div>
+<div class="cards" id="news"></div>
+<p class="note"><span class="a">نتيجة 2026 منشورة كمسودة على arXiv ولم تمر بالتحكيم بعد.</span><span class="e">The 2026 result is an arXiv preprint and has not yet been refereed.</span></p>
+</div></section>
+
+<section id="c12" class="band dark"><div class="in">
+<div><h2><span class="a">١٢. ما لم يُحل بعد</span><span class="e">12. Still unsolved</span></h2>
+<p class="a">أسئلة يفهمها طالب، ولم يحلها أحد.</p><p class="e">Questions a student can understand that nobody has answered.</p></div>
+<div class="scroll"><table id="open"></table></div>
+</div></section>
+
+<section id="c13" class="band"><div class="in two"><div>
+<h2><span class="a">١٣. ما الذي اكتشفناه فعلاً؟</span><span class="e">13. What did we really discover?</span></h2>
+<p class="a">بصراحة: لا شيء جديد على الرياضيات، وهذا جيد. وصلنا بأنفسنا إلى نتائج عمرها قرون، بنفس الطريقة التي وصل بها أصحابها: <b class="k">ارسم، لاحظ، اسأل لماذا، جرّب، ثم تحقق</b>.</p>
+<p class="e">Honestly: nothing new to mathematics, and that's fine. We reached centuries-old results on our own, the same way their discoverers did: <b class="k">draw, notice, ask why, experiment, verify</b>.</p>
+<p><a href="lesson.html"><span class="a">درس تفاعلي إضافي من 13 جزءاً ←</span><span class="e">An extra 13-part interactive lesson →</span></a></p>
+</div><div class="scroll"><table id="known"></table></div></div></section>
+
+<footer class="band deep"><div class="in"><p class="note"><span class="a">للاستخدام التعليمي، برخصة MIT. الكود بلغة Python دون مكتبات خارجية، والتحقق كله قابل لإعادة التشغيل.</span><span class="e">For education, MIT licence. The Python code needs no libraries and every check can be re-run.</span></p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),L=()=>document.documentElement.classList.contains('en'),t=(a,e)=>L()?e:a,F=n=>Number(n).toLocaleString('en-US'),B=s=>`<bdi>${s}</bdi>`;
+// primes up to 2,000,000 once
+const MAX=2000000,S=new Uint8Array(MAX+1).fill(1);S[0]=S[1]=0;for(let i=2;i*i<=MAX;i++)if(S[i])for(let j=i*i;j<=MAX;j+=i)S[j]=0;
+const P=[];for(let i=2;i<=MAX;i++)if(S[i])P.push(i);
+const isP=n=>{if(n<=MAX)return n>1&&S[n]===1;if(n%2===0)return false;for(let i=1;P[i]*P[i]<=n;i++)if(n%P[i]===0)return false;return true};
+const fac=n=>{const a=[];for(let i=0;n>1&&i<P.length&&P[i]*P[i]<=n;i++)while(n%P[i]===0){a.push(P[i]);n/=P[i]}if(n>1)a.push(n);return a};
+const ink=el=>getComputedStyle(el).color;
+const sized=c=>{const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,w,h]};
+const draws=[];const redraw=()=>draws.forEach(f=>f());
+const ro=new ResizeObserver(redraw);
+
+// language
+$('lang').onclick=()=>{const en=document.documentElement.classList.toggle('en');document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';document.title=en?'Discover the primes yourself':'اكتشف الأعداد الأولية بنفسك';try{localStorage.setItem('lang',en?'en':'ar')}catch{}all()};
+
+// hero spiral
+function spiral(c,N,hi){const[g,w,h]=sized(c),R=Math.min(w,h)/2-4,sc=R/Math.sqrt(N),cx=w/2,cy=h/2;
+  g.fillStyle='#fbf5e6';g.beginPath();g.arc(cx,cy,R+2,0,7);g.fill();const z=Math.max(1.7,Math.min(4.5,sc*.75));
+  for(let n=2;n<=N;n++){if(!S[n])continue;const r=Math.sqrt(n),a=r*Math.PI*2;g.fillStyle=hi&&hi(n)?'#1668c7':'#e02745';g.fillRect(cx+r*sc*Math.cos(a)-z/2,cy-r*sc*Math.sin(a)-z/2,z,z)}}
+draws.push(()=>spiral($('hero'),20000));ro.observe($('hero'));$('hero').onclick=()=>location.href='spiral.html';
+
+// 1 rectangles
+function c1(n){$('n1').value=$('n1r').value=n;const r=[];for(let a=1;a*a<=n;a++)if(n%a===0)r.push([a,n/a]);
+  $('rects').innerHTML=r.map(([a,b],i)=>`<div class="row" style="gap:12px"><svg viewBox="0 0 ${b} ${a}" width="${Math.min(b*16,420)}" style="max-width:80%"><g fill="${i?'#ffc94a':isP(n)?'#e02745':'#a9b4b0'}">${Array.from({length:n},(_,k)=>`<circle cx="${k%b+.5}" cy="${(k/b|0)+.5}" r=".38"/>`).join('')}</g></svg><span class="n">${a} × ${b}</span></div>`).join('');
+  $('o1').innerHTML=n===1?t('<b>1</b> ليس أولياً ولا مركّباً.','<b>1</b> is neither prime nor composite.'):isP(n)?t(`<b>${n}</b> أولي: صف واحد فقط.`,`<b>${n}</b> is prime: only one row.`):t(`<b>${n}</b> مركّب: ${r.length-1} مستطيل آخر.`,`<b>${n}</b> is composite: ${r.length-1} other rectangle(s).`)}
+$('n1').oninput=e=>{const v=+e.target.value;if(v>=1&&v<=60)c1(v)};$('n1r').oninput=e=>c1(+e.target.value);
+
+// 2 sieve
+const SC={2:'#1668c7',3:'#a8690a',5:'#2b7a5c',7:'#7a3fb0'},on=new Set();
+function c2(){const done=on.size===4;let left=0;
+  $('sb').innerHTML=[2,3,5,7].map(p=>`<button data-p="${p}" aria-pressed="${on.has(p)}">× ${p}</button>`).join('')+`<button data-p="0">${t('من جديد','Reset')}</button>`;
+  $('sieve').innerHTML=Array.from({length:120},(_,i)=>{const n=i+1,by=[...on].sort((a,b)=>a-b).find(p=>n>p&&n%p===0);if(n>1&&!by)left++;
+    return n===1?'<div style="opacity:.35">1</div>':by?`<div style="background:${SC[by]};color:#fff;opacity:.85">${n}</div>`:`<div style="${done||on.has(n)?'background:#e02745;color:#fff;font-weight:600':''}">${n}</div>`}).join('');
+  $('o2').innerHTML=done?t('بقي <b>30</b> عدداً، وكلها أولية.','<b>30</b> numbers remain, and every one is prime.'):t(`لم يُمسح بعد: <b>${left}</b>`,`Not yet crossed out: <b>${left}</b>`)}
+$('sb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=+b.dataset.p;if(p)on.has(p)?on.delete(p):on.add(p);else on.clear();c2()};
+
+// 3 spiral with Euler
+let eu=false;const onEuler=n=>{const q=Math.sqrt(4*n-163);return Number.isInteger(q)};
+function c3(){const N=Math.round(10**+$('spN').value);$('spO').textContent=F(N);spiral($('sp'),N,eu?onEuler:null);
+  let a=0,b=0;for(let k=0;k*k+k+41<=N;k++){b++;a+=isP(k*k+k+41)}
+  $('o3').innerHTML=eu?t(`على منحنى أويلر حتى ${F(N)}: <b>${a}</b> أولي من ${b} (${Math.round(a/b*100)}%). بين كل الأعداد: حوالي ${Math.round(100/Math.log(N))}%.`,`On Euler's curve up to ${F(N)}: <b>${a}</b> primes of ${b} (${Math.round(a/b*100)}%). Among all numbers: about ${Math.round(100/Math.log(N))}%.`):t(`<b>${F(P.filter(p=>p<=N).length)}</b> عدد أولي حتى ${F(N)}.`,`<b>${F(P.filter(p=>p<=N).length)}</b> primes up to ${F(N)}.`)}
+draws.push(c3);ro.observe($('sp'));$('spN').oninput=c3;$('euler').onclick=()=>{eu=!eu;$('euler').setAttribute('aria-pressed',eu);c3()};
+
+// 4 cylinder columns, primes up to 1,000,000
+const PM=P.filter(p=>p<=1e6),gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
+const info4=m=>{const f=[...new Set(fac(m))];let phi=m;for(const p of f)phi=phi/p*(p-1);return{f,phi,one:f.length,empty:m-phi-f.length}};
+let M4=42;
+function c4(){const m=M4,c=new Uint32Array(m+1);for(const p of PM)c[(p-1)%m+1]++;const{f,phi,one,empty}=info4(m);
+  const[g,w,h]=sized($('cyl')),mx=Math.max(...c.slice(1)),bw=(w-4)/m;
+  for(let k=1;k<=m;k++){const v=c[k],x=2+(k-1)*bw,y=v?Math.max(3,v/mx*(h-26)):3;g.fillStyle=v>1?'#e02745':v?'#ffc94a':'#5b7f83';g.fillRect(x+bw*.12,h-18-y,Math.max(1,bw*.76),y)}
+  g.fillStyle='#bfd8d6';g.font='11px Alexandria,sans-serif';g.textAlign='center';const st=Math.ceil(m/12);for(let k=1;k<=m;k+=st)g.fillText(k,2+(k-.5)*bw,h-4);
+  $('m4').value=m;
+  $('o4').innerHTML=t(`لفة ${m}${f.length?' = '+B(f.join(' × ')):''}: <span class="chip">${phi}</span> بها أوليات، <span class="chip y">${one}</span> بها أولي واحد، <span class="chip c">${empty}</span> فارغة (${Math.round(empty/m*100)}%).${empty?'':' لا عمود فارغ، لأن '+m+(m>1?' أولي.':' هو 1.')}`,
+    `${m} per turn${f.length?' = '+B(f.join(' × ')):''}: <span class="chip">${phi}</span> with primes, <span class="chip y">${one}</span> with one prime, <span class="chip c">${empty}</span> empty (${Math.round(empty/m*100)}%).${empty?'':' No empty column, because '+(m>1?m+' is prime.':'it is 1.')}`);
+  cmp()}
+const ALL=Array.from({length:1000},(_,i)=>({m:i+1,...info4(i+1)}));
+function cmp(){const[g,w,h]=sized($('cmp')),X=m=>30+m/1000*(w-36),Y=v=>h-18-v/.8*(h-26);g.font='11px Alexandria,sans-serif';g.fillStyle='#bfd8d6';
+  for(const v of[0,.25,.5,.75]){g.fillStyle='#ffffff18';g.fillRect(30,Y(v),w-36,1);g.fillStyle='#bfd8d6';g.textAlign='left';g.fillText(v*100+'%',0,Y(v)+4)}
+  for(const x of ALL){g.fillStyle=!x.empty?'#ffc94a':x.m%30===0?'#ff5570':x.m%6===0?'#ff9d5c':x.m%2===0?'#6fb6ff':'#8fd0a8';g.beginPath();g.arc(X(x.m),Y(x.empty/x.m),x.m===M4?6:1.8,0,7);g.fill()}
+  $('cmp').pick=(x,y)=>{let b=1,bd=1e9;for(const k of ALL){const d=Math.hypot(X(k.m)-x,Y(k.empty/k.m)-y);if(d<bd){bd=d;b=k.m}}return b}}
+draws.push(c4);ro.observe($('cyl'));
+$('m4').onchange=e=>{const v=Math.floor(+e.target.value);if(v>=1&&v<=1000){M4=v;c4()}};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{M4=+b.dataset.m;c4()});
+$('cmp').onclick=e=>{const r=$('cmp').getBoundingClientRect();M4=$('cmp').pick(e.clientX-r.left,e.clientY-r.top);c4()};
+
+// 5 formula
+const R=[1,7,11,13,17,19,23,29];
+function c5(){let k=Math.max(0,Math.floor(+$('k5').value||0));$('k5').value=k;let pr=0;
+  $('gen').innerHTML=R.map(r=>{const n=30*k+r,p=n>1&&isP(n);pr+=p;return`<div style="border-radius:10px;padding:8px;background:${p?'#e02745':'#efe8d6'};color:${p?'#fff':'#14262a'}"><div class="n" style="font-size:13px;opacity:.8">30×${F(k)}+${r}</div><div class="n" style="font-weight:800;font-size:18px">${F(n)}</div><div style="font-size:13px">${n===1?t('ليس أولياً','not prime'):p?t('أولي','prime'):B(fac(n).join(' × '))}</div></div>`}).join('');
+  $('o5').innerHTML=t(`من 8 مرشحين: <b>${pr}</b> أولي. الباقي رفضه الشرط.`,`Of 8 candidates: <b>${pr}</b> prime. The condition rejected the rest.`);
+  $('skip').innerHTML=[[6,2],[30,8],[210,48],[2310,480],[30030,5760]].map(([m,r])=>`<div class="row" style="gap:10px;margin:4px 0"><span class="n" style="width:56px">${F(m)}</span><div style="flex:1;height:14px;border-radius:7px;background:#efe8d6;overflow:hidden"><div style="height:100%;width:${(1-r/m)*100}%;background:#0d474d"></div></div><span class="n" style="width:46px">${Math.round((1-r/m)*100)}%</span></div>`).join('')}
+$('k5').oninput=c5;$('k5m').onclick=()=>{$('k5').value=Math.max(0,+$('k5').value-1);c5()};$('k5p').onclick=()=>{$('k5').value=+$('k5').value+1;c5()};$('k5r').onclick=()=>{$('k5').value=Math.floor(Math.random()*33333333);c5()};
+
+// 6 count to a billion in a worker
+const KNOWN={1e7:664579,1e8:5761455,1e9:50847534};
+const wbody=`const R=[1,7,11,13,17,19,23,29],r=Math.floor(Math.sqrt(N)),s=new Uint8Array(r+1).fill(1),bp=[];
+for(let i=2;i<=r;i++)if(s[i]){bp.push(i);for(let j=i*i;j<=r;j+=i)s[j]=0}
+const SZ=1<<22,seg=new Uint8Array(SZ),cnt=new Float64Array(30);let lo=0,last=0;
+while(lo<=N){const hi=Math.min(lo+SZ,N+1);seg.fill(1);for(const p of bp){if(p*p>=hi)break;let st=Math.max(p*p,Math.ceil(lo/p)*p);for(let j=st-lo;j<hi-lo;j+=p)seg[j]=0}
+for(const q of R){let st=lo+((q-lo)%30+30)%30;if(st<2)st+=30;for(let j=st-lo;j<hi-lo;j+=30)if(seg[j]){cnt[q]++;if(st+j>last)last=lo+j}}
+lo=hi;self.postMessage({p:Math.min(1,lo/N)})}
+let L=0;for(let n=N;n>N-400&&n>1;n--){let ok=n>1;for(let d=2;d*d<=n&&ok;d++)if(n%d===0)ok=false;if(ok){L=n;break}}
+self.postMessage({done:1,N,total:3*(N>=5)+(N>=2&&N<5?(N>=3?2:1):0)+R.reduce((a,q)=>a+cnt[q],0),cnt:Array.from(cnt),last:L})`;
+const wsrc=`onmessage=e=>{const N=e.data;${wbody}}`;
+let W=null,t0=0;
+function run6(N){stop6();t0=performance.now();try{W=new Worker(URL.createObjectURL(new Blob([wsrc],{type:'text/javascript'})))}catch{W=inline()}W.onerror=()=>{W.terminate();W=inline();W.onmessage=h6;W.postMessage(N)};$('o6').innerHTML=t('يعدّ...','Counting...');$('cols6').innerHTML='';
+  W.onmessage=h6;W.postMessage(N)}
+function h6(e){const d=e.data,N=d.N;if(d.p!=null){$('prog').style.width=d.p*100+'%';return}const s=((performance.now()-t0)/1000).toFixed(1),ok=d.total===KNOWN[N];
+    $('o6').innerHTML=t(`حتى ${F(N)}: <b>${F(d.total)}</b> عدد أولي في ${s} ثانية. المنشور: ${F(KNOWN[N])} ${ok?'✅ تطابق':'❌'}. آخر أولي: ${F(d.last)}.`,`Up to ${F(N)}: <b>${F(d.total)}</b> primes in ${s} s. Published: ${F(KNOWN[N])} ${ok?'✅ match':'❌'}. Last prime: ${F(d.last)}.`);
+    const v=R.map(q=>d.cnt[q]),mx=Math.max(...v),mn=Math.min(...v);
+    $('cols6').innerHTML=`<tr><th>${t('العمود','Column')}</th><th>${t('الأوليات','Primes')}</th><th></th></tr>`+R.map((q,i)=>`<tr><td class="n">${q}</td><td class="n">${F(v[i])}</td><td style="width:40%"><div style="height:10px;border-radius:5px;background:${v[i]===mx?'#ffc94a':'#ffffff55'};width:${(v[i]-mn*.995)/(mx-mn*.995)*100}%"></div></td></tr>`).join('')+`<tr><td colspan="3" class="note">${t('الفرق بين أكبر وأصغر عمود','Gap between the largest and smallest column')}: ${F(mx-mn)} (${((mx-mn)/mx*100).toFixed(3)}%)</td></tr>`;W.terminate();W=null}
+// fallback: same code on the page, in small steps, when a worker can't start
+function inline(){const w={onmessage:null,terminate(){w.dead=1},postMessage(N){const self={postMessage:m=>setTimeout(()=>!w.dead&&w.onmessage&&w.onmessage({data:m}))};const run=new Function('self','N',wbody);run(self,N)}};return w}
+function stop6(){if(W){W.terminate();W=null;$('o6').innerHTML=t('توقف.','Stopped.')}$('prog').style.width='0'}
+document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>run6(+b.dataset.to));$('stopB').onclick=stop6;
+
+// 7 race
+let RM=4;
+function c7(){const[g,w,h]=sized($('race')),a=RM===4?3:2,b=1,N=2000000,pts=[];let d=0,lead=0,tot=0;
+  for(const p of P){if(p<5)continue;const r=p%RM;d+=r===a?1:r===b?-1:0;tot++;if(d>0)lead++;if(tot%200===0)pts.push([p,d])}
+  const mx=Math.max(...pts.map(q=>Math.abs(q[1])),1),X=p=>34+p/N*(w-40),Y=v=>h/2-v/mx*(h/2-14);
+  g.fillStyle='#14262a';g.font='11px Alexandria,sans-serif';g.fillRect(34,h/2,w-40,1);g.textAlign='left';g.fillText('0',4,h/2+4);g.fillText('+'+mx,2,14);g.textAlign='right';g.fillText(F(N),w-4,h/2+14);
+  g.strokeStyle='#e02745';g.lineWidth=2;g.beginPath();pts.forEach(([p,v],i)=>i?g.lineTo(X(p),Y(v)):g.moveTo(X(p),Y(v)));g.stroke();
+  $('o7').innerHTML=t(`العمود ${a} متقدم على العمود ${b} في <b>${(lead/tot*100).toFixed(1)}%</b> من الطريق حتى ${F(N)}. الفرق في النهاية ${d}.`,`Column ${a} is ahead of column ${b} for <b>${(lead/tot*100).toFixed(1)}%</b> of the way to ${F(N)}. Final lead: ${d}.`)}
+draws.push(c7);ro.observe($('race'));
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{RM=+b.dataset.r;document.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));c7()});
+
+// 8 conjectures
+const TABS=[['gold','جولدباخ','Goldbach'],['leg','ليجاندر','Legendre'],['sq1','n² + 1','n² + 1'],['twin','التوائم','Twin primes'],['mer','ميرسين','Mersenne'],['rie','ريمان','Riemann']];let T8='gold';
+const box=(a,e,ctl)=>`<p>${t(a,e)}</p>${ctl}<div class="say" id="r8" aria-live="polite"></div><div id="pairs"></div>`;
+const V={
+ gold:()=>box('هل كل عدد زوجي أكبر من 2 مجموع عددين أوليين؟ (1742). جُرّبت بالحاسوب حتى 4 × 10¹⁸.','Is every even number above 2 a sum of two primes? (1742). Checked by computer up to 4 × 10¹⁸.',`<div class="row"><input id="x8" type="number" min="4" max="2000000" step="2" value="100"><button class="go" id="all8">${t('اختبر كل الزوجيات حتى مليون','Test every even up to a million')}</button></div>`),
+ leg:()=>box('هل يوجد دائماً عدد أولي بين n² و (n+1)²؟','Is there always a prime between n² and (n+1)²?',`<div class="row"><input id="x8" type="number" min="1" max="1400" value="10"><button class="go" id="all8">${t('اختبر n حتى 1000','Test n up to 1000')}</button></div>`),
+ sq1:()=>box('هل هناك عدد لا نهائي من الأوليات على صورة n² + 1؟ (من مسائل لانداو، 1912)','Are there infinitely many primes of the form n² + 1? (one of Landau\'s problems, 1912)',`<div class="row"><input id="x8" type="number" min="1" max="1000000" value="100"></div>`),
+ twin:()=>box('هل هناك عدد لا نهائي من التوائم، أوليان الفرق بينهما 2؟','Are there infinitely many twin primes, two primes 2 apart?',`<div class="row"><input id="x8" type="number" min="10" max="2000000" value="1000"></div>`),
+ mer:()=>box('هل أوليات ميرسين 2ᵖ − 1 لا نهائية؟ نختبر بخوارزمية لوكاس-ليمر. المعروف 52 فقط، أكبرها 2¹³⁶²⁷⁹⁸⁴¹ − 1 (2024).','Are Mersenne primes 2ᵖ − 1 infinite? We test with the Lucas–Lehmer algorithm. Only 52 are known; the largest is 2¹³⁶²⁷⁹⁸⁴¹ − 1 (2024).',`<div class="row"><label for="x8">p</label><input id="x8" type="number" min="2" max="4500" value="127"><button class="go" id="all8">${t('ابحث عن كل p حتى 2300','Scan every p up to 2300')}</button></div>`),
+ rie:()=>box('فرضية ريمان تقول إن التوقّع Li(x) لعدد الأوليات قريب جداً من الحقيقة دائماً. جائزتها مليون دولار.','The Riemann hypothesis says the estimate Li(x) for the number of primes is always very close to the truth. Prize: one million dollars.',`<div class="row"><input id="x8" type="number" min="100" max="2000000" value="1000000"></div><canvas id="rc" style="height:200px;margin-top:8px"></canvas>`)};
+const LL=p=>{if(p===2)return true;const M=(1n<<BigInt(p))-1n;let s=4n;for(let i=0;i<p-2;i++)s=(s*s-2n)%M;return s===0n};
+const LI=x=>{let s=0,n=200,a=2,h=(x-a)/n;for(let i=0;i<=n;i++){const u=a+i*h,f=1/Math.log(u);s+=(i===0||i===n?1:i%2?4:2)*f}return s*h/3};
+function q8(){const x=Math.floor(+($('x8')?.value||0)),o=$('r8'),pl=$('pairs');pl.innerHTML='';
+  if(T8==='gold'){if(x<4||x%2||x>MAX){o.textContent=t('اكتب عدداً زوجياً من 4 إلى 2,000,000.','Enter an even number from 4 to 2,000,000.');return}const a=[];for(const p of P){if(p>x/2)break;if(S[x-p])a.push(p)}
+    o.innerHTML=t(`<b>${F(x)}</b> له ${F(a.length)} طريقة.`,`<b>${F(x)}</b> has ${F(a.length)} way(s).`);pl.innerHTML=a.slice(0,80).map(p=>`<span class="chip">${B(F(p)+' + '+F(x-p))}</span>`).join('')}
+  if(T8==='leg'){const lo=x*x,hi=(x+1)**2,a=[];for(let n=lo+1;n<hi;n++)if(isP(n))a.push(n);o.innerHTML=t(`بين ${F(lo)} و ${F(hi)}: <b>${a.length}</b> عدد أولي.`,`Between ${F(lo)} and ${F(hi)}: <b>${a.length}</b> primes.`);pl.innerHTML=a.slice(0,80).map(p=>`<span class="chip">${F(p)}</span>`).join('')}
+  if(T8==='sq1'){let c=0;const a=[];for(let n=1;n<=x;n++){const v=n*n+1;if(isP(v)){c++;if(a.length<40)a.push(v)}}o.innerHTML=t(`n حتى ${F(x)}: <b>${F(c)}</b> عدد أولي (${(c/x*100).toFixed(1)}%). العدد يزيد ولا يتوقف، لكن هذا ليس إثباتاً.`,`n up to ${F(x)}: <b>${F(c)}</b> primes (${(c/x*100).toFixed(1)}%). The count keeps growing, which is not a proof.`);pl.innerHTML=a.map(p=>`<span class="chip">${F(p)}</span>`).join('')}
+  if(T8==='twin'){const lim=Math.min(x,MAX);let c=0,lp=0;for(let n=5;n<=lim;n++)if(S[n]&&S[n-2]){c++;lp=n}o.innerHTML=t(`حتى ${F(lim)}: <b>${F(c)}</b> زوج توائم. آخرها ${B(F(lp-2)+' , '+F(lp))}. أقرب نتيجة مثبتة: فجوات لا تزيد عن 246 تتكرر بلا نهاية.`,`Up to ${F(lim)}: <b>${F(c)}</b> twin pairs. The last: ${B(F(lp-2)+' , '+F(lp))}. Closest proven result: gaps of at most 246 recur forever.`)}
+  if(T8==='mer'){if(x<2||x>4500)return;if(!isP(x)){o.innerHTML=t(`${x} ليس أولياً، فـ 2^${x} − 1 مركّب تلقائياً.`,`${x} is not prime, so 2^${x} − 1 is automatically composite.`);return}const d=Math.floor(x*Math.log10(2))+1,ok=LL(x);
+    o.innerHTML=t(`2^${x} − 1 (${F(d)} رقم): ${ok?'<b>أولي</b> ✅':'مركّب'}.`,`2^${x} − 1 (${F(d)} digits): ${ok?'<b>prime</b> ✅':'composite'}.`)}
+  if(T8==='rie'){const c=$('rc'),[g,w,h]=sized(c),N=Math.min(Math.max(x,100),MAX),pts=[];let k=0;for(let i=1;i<=120;i++){const v=N*i/120;while(k<P.length&&P[k]<=v)k++;pts.push([v,k,LI(v),v/Math.log(v)])}
+    const my=Math.max(...pts.map(q=>q[2])),X=v=>v/N*(w-8)+4,Y=v=>h-10-v/my*(h-20);[[2,'#ffc94a',6],[1,'#e02745',2],[3,'#6fb6ff',2]].forEach(([j,col,lw])=>{g.strokeStyle=col;g.lineWidth=lw;g.beginPath();pts.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[j])):g.moveTo(X(q[0]),Y(q[j])));g.stroke()});
+    const last=pts[pts.length-1];o.innerHTML=t(`حتى ${F(N)}: الحقيقي <b>${F(last[1])}</b>، و Li يتوقع ${F(Math.round(last[2]+1.045))}، و x/ln x يتوقع ${F(Math.round(last[3]))}. (أحمر: الحقيقي، أصفر: Li، أزرق: x/ln x)`,`Up to ${F(N)}: actual <b>${F(last[1])}</b>; Li predicts ${F(Math.round(last[2]+1.045))}; x/ln x predicts ${F(Math.round(last[3]))}. (red: actual, gold: Li, blue: x/ln x)`)}}
+function all8(){const o=$('r8');
+  if(T8==='gold'){let worst=0,wn=0,bad=0;for(let n=4;n<=1e6;n+=2){let ok=false;for(const p of P){if(S[n-p]){ok=true;if(p>worst){worst=p;wn=n}break}}if(!ok)bad++}o.innerHTML=t(`جرّبنا ${F(499999)} عدداً زوجياً: <b>${bad}</b> فشل. أصعبها ${B(F(wn)+' = '+worst+' + '+F(wn-worst))}.`,`Tested ${F(499999)} even numbers: <b>${bad}</b> failed. The hardest: ${B(F(wn)+' = '+worst+' + '+F(wn-worst))}.`)}
+  if(T8==='leg'){let bad=0,low=1e9,ln=0;for(let n=1;n<=1000;n++){let c=0;for(let v=n*n+1;v<(n+1)**2;v++)c+=S[v];if(!c)bad++;if(c<low){low=c;ln=n}}o.innerHTML=t(`n من 1 إلى 1000: <b>${bad}</b> فشل. أقل فترة فيها ${low} أولي (n = ${ln}).`,`n from 1 to 1000: <b>${bad}</b> failed. The emptiest interval has ${low} primes (n = ${ln}).`)}
+  if(T8==='mer'){o.textContent=t('يبحث...','Searching...');const found=[];let i=0;const ps=P.filter(p=>p<=2300);const step=()=>{const end=performance.now()+40;while(i<ps.length&&performance.now()<end){if(LL(ps[i]))found.push(ps[i]);i++}
+    o.innerHTML=t(`${i<ps.length?'يبحث... ':''}وجدنا <b>${found.length}</b>: p = ${found.join('، ')}`,`${i<ps.length?'Searching... ':''}Found <b>${found.length}</b>: p = ${found.join(', ')}`);if(i<ps.length)requestAnimationFrame(step)};step()}}
+function c8(){$('tabs8').innerHTML=TABS.map(([k,a,e])=>`<button data-t="${k}" aria-pressed="${k===T8}">${t(a,e)}</button>`).join('');$('t8').innerHTML=V[T8]();$('x8').oninput=q8;if($('all8'))$('all8').onclick=all8;q8()}
+$('tabs8').onclick=e=>{const b=e.target.closest('[data-t]');if(b){T8=b.dataset.t;c8()}};
+
+// 9 Wilson
+function c9(){const n=Math.max(1,Math.min(3000,Math.floor(+$('w9').value||1)));$('w9').value=$('w9r').value=n;let f=1n,m=BigInt(n+1);for(let i=2n;i<=BigInt(n);i++)f*=i;
+  const r=f%m,v=2+(n-1)*Number(r/BigInt(n)),dg=f.toString().length;
+  $('o9').innerHTML=t(`f(${n}) = <b>${v}</b>. ${v===n+1?`لأن ${n+1} أولي.`:`لأن ${n+1} ليس أولياً.`} طول ${n}! = ${F(dg)} رقم.`,`f(${n}) = <b>${v}</b>. ${v===n+1?`Because ${n+1} is prime.`:`Because ${n+1} is not prime.`} ${n}! has ${F(dg)} digits.`);
+  const a=[];for(let k=1;k<=Math.min(n,60);k++){let g=1n;for(let i=2n;i<=BigInt(k);i++)g*=i;a.push(2+(k-1)*Number((g%BigInt(k+1))/BigInt(k)))}
+  $('w9l').innerHTML=`<span class="note">${t('f(1) إلى f(60):','f(1) to f(60):')}</span> `+a.map(x=>`<span class="chip ${x===2?'c':''}">${x}</span>`).join('')}
+$('w9').oninput=c9;$('w9r').oninput=c9;
+
+// 10 toy RSA
+function rp(d){const lo=10**(d-1),hi=10**d-1;for(;;){let n=lo+Math.floor(Math.random()*(hi-lo));if(n%2===0)n++;while(n<=hi&&!isP(n))n+=2;if(n<=hi)return n}}
+function c10(){const d=+$('dg').value;$('dgO').textContent=d;}
+function rsa(){const d=+$('dg').value,p=rp(d),q=rp(d),n=BigInt(p)*BigInt(q);let t1=performance.now();const nn=Number(n);let f=0,tries=0;
+  if(nn%2===0)f=2;else for(let i=3;i*i<=nn;i+=2){tries++;if(nn%i===0){f=i;break}}const ms=performance.now()-t1;
+  $('o10').innerHTML=t(`${B(F(p)+' × '+F(q)+' = '+F(n))}<br>الضرب: عملية واحدة. التحليل بالتجربة: ${F(tries)} محاولة في ${ms.toFixed(1)} ملّي ثانية، ووجد ${F(f)}. كل رقمين إضافيين يضاعفان العمل حوالي 10 مرات.`,`${B(F(p)+' × '+F(q)+' = '+F(n))}<br>Multiplying: one step. Factoring by trial: ${F(tries)} tries in ${ms.toFixed(1)} ms, found ${F(f)}. Two more digits make the work about 10 times bigger.`)}
+$('dg').oninput=c10;$('rsa').onclick=rsa;
+
+// 11 news, 12 open, 13 known
+const NEWS=[['2004','Green–Tao','الأوليات تحوي متتاليات حسابية بأي طول تريده، مثل 5، 11، 17، 23، 29.','The primes contain arithmetic progressions of any length you like, such as 5, 11, 17, 23, 29.'],
+['2013','Yitang Zhang','أول إثبات أن فجوات محدودة الحجم (أقل من 70 مليون) بين الأوليات تتكرر بلا نهاية.','First proof that bounded gaps (under 70 million) between primes recur forever.'],
+['2013','Harald Helfgott','أثبت «جولدباخ الضعيفة»: كل عدد فردي أكبر من 5 مجموع ثلاثة أوليات.','Proved the weak Goldbach conjecture: every odd number above 5 is a sum of three primes.'],
+['2014','Maynard + Polymath','خفّضوا الفجوة المتكررة إلى 246. التوائم تحتاج 2.','Brought the recurring gap down to 246. Twin primes would need 2.'],
+['2024','Guth–Maynard','أول تحسين منذ عقود في تقدير أصفار دالة زيتا، خطوة نحو فرضية ريمان. نُشر في Annals of Mathematics 2026.','The first improvement in decades on zeros of the zeta function, a step toward the Riemann hypothesis. Published in Annals of Mathematics, 2026.'],
+['2024','Green–Sawhney','أوليات لا نهائية على صورة p² + 4q² حيث p و q أوليان، كما توقع Friedlander و Iwaniec.','Infinitely many primes p² + 4q² with p and q prime, as Friedlander and Iwaniec predicted.'],
+['2024','GIMPS · Luke Durant','أكبر عدد أولي معروف: 2¹³⁶²⁷⁹⁸⁴¹ − 1، فيه 41,024,320 رقماً، وُجد بمعالجات رسومية.','The largest known prime, 2¹³⁶²⁷⁹⁸⁴¹ − 1, with 41,024,320 digits, found with GPUs.'],
+['2024–25','Craig · van Ittersum · Ono','طرق جديدة لاكتشاف الأوليات عبر «تجزئات الأعداد» بدل القسمة.','New ways to detect primes through integer partitions instead of division.'],
+['2026','Julia Stadlmann','مسودة تخفّض الفجوة المتكررة من 246 إلى 240.','A preprint lowering the recurring gap from 246 to 240.']];
+const OPEN=[['فرضية ريمان','Riemann hypothesis','1859','الأصفار غير البديهية لدالة زيتا على خط واحد. تحدد مدى انتظام الأوليات. جائزة مليون دولار.','The non-trivial zeros of zeta lie on one line; it governs how regular the primes are. $1M prize.'],
+['حدسية جولدباخ','Goldbach conjecture','1742','كل زوجي > 2 مجموع أوليين. صحيحة حتى 4 × 10¹⁸.','Every even number > 2 is a sum of two primes. True to 4 × 10¹⁸.'],
+['التوائم','Twin primes','1849','أوليان الفرق بينهما 2 بلا نهاية؟ المثبت: فجوة ≤ 246.','Infinitely many primes 2 apart? Proven: a gap ≤ 246.'],
+['ليجاندر','Legendre','1912','أولي بين كل مربعين متتاليين؟','A prime between every two consecutive squares?'],
+['n² + 1','n² + 1','1912','أوليات لا نهائية على هذه الصورة؟','Infinitely many primes of this form?'],
+['ميرسين','Mersenne primes','—','هل هي لا نهائية؟ نعرف 52 فقط.','Are there infinitely many? We know only 52.'],
+['الأعداد التامة الفردية','Odd perfect numbers','—','هل يوجد عدد تام فردي؟ كل المعروف زوجي ومرتبط بأوليات ميرسين.','Does an odd perfect number exist? All known ones are even and tied to Mersenne primes.']];
+const KNOWN_T=[['خطوط الحلزون','Lines on the spiral','أولام / ساكس','Ulam / Sacks','1963 / 1994'],['منحنى k² + k + 41','The curve k² + k + 41','أويلر','Euler','1772'],['الأعمدة الحمراء = φ(m)','Red columns = φ(m)','دالة أويلر','Euler\'s totient','1763'],['تخطي الأعمدة الفارغة','Skipping empty columns','غربال إراتوستينس، العجلة','Sieve of Eratosthenes, wheel','~240 ق.م','~240 BC'],['الأعمدة تتعادل','Columns even out','مبرهنة ديريشليه','Dirichlet\'s theorem','1837'],['غير المربعات تكسب','Non-squares lead','سباق تشيبيشيف','Chebyshev\'s bias','1853'],['50,847,534 حتى مليار','50,847,534 below a billion','دالة عدّ الأوليات','The prime-counting function','—']];
+function texts(){
+  $('news').innerHTML=NEWS.map(([y,w,a,e])=>`<div class="card"><b class="y n">${y}</b><div style="font-weight:600">${w}</div><p>${t(a,e)}</p></div>`).join('');
+  $('open').innerHTML=`<tr><th>${t('المسألة','Problem')}</th><th>${t('منذ','Since')}</th><th>${t('السؤال','Question')}</th></tr>`+OPEN.map(([a,e,y,qa,qe])=>`<tr><td style="font-weight:600">${t(a,e)}</td><td class="n">${y}</td><td>${t(qa,qe)}</td></tr>`).join('');
+  $('known').innerHTML=`<tr><th>${t('ما لاحظناه','What we noticed')}</th><th>${t('اسمه','Its name')}</th><th>${t('منذ','Since')}</th></tr>`+KNOWN_T.map(r=>`<tr><td>${t(r[0],r[1])}</td><td>${t(r[2],r[3])}</td><td class="n">${r[5]?t(r[4],r[5]):r[4]}</td></tr>`).join('')}
+
+function all(){c1(+$('n1').value);c2();c3();c4();c5();c7();c8();c9();c10();texts();if(!$('o6').textContent)$('o6').innerHTML=t('اختر حداً.','Pick a limit.')}
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+try{if(localStorage.getItem('lang')==='en')$('lang').click();else all()}catch{all()}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+"""مولّد أعداد أولية مبني على نمط أعمدة الأسطوانة.
+
+الفكرة: لو رصّينا الأعداد في لفات طولها m، فالأعمدة اللي رقمها
+بيشارك m في قاسم كلها فاضية من الأوليات (إلا الأوليات اللي بتقسم m نفسها).
+فبنجرّب الأعمدة الحمرا بس، وبنتخطى الباقي من غير اختبار.
+"""
+from functools import lru_cache
+from math import gcd, isqrt
+
+
+@lru_cache(maxsize=64)
+def red_columns(m):
+    """أرقام الأعمدة الحمرا: من 1 لـ m، واللي مالهاش قاسم مشترك مع m."""
+    return tuple(r for r in range(1, m + 1) if gcd(r, m) == 1)
+
+
+@lru_cache(maxsize=64)
+def small_primes(m):
+    """الأوليات اللي بتقسم m (الأعمدة الصفرا)."""
+    out, n, p = [], m, 2
+    while p * p <= n:
+        if n % p == 0:
+            out.append(p)
+            while n % p == 0:
+                n //= p
+        p += 1
+    if n > 1:
+        out.append(n)
+    return tuple(out)
+
+
+def primes(limit=None, m=210):
+    """يولّد الأعداد الأولية بالترتيب.
+
+    limit: آخر رقم (None = من غير نهاية).
+    m: أرقام اللفة. الأحسن 30 أو 210 أو 2310.
+    """
+    base = small_primes(m)              # الأعمدة الصفرا: فيها 2 و3 و5 و7 نفسهم بس
+    wait = list(base)                   # بنطلّعهم في مكانهم بالترتيب
+    cols = red_columns(m)
+    found = []                          # أوليات نختبر بيها، أكبر من base
+    turn = 0
+    while True:
+        for r in cols:                  # الأعمدة الحمرا بس
+            n = turn * m + r
+            if n == 1:
+                continue
+            if limit is not None and n > limit:
+                yield from (p for p in wait if p <= limit)
+                return
+            while wait and wait[0] < n:
+                yield wait.pop(0)
+            # القسمة على 2 و3 و5 و7 مش محتاجينها: العمود الأحمر مضمون مايقبلهاش.
+            # بنقسم على الأوليات اللي لقيناها لحد الجذر التربيعي بس.
+            root, is_prime = isqrt(n), True
+            for p in found:
+                if p > root:
+                    break
+                if n % p == 0:
+                    is_prime = False
+                    break
+            if is_prime:
+                found.append(n)
+                yield n
+        turn += 1
+
+
+def is_prime(n, m=210):
+    """هل n أولي؟ نفس الفكرة: العمود الأول، وبعدين القسمة على الأعمدة الحمرا بس."""
+    if n < 2:
+        return False
+    base = small_primes(m)
+    for p in base:                      # لو n في عمود فاضي أو أصفر
+        if n % p == 0:
+            return n == p
+    cols = red_columns(m)
+    root = isqrt(n)
+    turn = 0
+    while True:
+        for r in cols:                  # قواسم محتملة من الأعمدة الحمرا بس
+            d = turn * m + r
+            if d == 1:
+                continue
+            if d > root:
+                return True
+            if n % d == 0:
+                return False
+        turn += 1
+
+
+def primes_upto(limit, m=30):
+    """كل الأوليات لحد limit بسرعة (20 مليون في ثواني).
+
+    نفس الاكتشاف: كل أولي بعد الأعمدة الصفرا هو  p = m·k + r  و r عمود أحمر.
+    بنشطب مضاعفات كل أولي (غربال)، وبعدين بنقرا الأعمدة الحمرا بس.
+    """
+    if limit < 2:
+        return []
+    flag = bytearray([1]) * (limit + 1)
+    flag[0] = flag[1] = 0
+    for p in range(2, isqrt(limit) + 1):
+        if flag[p]:
+            flag[p * p::p] = bytes(len(range(p * p, limit + 1, p)))
+    out = [p for p in small_primes(m) if p <= limit]
+    cols = red_columns(m)
+    for k in range(limit // m + 1):     # p = m·k + r
+        start = k * m
+        for r in cols:
+            n = start + r
+            if n > limit:
+                break
+            if flag[n]:
+                out.append(n)
+    out.sort()                          # الأعمدة الصفرا ممكن تيجي في النص لو m مش أولي صغير
+    return out
+
+
+def count_upto(limit, m=30, size=10_000_000):
+    """يعدّ الأوليات لحد limit (مليار وأكتر) جزء جزء، ويرجّع عدد كل عمود أحمر.
+
+    نفس المعادلة p = m·k + r: في كل جزء بنشطب المضاعفات،
+    وبعدين بنعدّ الأعمدة الحمرا بس.
+    """
+    base = primes_upto(isqrt(limit))
+    yellow = [p for p in small_primes(m) if p <= limit]
+    cols = red_columns(m)
+    count = {r % m: 0 for r in cols}
+    lo = 0
+    while lo <= limit:
+        hi = min(lo + size, limit + 1)                  # الجزء [lo, hi)
+        flag = bytearray([1]) * (hi - lo)
+        for p in base:
+            if p * p >= hi:
+                break
+            start = max(p * p, (lo + p - 1) // p * p)
+            flag[start - lo::p] = bytes(len(range(start, hi, p)))
+        for i in range(lo, min(hi, 2)):
+            flag[i - lo] = 0                            # 0 و 1 مش أوليات
+        for r in count:                                 # الأعمدة الحمرا بس
+            first_n = lo + (r - lo) % m
+            count[r] += flag[first_n - lo::m].count(1)
+        lo = hi
+    total = len(yellow) + sum(count.values())
+    return total, count
+
+
+def primes_between(lo, hi, m=30):
+    """الأوليات من lo لحد hi (بما فيهم)، من غير ما نبدأ من الصفر.
+
+    بنشطب مضاعفات الأوليات الصغيرة (لحد جذر hi) جوه المدى بس،
+    وبعدين بناخد الأعمدة الحمرا p = m·k + r.
+    """
+    lo = max(lo, 0)
+    if hi < lo:
+        return []
+    flag = bytearray([1]) * (hi - lo + 1)
+    for p in primes_upto(isqrt(hi)):
+        start = max(p * p, (lo + p - 1) // p * p)
+        flag[start - lo::p] = bytes(len(range(start, hi + 1, p)))
+    out = [p for p in small_primes(m) if lo <= p <= hi]
+    cols = set(red_columns(m))
+    for n in range(max(lo, 2), hi + 1):
+        if flag[n - lo] and ((n - 1) % m + 1) in cols:
+            out.append(n)
+    return sorted(out)
+
+
+def last_primes(count, below):
+    """آخر count عدد أولي قبل below."""
+    width = 2 * count * max(10, len(str(below)) * 3)    # مدى كفاية، ونوسّعه لو لزم
+    while True:
+        got = primes_between(max(0, below - width), below - 1)
+        if len(got) >= count or width >= below:
+            return got[-count:]
+        width *= 2
+
+
+def first(k, m=210):
+    """أول k عدد أولي."""
+    out = []
+    for p in primes(m=m):
+        out.append(p)
+        if len(out) == k:
+            return out
+
+
+if __name__ == "__main__":
+    print("أول 30 عدد أولي:", first(30))
+    import time
+    t = time.time()
+    big = primes_upto(20_000_000)
+    print(f"الأوليات لحد 20 مليون: {len(big):,} عدد، آخرهم {big[-1]:,} ({time.time() - t:.1f} ثانية)")
+    for m in (6, 30, 210, 2310):
+        c = len(red_columns(m))
+        print(f"لفة {m}: نجرّب {c} عمود من {m} = نتخطى {100 - c * 100 / m:.0f}% من الأرقام")

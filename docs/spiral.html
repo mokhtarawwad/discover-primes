@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حلزون الأعداد الأولية</title>
+<meta name="claude:search" content="Compact full-screen interactive Sacks spiral (round Ulam spiral) of the numbers 1 to 1,000,000, in Arabic. Pinch or scroll to zoom, drag to move, tap a number to see its factors and its family. Lines can join each prime to the next, to its nearest neighbour or along its curve. A 3D view turns the spiral into a cone, a cylinder whose columns are remainders, or a landscape whose ridges are prime-rich curves, and you fly through it with one or two fingers, with its diameter and height adjustable and marked as dimensions. Famous sequences (primes, squares, cubes, triangular, Fibonacci, powers of two, factorials, perfect numbers) are ticked on or off in a drop-down list, each with its rule and its own colour, or primes are coloured by quadratic curve, by gap to the nearest prime, by last digit, or every number by its smallest factor. Ivory disc on a deep teal ground.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#0d474d;--deep:#083339;--ink:#fdf7e8;--soft:#bfd8d6;--hot:#ffc94a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 Alexandria,Tahoma,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;align-items:center;gap:12px;padding:8px 14px}
+h1{font-size:20px;line-height:1.2;font-weight:800;margin:0;flex:1}
+form{display:flex;background:var(--deep);border-radius:10px;overflow:hidden}
+#q{width:104px;height:44px;border:0;background:none;padding:0 12px;font-size:16px}
+#q::placeholder{color:var(--soft)}
+form button{padding:0 14px;background:var(--hot);color:#2a2000;font-weight:600}
+.row{display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px;scrollbar-width:none;flex:none}
+.row button{flex:none;padding:0 14px;border-radius:10px;font-size:14px;white-space:nowrap;background:var(--deep)}
+#modes [aria-pressed=true]{background:var(--ink);color:#0d2f33;font-weight:600}
+</style>
+
+</head>
+<body>
+<header><h1>حلزون الأعداد الأولية</h1>
+<div id="tabs" role="group" aria-label="الشكل"><button data-f="flat">مسطح</button><button data-f="cone">مخروط</button><button data-f="cyl">أسطوانة</button><button data-f="land">تضاريس</button></div>
+<button id="more" aria-expanded="false" aria-controls="set">خيارات</button><div hidden><button id="v2"></button><button id="v3"></button></div>
+</header>
+
+<style>
+main{flex:1;position:relative;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.zoom{position:absolute;inset-inline-start:12px;bottom:12px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;background:var(--deep);font-size:22px;line-height:1}
+.forms{display:none;position:absolute;inset-inline-end:12px;bottom:12px;gap:6px;flex-direction:column-reverse;align-items:flex-end}.v3 .forms{display:flex}
+.forms select,.forms label{height:44px;border:0;border-radius:10px;background:var(--deep);color:var(--ink);font:14px Alexandria,Tahoma,sans-serif;padding:0 10px}
+.forms label{display:flex;align-items:center;gap:8px;padding-inline-end:4px}.forms label[hidden]{display:none}
+.forms input{width:64px;height:36px;border:0;border-radius:8px;background:var(--bg);text-align:center;font-size:16px}
+.zoom #fit{font-size:13px}
+#g3,#lb{display:none}#lb{pointer-events:none}
+.d3 #g3,.d3 #lb{display:block}.d3 #c{opacity:0}.d3 #flat{display:none}
+.view{position:absolute;inset-inline-start:12px;top:6px;display:flex;border-radius:10px;overflow:hidden;background:var(--deep)}
+.view button{padding:0 14px;font-size:14px}.view [aria-pressed=true]{background:var(--hot);color:#2a2000;font-weight:600}
+#panel{position:absolute;inset:0;z-index:2;background:var(--deep);display:flex;flex-direction:column;max-width:560px}
+#panel[hidden]{display:none}
+.top{display:flex;gap:8px;padding:10px 14px}.top button{padding:0 16px;border-radius:10px;background:var(--bg);font-size:14px}
+.top #done{margin-inline-start:auto;background:var(--hot);color:#2a2000;font-weight:600}
+#list{overflow-y:auto;overscroll-behavior:contain;padding:0 14px 10px}
+.q{display:flex;align-items:center;gap:12px;min-height:58px;border-top:1px solid #1d5a60}
+.q label{flex:1;display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer}
+.q input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--hot)}
+.q span{line-height:1.4}.q small{display:block;font-size:13px;color:var(--soft)}
+.q input[type=color]{width:46px;height:44px;flex:none;border:0;padding:4px;background:none;cursor:pointer}
+.q input[type=number]{width:76px;height:44px;border:0;border-radius:8px;background:var(--bg);text-align:center;font-size:16px}
+</style>
+<main id="stage"><canvas id="flat"></canvas><canvas id="g3"></canvas><canvas id="lb"></canvas><canvas id="c" tabindex="0" aria-label="حلزون الأعداد. الأسهم للتحريك، + و - للتكبير"></canvas>
+
+<div class="forms"><select id="form" aria-label="الشكل الثلاثي"><option value="cone">مخروط</option><option value="cyl">أسطوانة: أعمدة</option><option value="land">تضاريس: قمم</option></select><label id="modL" hidden>أرقام اللفة<input id="mod" type="number" inputmode="numeric" min="1" max="1000" value="30" list="mods"></label><datalist id="mods"><option value="6"><option value="30"><option value="210"></datalist></div>
+<aside id="cols" hidden aria-label="عدد الأوليات في كل عمود"><div id="sum"></div><button id="det" aria-expanded="false">كل عمود لوحده</button><button id="cmpb">قارن كل اللفات 1–1000</button><div id="tab" hidden></div></aside>
+<div class="zoom"><button id="in" aria-label="تكبير">+</button><button id="out" aria-label="تصغير">−</button><button id="fit">الكل</button><button id="full" aria-label="ملء الشاشة" aria-pressed="false"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5"/></svg></button></div>
+<section id="cmp" hidden aria-label="مقارنة اللفات من 1 لـ 1000">
+<div class="top"><b>كل اللفات من 1 لـ 1000</b><button id="cx">اقفل</button></div>
+<div class="body">
+<p class="key">كل نقطة لفة. كل ما تعلى، نسبة الأعمدة الفاضية أكبر. المس نقطة تعرف تفاصيلها.</p>
+<canvas id="sc" aria-label="نسبة الأعمدة الفاضية لكل لفة"></canvas>
+<div id="hit" aria-live="polite"></div>
+<ul>
+<li><b>الفاضي = صفر</b> معناه إن اللفة نفسها عدد أولي (أو 1). ده حصل 169 مرة: 1 و168 أولي.</li>
+<li><b>الأكتر فاضية</b> هي اللي بتتقسم على أوليات صغيرة كتير: 6 ثم 30 ثم 210 ثم 840 (76.7%).</li>
+<li><b>الأعمدة الصفرا</b> عددها = عدد الأوليات اللي بتقسم اللفة. <bdi dir="ltr" style="white-space:nowrap">30 = 2 × 3 × 5</bdi>، يبقى 3.</li>
+<li><b>الأعمدة الحمرا متعادلة:</b> لفة 10 لحد المليون فيها 19,617 و19,665 و19,621 و19,593.</li>
+</ul>
+<div class="srt"><button data-s="m" aria-pressed="true">بالترتيب</button><button data-s="e" aria-pressed="false">الأكتر فاضية</button><button data-s="z" aria-pressed="false">من غير فاضي</button></div>
+<table><thead><tr><th>اللفة</th><th>فيها أوليات</th><th>أولي واحد</th><th>فاضية</th><th>أوليات العمود*</th></tr></thead><tbody id="rows"></tbody></table>
+<button id="mr">اعرض أكتر</button>
+<p class="key">* متوسط الأوليات في كل عمود أحمر لحد مليون (المجموع 78,498). المس أي صف يفتح الأسطوانة بتاعته.</p>
+</div></section>
+<section id="panel" hidden aria-label="اختيار المتتاليات">
+<div class="top"><button id="all">الكل</button><button id="none">ولا واحدة</button><button id="done">تم</button></div>
+<div id="list"></div></section></main>
+<style>
+footer{background:var(--deep);padding-top:10px;flex:none}
+#info{margin:0;padding:0 14px 8px;font-size:15px;min-height:54px}
+#info b{color:var(--hot)}
+#fams button{background:var(--bg);display:flex;align-items:center;gap:8px}
+#fams i{width:16px;height:16px;border-radius:4px;flex:none}
+.line{display:flex;align-items:flex-start}.line .row{flex:1}
+#pick{flex:none;margin-inline-start:14px;padding:0 12px;border-radius:10px;background:var(--hot);color:#2a2000;font-weight:600;font-size:14px}
+#pick::after{content:'';display:inline-block;margin-inline-start:8px;border:5px solid transparent;border-bottom-color:currentColor;border-top:0;vertical-align:2px}
+#pick[aria-expanded=true]::after{transform:rotate(180deg)}
+#pick[hidden]{display:none}
+#fams small{font-size:13px;color:var(--soft)}
+#fams [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--hot)}
+.lim{display:flex;align-items:center;gap:12px;padding:0 14px 6px;font-size:14px}
+#lim{flex:1;height:44px;accent-color:var(--hot);direction:ltr}
+#play{padding:0 14px;border-radius:10px;background:var(--bg)}
+#dims{display:none;gap:14px;padding:0 14px 6px;align-items:end;font-size:14px}
+.v3 #dims{display:flex}
+#dims div{flex:1}#dims label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#dims input[type=number]{width:76px;height:44px;border:0;border-radius:8px;background:var(--bg);text-align:center;font-size:16px}
+#dims input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);direction:ltr;display:block}
+#orig{padding:0 12px;border-radius:10px;background:var(--bg);font-size:14px}
+#cells{display:flex;gap:8px;padding:0 14px 4px}
+#cells label{flex:1;font-size:13px;color:var(--soft);line-height:1.6}#cells #lk{flex:1.35}
+#cells input,#cells select{display:block;width:100%;height:44px;border:0;border-radius:8px;background:var(--bg);color:var(--ink);text-align:center;font:600 16px Alexandria,Tahoma,sans-serif;padding:0 6px}#cells select{font-size:14px}
+</style>
+<footer>
+
+<p id="info" aria-live="polite"></p>
+<div id="set" hidden>
+<div class="top1"><select id="modes" aria-label="طريقة التلوين"></select><form id="find"><input id="q" inputmode="numeric" autocomplete="off" aria-label="ابحث عن رقم" placeholder="رقم"><button>اذهب</button></form></div>
+<div class="line"><button id="pick" aria-expanded="false" aria-controls="panel"></button><div class="row" id="fams" aria-label="العائلات"></div></div>
+<div id="dims">
+<div><label for="wN">القطر<input id="wN" type="number" inputmode="decimal" min="1"></label><input id="wR" type="range" min="0.3" max="3" step="0.02" value="1" aria-label="قطر المخروط"></div>
+<div><label for="hN">الطول<input id="hN" type="number" inputmode="decimal" min="0"></label><input id="hR" type="range" min="0" max="5" step="0.02" value="1.5" aria-label="طول المخروط"></div>
+<button id="orig">الأصل</button></div>
+<div id="cells">
+<label>الأرقام لحد<input id="n" type="number" inputmode="numeric" min="100" max="1000000" value="10000"></label>
+<label>كم أولي يظهر<input id="pk" type="number" inputmode="numeric" min="1" max="78498" placeholder="الكل"></label>
+<label id="lk">خطوط بينهم<select id="link"><option value="">لا</option><option value="next">نعم، للي بعده</option><option value="near">لأقرب أولي حواليه</option><option value="curve">على نفس المنحنى</option></select></label></div>
+<div class="lim"><button id="play">ارسم</button><input id="lim" type="range" min="0" max="1000" step="1" value="500" aria-label="آخر رقم"></div>
+</div></footer>
+<style id="compact">
+#tabs{display:flex;border-radius:8px;overflow:hidden;background:var(--deep)}#tabs button{min-height:34px;padding:0 13px;font-size:13px;white-space:nowrap;border-radius:0}#tabs [aria-pressed=true]{background:var(--hot);color:#2a2000;font-weight:600}
+header{justify-content:space-between}header #more{min-height:34px;padding:0 12px;font-size:13px;border-radius:8px;background:var(--deep);flex:none}header #more[aria-expanded=true]{background:var(--ink);color:#0d2f33}
+@media(max-width:400px){#tabs button{padding:0 9px}}
+#set>div{flex:1 1 300px}.top1{display:flex;gap:8px}.top1 #modes{flex:1;max-width:none;background:var(--bg)!important}.top1 form{background:var(--bg)}.top1 form{border-radius:8px;flex:none}.top1 #q{width:70px;height:30px;padding:0 8px;font-size:13px}#set .line{padding:0}#set .row{padding:0}
+main .forms #form{display:none}
+#cols{position:absolute;top:8px;inset-inline-end:8px;width:178px;max-height:calc(100% - 56px);display:flex;flex-direction:column;background:var(--deep);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5}#cols[hidden]{display:none}
+#sum p{margin:0;display:flex;align-items:center;gap:7px;min-height:22px}#sum b{margin-inline-start:auto;font-size:14px}#sum i,#tab i{border-radius:3px;height:11px;flex:none}#sum i{width:11px}
+#sum .t{border-top:1px solid #2b666c;margin-top:3px;padding-top:3px;font-weight:600}
+#cols button{font-size:12px;min-height:28px;border-radius:7px;background:var(--bg);padding:0 8px;margin-top:6px;flex:none}
+#tab{overflow-y:auto;margin-top:4px;overscroll-behavior:contain}#cols #tab button{display:flex;align-items:center;gap:6px;width:100%;margin:0;background:none;padding:0;min-height:24px}#tab span{width:52px;text-align:start;flex:none}#tab u{flex:1;text-decoration:none;display:flex}#tab b{width:30px;text-align:end;flex:none}
+@media(max-width:480px){#cols{width:154px;font-size:11px}}
+#cmp{position:absolute;inset:0;z-index:3;background:var(--deep);display:flex;flex-direction:column;font-size:13px}#cmp[hidden]{display:none}
+#cmp .top{display:flex;align-items:center;justify-content:space-between;padding:6px 14px}#cmp button{min-height:32px;font-size:12px;border-radius:8px;background:var(--bg);padding:0 12px}#cmp #cx{background:var(--hot);color:#2a2000;font-weight:600}
+#cmp .body{overflow-y:auto;overscroll-behavior:contain;padding:0 14px 14px;width:100%;max-width:820px;margin:0 auto}
+#sc{position:static;width:100%;height:220px;display:block;touch-action:pan-y;cursor:pointer}.key{margin:0 0 6px;color:var(--soft);font-size:12px}
+#hit{min-height:40px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}#hit button{background:var(--hot)!important;color:#2a2000}
+#cmp ul{margin:4px 0 10px;padding-inline-start:18px;line-height:1.75}#cmp li b{color:var(--hot)}
+.srt{display:flex;gap:6px;margin-bottom:6px}.srt [aria-pressed=true]{background:var(--ink)!important;color:#0d2f33}
+#cmp table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}#cmp th{font-size:11px;font-weight:400;color:var(--soft);padding:4px 2px}#cmp td{text-align:center;padding:6px 2px;border-top:1px solid #1d5a60}#rows tr{cursor:pointer}#rows tr:hover{background:var(--bg)}#rows td:first-child{font-weight:600}#mr{width:100%;margin:8px 0}
+/* compact chrome: the drawing gets the screen */
+body{font-size:14px}
+header{gap:8px;padding:5px 10px}
+h1{font-size:14px;white-space:nowrap}
+#modes{height:34px;max-width:170px;border:0;border-radius:8px;background:var(--deep);color:var(--ink);font:13px Alexandria,Tahoma,sans-serif;padding:0 8px}
+header .view{position:static;border-radius:8px;flex:none}header .view button{min-height:34px;padding:0 10px;font-size:12px;white-space:nowrap}
+header form{border-radius:8px;flex:none}header #q{width:78px;height:34px;padding:0 8px;font-size:13px}header form button{min-height:34px;min-width:0;padding:0 10px;font-size:12px}
+@media(max-width:620px){h1{display:none}#modes{flex:1}}
+@media(max-width:400px){header #q{width:62px}header .view button{padding:0 8px}}
+main .zoom{gap:4px;bottom:8px;inset-inline-start:8px}main .zoom button{width:32px;height:32px;min-height:0;font-size:17px;border-radius:8px;display:grid;place-items:center;padding:0;opacity:.88}main .zoom #fit{font-size:11px}
+main .forms{gap:4px;bottom:8px;inset-inline-end:8px}main .forms select,main .forms label{height:32px;font-size:12px;border-radius:8px;opacity:.92}main .forms input{height:26px;width:72px;padding:0;font-size:13px}
+footer{padding-top:5px}
+footer .line{align-items:center;gap:6px;padding:0 10px 4px}
+footer .line .row{padding:0;gap:5px}
+footer #pick,footer #more{min-height:30px;margin:0;padding:0 10px;font-size:12px;border-radius:8px;white-space:nowrap;flex:none}
+footer #more{background:var(--bg)}footer #more[aria-expanded=true]{background:var(--ink);color:#0d2f33}
+footer #fams button{min-height:30px;padding:0 9px;font-size:12px;gap:6px;border-radius:8px}footer #fams i{width:11px;height:11px;border-radius:3px}footer #fams small{font-size:11px}
+footer #info{min-height:0;max-width:90ch;padding:3px 12px 7px;font-size:13px;line-height:1.6;text-align:center;margin:0 auto}
+#set{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0 10px 6px;align-items:center}#set[hidden]{display:none}
+#set #cells,#set #dims,#set .lim{padding:0;gap:8px;font-size:12px;align-items:center;flex:1 1 300px}
+#set #cells label{font-size:11px;line-height:1.5}#set input[type=number],#set select{height:30px;font-size:13px;border-radius:6px}#set select{font-size:12px}
+#set #dims label{font-size:12px}#set #dims input[type=number]{width:62px}#set input[type=range]{height:24px}
+#set button{min-height:30px;padding:0 10px;font-size:12px;border-radius:8px}
+main #panel .q,main #panel .q label{min-height:42px}main #panel .q span{font-size:13px}main #panel .q small{font-size:11px}
+main #panel .q input[type=checkbox]{width:19px;height:19px}main #panel .q input[type=color]{width:36px;height:32px}main #panel .q input[type=number]{height:32px;width:62px;font-size:13px}
+main #panel .top{padding:6px 14px}main #panel .top button{min-height:32px;font-size:12px}
+.full header,.full footer,.full .forms{display:none!important}
+.full #full{background:var(--hot);color:#2a2000}
+@media(pointer:coarse){input[type=number],#q{font-size:16px!important}}
+</style>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),MAX=1000000,TOP=MAX+8,TAU=Math.PI*2;
+// smallest prime factor of every number
+const spf=new Uint32Array(TOP+1);
+for(let i=2;i<=TOP;i++)if(!spf[i]){spf[i]=i;if(i*i<=TOP)for(let j=i*i;j<=TOP;j+=i)if(!spf[j])spf[j]=i}
+const prime=n=>n>1&&spf[n]===n,fmt=n=>n.toLocaleString('en-US');
+
+// colours: {f: fill, t: text that reads on it}
+function col(h,s,l){
+  const a=s*Math.min(l,1-l),f=k=>{k=(k+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};
+  const c=[f(0),f(8),f(4)],lin=c.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  return{f:`rgb(${c.map(v=>Math.round(v*255))})`,t:.2126*lin[0]+.7152*lin[1]+.0722*lin[2]>.24?'#14262a':'#fff'};
+}
+const C=(...a)=>col(...a);
+
+// Curve families. On this spiral k²+c runs to the east, k²+k+c to the west.
+const key=(s,c)=>s+':'+c,poly=f=>'k²'+(f.s?' + k':'')+(f.c?(f.c>0?' + ':' − ')+Math.abs(f.c):'');
+const famOf=n=>{const m=Math.round(2*Math.sqrt(n)),k=m>>1,s=m&1;return key(s,n-k*k-(s?k:0))};
+const curve=(f,N)=>{const a=[];for(let k=0;;k++){const v=k*k+(f.s?k:0)+f.c;if(v>N)break;if(v>0&&a[a.length-1]!==v)a.push(v)}return a};
+const curveP=(f,N)=>{let p=0;for(let k=!f.s&&!f.c?1:0,v;(v=k*k+(f.s?k:0)+f.c)<=N;k++)if(v>1&&spf[v]===v)p++;return p};
+const onCurve=(f,n)=>{const v=n-f.c,k=Math.floor(Math.sqrt(Math.max(0,v)));return v>=0&&k*k+(f.s?k:0)===v||(f.s&&v>=0&&(k-1)*k===v)};
+const curves=new Map(),SPAN=520,curveIx=new Uint16Array(4*SPAN);
+for(let s=0;s<2;s++)for(let c=-505;c<=505;c++){const f={id:key(s,c),s,c};f.p=curveP(f,MAX);curves.set(f.id,f)}
+const curveList=[...curves.values()].sort((a,b)=>b.p-a.p);
+curveList.forEach((f,i)=>{f.rank=i;f.col=C((8+i*137.508)%360,i%2?.72:.8,[.42,.5,.34][i%3]);curveIx[f.s*2*SPAN+f.c+SPAN]=i+1});
+
+const gap=n=>{for(let d=2;d<=6;d+=2)if((n-d>1&&prime(n-d))||isP(n+d))return d;return 8};
+function isP(n){if(n<2)return false;if(n<=TOP)return prime(n);for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true}
+const cat=(id,name,c)=>({id,name,col:c});
+const upto=fn=>{const a=new Set();for(let k=1;;k++){const v=fn(k);if(v>MAX)return a;a.add(v)}};
+const some=set=>({has:n=>set.has(n),cnt:N=>{let c=0;for(const v of set)if(v<=N)c++;return c},each:f=>set.forEach(f)});
+const rule=(has,cnt,dense=true)=>({has,cnt,dense,each:f=>{for(let n=1;n<=MAX;n++)if(has(n))f(n)}});
+const fib=new Set([1]);for(let a=1,b=2;b<=MAX;[a,b]=[b,a+b])fib.add(b);
+const fact=k=>k<2?1:k*fact(k-1),piN=new Uint32Array(MAX+1),twN=new Uint32Array(MAX+1),isTwin=n=>prime(n)&&(n>4&&prime(n-2)||prime(n+2));for(let n=1;n<=MAX;n++){piN[n]=piN[n-1]+(prime(n)?1:0);twN[n]=twN[n-1]+(isTwin(n)?1:0)}
+// rarest first: a number in several sequences takes the first one's colour
+const multiples=k=>rule(n=>n%k===0,N=>Math.floor(N/k));
+const F=t=>'\u2066'+t+'\u2069';
+const seqs=[
+  ['perfect','تامة','مجموع قواسمه = نفسه','6، 28، 496',C(320,.8,.36),new Set([6,28,496,8128]),0],
+  ['fact','مضروب',F('n!'),'1، 2، 6، 24',C(20,.55,.3),upto(fact),0],
+  ['mers','ميرسين',F('2ⁿ − 1'),'1، 3، 7، 15',C(300,.35,.6),upto(k=>2**k-1),0],
+  ['pow','قوى 2',F('2ⁿ'),'2، 4، 8، 16',C(190,.9,.34),upto(k=>2**k),0],
+  ['fib','فيبوناتشي',F('F(n) = F(n−1) + F(n−2)'),'1، 2، 3، 5، 8',C(28,.95,.52),fib,0],
+  ['lucas','لوكاس',F('L(n) = L(n−1) + L(n−2)'),'1، 3، 4، 7، 11',C(10,.6,.62),(()=>{const a=new Set();for(let x=1,y=3;x<=MAX;[x,y]=[y,x+y])a.add(x);return a})(),0],
+  ['cube','مكعبة',F('n³'),'1، 8، 27، 64',C(275,.55,.5),upto(k=>k**3),0],
+  ['hex','سداسية',F('n(2n − 1)'),'1، 6، 15، 28',C(165,.6,.34),upto(k=>k*(2*k-1)),0],
+  ['pent','خماسية',F('n(3n − 1) / 2'),'1، 5، 12، 22',C(240,.5,.62),upto(k=>k*(3*k-1)/2),0],
+  ['sq','مربعة',F('n²'),'1، 4، 9، 16',C(212,.8,.44),upto(k=>k*k),0],
+  ['pron','مستطيلة',F('n(n + 1)'),'2، 6، 12، 20',C(75,.6,.42),upto(k=>k*(k+1)),0],
+  ['tri','مثلثية',F('n(n + 1) / 2'),'1، 3، 6، 10',C(46,.95,.55),upto(k=>k*(k+1)/2),0],
+  ['pal','متناظرة','تتقري من الناحيتين','11، 22، 121',C(330,.7,.7),new Set(Array.from({length:MAX},(_,k)=>k+1).filter(n=>String(n)===[...String(n)].reverse().join(''))),0],
+  ['twin','توأم أولية',F('p , p ± 2')+' أوليين','3، 5، 7، 11',C(15,.85,.45),rule(isTwin,N=>twN[N]),0],
+  ['prime','أولية','ملوش قاسم غير 1 ونفسه','2، 3، 5، 7',C(350,.75,.52),rule(prime,N=>piN[N]),1],
+  ['mult','مضاعفات','','',C(180,.45,.6),null,0],
+  ['even','زوجية',F('2n'),'2، 4، 6، 8',C(205,.45,.72),multiples(2),0],
+  ['odd','فردية',F('2n − 1'),'1، 3، 5، 7',C(40,.5,.75),rule(n=>n%2===1,N=>Math.ceil(N/2)),0]
+].map(([id,name,fx,ex,col,set,on])=>({id,name,fx,ex,col,set:set instanceof Set?some(set):set,on:!!on}));
+const Q=Object.fromEntries(seqs.map(q=>[q.id,q]));let mk=3;
+function setMult(k){mk=k;const q=Q.mult;q.name='مضاعفات '+k;q.fx=F(k+'n');q.ex=[1,2,3].map(i=>i*k).join('، ');q.set=multiples(k)}
+setMult(3);
+const hexOf=c=>c.f[0]==='#'?c.f:'#'+c.f.match(/\d+/g).map(v=>(+v).toString(16).padStart(2,'0')).join('');
+const fromHex=h=>{const l=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return{f:h,t:.2126*l[0]+.7152*l[1]+.0722*l[2]>.24?'#14262a':'#fff'}};
+const KEY='spiral-sequences-2';
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({mk,q:seqs.map(q=>[q.id,q.on,hexOf(q.col)])}))}catch{}};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d){if(d.mk>=2&&d.mk<=5000)setMult(d.mk|0);for(const[id,on,h]of d.q)if(Q[id]){Q[id].on=!!on;if(/^#[0-9a-f]{6}$/i.test(h))Q[id].col=fromHex(h)}}}catch{}
+const modes={
+  seq:{name:'أشهر المتتاليات',of:n=>{for(const q of seqs)if(q.on&&q.set.has(n))return q.id;return null},list:seqs,
+    hint:'IDEA'},
+  curve:{name:'عائلات المنحنيات',of:n=>prime(n)?famOf(n):null,get:id=>curves.get(id),
+    hint:'كل لون عائلة أعداد أولية على منحنى واحد بمعادلة واحدة. المس رقم أو عائلة عشان تظهر لوحدها.'},
+  gap:{name:'التوائم والأقارب',of:n=>prime(n)?gap(n):null,hint:'اللون حسب الفرق بين العدد الأولي وأقرب أولي له بفرق زوجي.',
+    list:[cat(2,'توأم، فرق 2',C(350,.75,.46)),cat(4,'أبناء عم، فرق 4',C(212,.75,.42)),cat(6,'فرق 6',C(42,.9,.5)),cat(8,'معزول، أكبر من 6',C(275,.4,.42))]},
+  digit:{name:'آخر رقم',of:n=>prime(n)?(n<6&&n!==3?0:n%10):null,hint:'بعد 5، أي عدد أولي آخره 1 أو 3 أو 7 أو 9 بس.',
+    list:[cat(1,'آخره 1',C(350,.75,.46)),cat(3,'آخره 3',C(212,.75,.42)),cat(7,'آخره 7',C(42,.9,.5)),cat(9,'آخره 9',C(165,.7,.32)),cat(0,'2 و5',C(275,.4,.42))]},
+  mult:{name:'كل الأعداد',of:n=>n<2?null:prime(n)?1:spf[n]>7?11:spf[n],hint:'كل الأعداد ملونة: الأولي لوحده، والباقي حسب أصغر عدد أولي يقسمه.',
+    list:[cat(1,'أولي',C(350,.8,.46)),cat(2,'مضاعفات 2',C(190,.3,.82)),cat(3,'مضاعفات 3',C(42,.85,.66)),cat(5,'مضاعفات 5',C(212,.6,.6)),cat(7,'مضاعفات 7',C(150,.45,.45)),cat(11,'أصغر قاسم 11+',C(275,.35,.5))]}
+};
+for(const m of Object.values(modes))if(m.list){const map=new Map(m.list.map(x=>[x.id,x]));m.get=id=>map.get(id)}
+
+const cats=m=>{if(!m.cats){const at=new Map(m.list.map((x,i)=>[x.id,i+1]));m.cats=new Uint8Array(MAX+1);for(let n=1;n<=MAX;n++){const id=m.of(n);if(id!=null)m.cats[n]=at.get(id)}}return m.cats};
+const TEX=1024,texels=new Uint8Array(TEX*TEX*4),ci=new Uint16Array(MAX+1);let pal=[null],dots=[],texNew=true;
+const colAt=n=>pal[ci[n]];
+let mode='seq',view=2,dirty=true,N=10000,sel=null,pick=0,W=0,H=0,sc=1,ox=0,oy=0,timer=0,queued=false;
+const redraw=()=>{if(!queued){queued=true;save();requestAnimationFrame(()=>{queued=false;draw()})}};
+function paint(){ // palette index of every number for the current mode and selection
+  const m=modes[mode];pal=[null];dots=[];ci.fill(0);
+  const add=c=>{pal.push(c);return pal.length-1};
+  if(mode==='curve'){
+    if(sel!=null){const f=curves.get(sel),d=add(DIM),a=add(SOFT),b=add(f.col);for(let n=2;n<=MAX;n++)if(spf[n]===n)ci[n]=d;for(const n of curve(f,MAX)){ci[n]=prime(n)?b:a;if(prime(n))dots.push(n)}}
+    else{for(const f of curveList)add(f.col);for(let n=2;n<=MAX;n++)if(spf[n]===n){const m2=Math.round(2*Math.sqrt(n)),k=m2>>1,s=m2&1;ci[n]=curveIx[s*2*SPAN+n-k*k-(s?k:0)+SPAN]}}
+  }else if(mode==='seq'){const e=lastP();
+    for(const q of(sel!=null?[Q[sel]]:seqs.filter(q=>q.on).reverse())){const i=add(q.col);const lim=q.id==='prime'||q.id==='twin'?e:MAX;q.set.each(n=>{if(n<=lim)ci[n]=i});if(!q.set.dense)q.set.each(n=>dots.push(n))}
+  }else{const a=cats(m),d=add(DIM);const ix=[0,...m.list.map(x=>sel==null||x.id===sel?add(x.col):-1)];
+    for(let n=1;n<=MAX;n++){const v=ix[a[n]];ci[n]=v<0?(spf[n]===n?d:0):v}}
+  if(K&&mode!=='seq')for(let n=lastP()+1;n<=MAX;n++)if(spf[n]===n)ci[n]=0;
+  const rgb=pal.map(c=>c?(c===SOFT?'#a9b8b4':hexOf(c)).match(/\w\w/g).map(h=>parseInt(h,16)):[0,0,0]);
+  for(let n=1,o=4;n<=MAX;n++,o+=4){const i=ci[n],c=rgb[i];texels[o]=c[0];texels[o+1]=c[1];texels[o+2]=c[2];texels[o+3]=i?255:0}
+  texNew=dirty=true;redraw();
+}
+const DIM={f:'#ddd6c4',t:'#6d6a5e'},SOFT={f:'#fff',t:'#14262a',ring:1};
+
+// cell n covers turns √(n−½)…√(n+½), one unit thick
+function cell(n){
+  const a=Math.sqrt(n-.5),b=Math.sqrt(n+.5),k=sc<3&&n>60?1:Math.max(2,Math.ceil((b-a)*40));
+  for(let i=0;i<=k;i++){const t=a+(b-a)*i/k,r=(t+.5)*sc,x=ox+r*Math.cos(t*TAU),y=oy-r*Math.sin(t*TAU);i?g.lineTo(x,y):g.moveTo(x,y)}
+  for(let i=k;i>=0;i--){const t=a+(b-a)*i/k,r=Math.max(0,t-.5)*sc;g.lineTo(ox+r*Math.cos(t*TAU),oy-r*Math.sin(t*TAU))}
+  g.closePath();
+}
+// every number within q of the plane point (cx,cy), without walking all of them
+function around(cx,cy,q,f){
+  const d=Math.hypot(cx,cy),lo=Math.max(0,d-q),hi=d+q,w=d>q?Math.asin(q/d)/TAU+.4/(lo+1):1;
+  if(w>=.49){const e=Math.min(N,Math.ceil((hi+1)**2));for(let n=1;n<=e;n++)f(n);return}
+  const a=Math.atan2(cy,cx)/TAU,a0=a-w,a1=a+w;
+  for(let j=Math.floor(lo-a1)-1;j<=hi-a0+1;j++){if(j+a1<=0)continue;const e=Math.min(N,Math.floor((j+a1)**2));for(let n=Math.max(1,Math.ceil(Math.max(0,j+a0)**2));n<=e;n++)f(n)}
+}
+// The far view is a shader: each pixel works out which numbers it covers and reads their colours.
+const GLSL=`uniform sampler2D tex;uniform float N;vec3 cs;float ca,cn;
+void look(vec2 p){float r=length(p),a=atan(p.y,p.x)/6.283185307;if(a<0.)a+=1.;float j=floor(r-a+.5),n=j*j+floor(2.*j*a+a*a+.5);
+ if(j<0.||n<1.||n>N)return;cn+=1.;float v=floor(n/1024.);vec4 t=texture2D(tex,vec2(n-v*1024.+.5,v+.5)/1024.);cs+=t.rgb*t.a;ca+=t.a;}
+vec4 shade(vec2 p,vec2 dx,vec2 dy){cs=vec3(0.);ca=0.;cn=0.;for(int i=-1;i<2;i++)for(int k=-1;k<2;k++)look(p+dx*float(i)/3.+dy*float(k)/3.);
+ if(cn<.5)discard;float cov=ca/cn;return vec4(mix(vec3(.984,.961,.902),cs/max(ca,.001),pow(cov,.65)),cn/9.);}`;
+const gl=$('flat').getContext('webgl',{premultipliedAlpha:true});let U=null;
+if(gl){
+  const pr=gl.createProgram();for(const[t,src]of[[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,'precision highp float;'+GLSL+'uniform vec3 o;void main(){vec4 c=shade((gl_FragCoord.xy-o.xy)/o.z,vec2(1./o.z,0.),vec2(0.,1./o.z));gl_FragColor=vec4(c.rgb*c.a,c.a);}']]){const sh=gl.createShader(t);gl.shaderSource(sh,src);gl.compileShader(sh);gl.attachShader(pr,sh)}
+  gl.linkProgram(pr);if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);U={N:gl.getUniformLocation(pr,'N'),o:gl.getUniformLocation(pr,'o')};
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST)}
+}
+function flat(on){if(!U)return;const e=$('flat');gl.viewport(0,0,e.width,e.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(!on)return;
+  if(texNew){texNew=false;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,TEX,TEX,0,gl.RGBA,gl.UNSIGNED_BYTE,texels)}
+  const d=e.width/W;gl.uniform1f(U.N,N);gl.uniform3f(U.o,ox*d,(H-oy)*d,sc*d);gl.drawArrays(gl.TRIANGLES,0,3)}
+const dotsOn=(x,at,size)=>{for(const n of dots){if(n>N)continue;const p=at(n);if(!p)continue;const c=colAt(n);if(!c)continue;x.fillStyle=c.f;x.fillRect(p[0]-size/2,p[1]-size/2,size,size)}};
+// lines between primes, to look for a pattern
+const plist=[];for(let n=2;n<=MAX;n++)if(spf[n]===n)plist.push(n);
+let K=0;const lastP=()=>K?plist[K-1]:MAX,PN=()=>Math.min(N,lastP()); // K = how many primes to show, 0 = all
+function setK(k){K=k>=1?Math.min(plist.length,Math.floor(k)):0;if(K&&lastP()>N)setN(Math.max(100,lastP()));$('pk').value=K||'';paint();info();fams();save()}
+let link='';const LINES=16000;
+const GAPS=[[2,'2','#d3213f'],[4,'4','#1668c7'],[6,'6','#b87400'],[12,'8–12','#1f8a5b'],[1e9,'14+','#7a3fb0']];
+const xy=n=>{const t=Math.sqrt(n);return[t*Math.cos(t*TAU),t*Math.sin(t*TAU)]};
+function partner(n){
+  if(link==='next'){for(let m=n+1,e=PN();m<=e;m++)if(spf[m]===m)return m;return 0}
+  if(link==='curve'){const m=Math.round(2*Math.sqrt(n)),s=m&1;let k=m>>1;const c=n-k*k-(s?k:0);for(let i=0;i<40;i++){k++;const v=k*k+(s?k:0)+c;if(v>PN())return 0;if(spf[v]===v)return v}return 0}
+  const p=xy(n),t=Math.sqrt(n);let best=0,bd=1e9;
+  for(let j=-7;j<=7;j++){if(t+j<0)continue;const c=Math.round((t+j)**2);if(Math.abs(j)>bd)continue;for(let i=-3;i<=3;i++){const m=j?c+i:n+i;if(m<2||m>PN()||m===n||spf[m]!==m)continue;const q=xy(m),d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<bd){bd=d;best=m}}}
+  return best}
+function links(){
+  const list=[],pn=PN();around((W/2-ox)/sc,(oy-H/2)/sc,Math.hypot(W,H)/2/sc+(link==='next'?40:12),n=>{if(n<2||n>pn||spf[n]!==n)return;if(list.length>=LINES)return;list.push(n)});
+  if(sc<11){g.fillStyle='rgba(251,245,230,.6)';g.beginPath();g.arc(ox,oy,Math.sqrt(N)*sc,0,TAU);g.fill()}
+  const at=n=>{const p=xy(n);return[ox+p[0]*sc,oy-p[1]*sc]},paths=new Map();
+  for(const n of list){const m=partner(n);if(!m)continue;const c=link==='next'?GAPS.find(x=>m-n<=x[0])[2]:link==='curve'?curves.get(famOf(n)).col.f:'#d3213f';let a=paths.get(c);if(!a)paths.set(c,a=[]);a.push(n,m)}
+  g.globalAlpha=Math.max(.18,Math.min(1,1500/list.length));g.lineCap='round';g.lineWidth=Math.max(.7,Math.min(5,sc*.16));
+  for(const[c,a]of paths){g.strokeStyle=c;g.beginPath();for(let i=0;i<a.length;i+=2){const p=at(a[i]),q=at(a[i+1]);g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1])}g.stroke()}
+  g.globalAlpha=1;
+  if(sc>2&&sc<11){g.fillStyle='#14262a';g.beginPath();for(const n of list){const p=at(n),z=sc*.3;g.moveTo(p[0]+z,p[1]);g.arc(p[0],p[1],z,0,TAU)}g.fill()}
+}
+function formText(){
+  const cut=form==='land'?(N>NN()?` بيعرض لحد ${fmt(NN())} هنا.`:''):N>NN()?` العدّ لحد ${fmt(N)}، والرسم لأول ${fmt(NN())}.`:'';
+  if(form==='land')return'كل أولي عمود. كل ما منحناه فيه أوليات أكتر، العمود أطول. السلاسل العالية هي النمط.'+cut;
+  const{c,many,one,none}=columns(),f=[...new Set(fac(mod))],by=f.join(' أو '),shares=x=>f.some(p=>x%p===0);
+  if(!none.length)return`كل لفة ${mod} رقم، ومفيش ولا عمود فاضي${prime(mod)?`، لأن ${mod} نفسه أولي`:''}.`+cut;
+  if(!none.every(shares))return`فيه ${none.filter(x=>!shares(x)).length} عمود فاضي بس لأن الأرقام قليلة. اكتب 1000000 في «الأرقام لحد» وهيتملوا.`+cut;
+  return`ليه فيه أعمدة فاضية؟ كل أرقامها بتقبل القسمة على ${by}، فمستحيل يطلع فيها أولي${one.length&&one.every(shares)?one.length>1?`. والأعمدة الصفرا فيها ${by.replace(/ أو /g,' و')} نفسهم بس`:`. والعمود الأصفر فيه ${one[0]} نفسه بس`:''}.`+cut}
+const fac=n=>{const a=[];while(n>1){a.push(spf[n]);n/=spf[n]}return a};
+// primes in each column of the cylinder; column k starts at the number k
+let colKey='',colVal=null;
+function columns(){const e=PN(),k=mod+','+e;if(k!==colKey){colKey=k;const c=new Uint32Array(mod+1);for(let n=2;n<=e;n++)if(spf[n]===n)c[(n-1)%mod+1]++;
+  const pick=f=>{const a=[];for(let i=1;i<=mod;i++)if(f(c[i]))a.push(i);return a};colVal={c,many:pick(x=>x>1),one:pick(x=>x===1),none:pick(x=>!x),total:c.reduce((a,b)=>a+b,0)}}return colVal}
+const RED='#e02745',GOLD='#ffc94a',GREY='#8fa3a0';
+function box(){const show=view===3&&form==='cyl';$('cols').hidden=!show;if(!show)return;const{c,many,one,none,total}=columns(),mx=Math.max(1,...c);
+  $('sum').innerHTML=[[RED,'أعمدة فيها أوليات',many],[GOLD,'فيها أولي واحد بس',one],[GREY,'أعمدة فاضية',none]].map(([k,t,a])=>`<p><i style="background:${k}"></i>${t}<b>${a.length}</b></p>`).join('')+`<p class="t">مجموع الأعمدة<b>${mod}</b></p><p>مجموع الأوليات<b>${fmt(total)}</b></p>`;
+  if(!$('tab').hidden)$('tab').innerHTML=Array.from({length:mod},(_,i)=>{const n=c[i+1];return`<button data-c="${i+1}"><span>عمود ${i+1}</span><u><i style="width:${n?Math.max(4,n/mx*100):4}%;background:${n>1?RED:n?GOLD:GREY}"></i></u><b>${n}</b></button>`}).join('')}
+// a count beside every column, around the top rim
+function rim(R,P){const{l,v,c}=T3,{c:n}=columns(),rr=R*1.13+3,at=k=>{const a=k/mod*TAU;v.set(rr*Math.cos(a),1,-rr*Math.sin(a));const q=[v.x,v.z];v.project(c);return[(v.x+1)*W/2,(1-v.y)*H/2,v.z,q]};
+  const above=P.y>1;l.textAlign='center';l.textBaseline='middle';const lastXY=[];
+  for(let k=1;k<=mod;k++){const[x,y,z,q]=at(k);if(z>1||!above&&P.x*q[0]+P.z*q[1]<rr*R)continue;
+    if(lastXY.some(p=>Math.abs(p[0]-x)<27&&Math.abs(p[1]-y)<20))continue;lastXY.push([x,y]);
+    const t=String(n[k]);l.font='600 12px Alexandria,Tahoma,sans-serif';const w=Math.max(22,l.measureText(t).width+10);
+    l.fillStyle=n[k]>1?RED:n[k]?GOLD:GREY;l.fillRect(x-w/2,y-9,w,18);l.fillStyle=n[k]>1?'#fff':'#14262a';l.fillText(t,x,y+1)}}
+// every cylinder from 1 to 1000: full columns = φ(m), single = distinct prime factors, the rest are empty
+const ALL=Array.from({length:1000},(_,i)=>{const m=i+1,f=[...new Set(fac(m))],red=f.reduce((a,p)=>a/p*(p-1),m);return{m,f,red,one:f.length,none:m-red-f.length}});
+let order='m',shown=50,mark=0;
+const hue=x=>!x.none?GOLD:x.m%30===0?'#ff5570':x.m%6===0?'#ff9d5c':x.m%2===0?'#6fb6ff':'#8fd0a8';
+function scatter(){const e=$('sc'),w=e.clientWidth,h=e.clientHeight,d=devicePixelRatio||1;if(!w)return;e.width=w*d;e.height=h*d;const q=e.getContext('2d');q.scale(d,d);
+  const X=m=>34+m/1000*(w-42),Y=v=>h-22-v/.8*(h-32);q.font='11px Alexandria,Tahoma,sans-serif';q.textAlign='left';q.textBaseline='middle';
+  for(const v of[0,.25,.5,.75]){q.strokeStyle='#1d5a60';q.beginPath();q.moveTo(34,Y(v));q.lineTo(w-6,Y(v));q.stroke();q.fillStyle='#bfd8d6';q.fillText(v*100+'%',2,Y(v))}
+  q.textAlign='center';for(const m of[1,250,500,750,1000])q.fillText(m,Math.min(w-14,X(m)),h-8);
+  for(const x of ALL){q.fillStyle=hue(x);q.beginPath();q.arc(X(x.m),Y(x.none/x.m),x.m===mark?6:1.9,0,TAU);q.fill();if(x.m===mark){q.strokeStyle='#fff';q.lineWidth=2;q.stroke()}}
+  e.at=(x,y)=>{let b=null,bd=1e9;for(const k of ALL){const D=Math.hypot(X(k.m)-x,Y(k.none/k.m)-y);if(D<bd){bd=D;b=k}}return b}}
+const KEYS=[[GOLD,'أولي'],['#ff5570','مضاعف 30'],['#ff9d5c','مضاعف 6'],['#6fb6ff','زوجي'],['#8fd0a8','فردي']];
+function hitText(){const x=ALL[mark-1];$('hit').innerHTML=x?`<span><b>${x.m}</b>${x.f.length?' = '+ltr(factors(x.m)):''}: ${x.red} فيها أوليات + ${x.one} واحد بس + ${x.none} فاضية (${Math.round(x.none/x.m*100)}%)</span><button data-m="${x.m}">افتحها</button>`:KEYS.map(([c,t])=>`<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${c}"></i> ${t}</span>`).join('')}
+function rowsAll(){const L=order==='m'?ALL:order==='z'?ALL.filter(x=>!x.none):[...ALL].sort((a,b)=>b.none/b.m-a.none/a.m);
+  $('rows').innerHTML=L.slice(0,shown).map(x=>`<tr data-m="${x.m}"><td>${x.m}</td><td style="color:#ff7d92">${x.red}</td><td style="color:${GOLD}">${x.one}</td><td>${x.none}</td><td>${fmt(Math.round((plist.length-x.one)/x.red))}</td></tr>`).join('');$('mr').hidden=shown>=L.length;
+  for(const b of document.querySelectorAll('.srt button'))b.setAttribute('aria-pressed',b.dataset.s===order)}
+const openMod=m=>{$('cmp').hidden=true;setMod(m)};
+$('cmpb').onclick=()=>{$('cmp').hidden=false;mark=0;scatter();hitText();rowsAll()};$('cx').onclick=()=>{$('cmp').hidden=true;$('cmpb').focus()};
+$('cmp').onkeydown=e=>{if(e.key==='Escape')$('cx').click()};
+$('sc').onclick=e=>{const q=$('sc').getBoundingClientRect();mark=$('sc').at(e.clientX-q.left,e.clientY-q.top).m;scatter();hitText()};
+$('hit').onclick=e=>{if(e.target.dataset.m)openMod(+e.target.dataset.m)};$('rows').onclick=e=>{const t=e.target.closest('tr');if(t)openMod(+t.dataset.m)};
+$('mr').onclick=()=>{shown+=200;rowsAll()};for(const b of document.querySelectorAll('.srt button'))b.onclick=()=>{order=b.dataset.s;shown=50;rowsAll()};
+const cro=new ResizeObserver(()=>$('cmp').hidden||scatter());cro.observe($('sc'));
+$('det').onclick=()=>{const o=$('tab').hidden;$('tab').hidden=!o;$('det').setAttribute('aria-expanded',o);$('det').textContent=o?'اقفل القايمة':'كل عمود لوحده';box()};
+$('tab').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cam.yaw=b.dataset.c/mod*TAU;redraw()}}; // turn that column to the front
+const tabs=()=>{const now=view===2?'flat':form;for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.f===now)};
+const cams={};let at2=null;
+const keepCam=()=>{if(T3)cams[form]={...cam,RS,RISE,auto}};
+function loadCam(){const c=cams[form];if(c){RS=c.RS;RISE=c.RISE;auto=c.auto;for(const k in cam)cam[k]=c[k];refit()}else{RS=1;RISE=1.5;fit3()}}
+function setMod(m){const D=unitR()*RS,h=unitH()*RISE;mod=m;$('mod').value=m; // same diameter and height, new count per turn
+  RS=Math.max(.3,Math.min(3,D/unitR()));RISE=Math.max(0,Math.min(5,h/unitH()));dirty=true;info();refit()}
+function setForm(f){keepCam();form=f;tabs();$('form').value=f;$('modL').hidden=f!=='cyl';T3.lkey='';dirty=true;if(f!=='cone'&&mode==='seq'&&sel==null&&Q.prime.on&&seqs.filter(q=>q.on).length>1)sel='prime';paint();fams();info();loadCam()}
+function linkText(){
+  if(link==='near')return'كل أولي متوصل بأقرب أولي ليه في الرسم. دور على السلاسل الطويلة: دي قطع من المنحنيات.';
+  if(link==='curve')return'كل أولي متوصل باللي بعده على نفس المعادلة. هنا النمط بيبان: خطوط ناعمة، وبعضها مليان أوليات أكتر من غيره.';
+  const h=new Map();let p=2,c=0;for(let n=3,e=PN();n<=e;n++)if(spf[n]===n){h.set(n-p,(h.get(n-p)||0)+1);p=n;c++}
+  if(!c)return'محتاج أكتر من عدد أولي واحد عشان نرسم خط.';
+  const top=[...h].sort((a,b)=>b[1]-a[1])[0];
+  return`اللون = الفرق للأولي اللي بعده: ${GAPS.map(x=>`<span style="white-space:nowrap"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${x[2]}"></i> <bdi dir="ltr">${x[1]}</bdi></span>`).join(' ')}. أكتر فرق اتكرر <b>${top[0]}</b> (${fmt(top[1])} مرة، ${Math.round(top[1]/c*100)}%).`}
+$('link').onchange=e=>{link=e.target.value;pick=0;if(view===2||form==='cone')sel=null;paint();info();fams();if(link==='next'&&piN[PN()]>2000)$('info').innerHTML+=' لو الخطوط زحمة، اكتب عدد أقل في «كم أولي يظهر».';save()};
+function draw(){
+  if(view===3)return draw3();
+  const d=devicePixelRatio||1;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+  const far=U&&sc<4;flat(far);
+  if(far){if(sc<1.2)dotsOn(g,n=>{const t=Math.sqrt(n),x=ox+t*sc*Math.cos(t*TAU),y=oy-t*sc*Math.sin(t*TAU);return x<0||y<0||x>W||y>H?null:[x,y]},1.8)}
+  else{
+    const vis=[],groups=new Map(),pad=2.5*sc;
+    around((W/2-ox)/sc,(oy-H/2)/sc,Math.hypot(W,H)/2/sc+3,n=>{
+      const t=Math.sqrt(n),x=ox+t*sc*Math.cos(t*TAU),y=oy-t*sc*Math.sin(t*TAU);
+      if(x<-pad||y<-pad||x>W+pad||y>H+pad)return;
+      vis.push(n,x,y);const c=colAt(n);if(c){let a=groups.get(c);if(!a)groups.set(c,a=[]);a.push(n)}
+    });
+    g.beginPath();for(let i=0;i<vis.length;i+=3)cell(vis[i]);g.fillStyle=g.strokeStyle='#fbf5e6';g.lineWidth=.8;g.fill();g.stroke();
+    for(const[c,a]of groups){g.fillStyle=c.f;g.beginPath();a.forEach(cell);g.fill();if(c.ring){g.strokeStyle='#14262a';g.lineWidth=Math.min(1.5,sc*.12);g.stroke()}}
+    if(sc>5){g.strokeStyle=`rgba(20,38,42,${Math.min(.32,(sc-5)*.05)})`;g.lineWidth=.7;g.beginPath();for(let i=0;i<vis.length;i+=3)cell(vis[i]);g.stroke()}
+    if(sc>=11){
+      g.font=`600 ${Math.min(sc*.6,34)}px Alexandria,Tahoma,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.direction='ltr';
+      for(let i=0;i<vis.length;i+=3){
+        const n=vis[i],c=colAt(n),a=Math.sqrt(n)*TAU;let r=-a+Math.PI/2;r=Math.atan2(Math.sin(r),Math.cos(r));if(r>Math.PI/2+.01)r-=Math.PI;if(r<-Math.PI/2+.01)r+=Math.PI;
+        const co=Math.cos(r)*d,si=Math.sin(r)*d;g.setTransform(co,si,-si,co,vis[i+1]*d,vis[i+2]*d);
+        g.fillStyle=c?c.t:'#77736a';g.fillText(n,0,sc*.04,sc*3);
+      }
+      g.setTransform(d,0,0,d,0,0);
+    }
+  }
+  if(link)links();
+  if(pick&&pick<=N){g.beginPath();cell(pick);g.strokeStyle='#14262a';g.lineWidth=Math.max(2.5,sc*.1);g.stroke();
+    if(sc<9){const t=Math.sqrt(pick);g.beginPath();g.arc(ox+t*sc*Math.cos(t*TAU),oy-t*sc*Math.sin(t*TAU),12,0,TAU);g.stroke()}}
+}
+const fitScale=()=>Math.min(W,H)/2/(Math.sqrt(N)+1.5);
+function fit(){if(view===3)return fit3();sc=fitScale();ox=W/2;oy=H/2;redraw()}
+function clamp(){const R=(Math.sqrt(N)+1)*sc,m=60;ox=Math.max(m-R,Math.min(W-m+R,ox));oy=Math.max(m-R,Math.min(H-m+R,oy))}
+function zoom(k,x=W/2,y=H/2){if(view===3)return fly(k,x,y);const s=Math.max(fitScale()*.8,Math.min(90,sc*k));k=s/sc;ox=x-(x-ox)*k;oy=y-(y-oy)*k;sc=s;clamp();redraw()}
+const hit=(x,y)=>nAt((x-ox)/sc,(oy-y)/sc);
+function nAt(dx,dy){const r=Math.hypot(dx,dy),a=(Math.atan2(dy,dx)/TAU+1)%1,t=a+Math.round(r-a),n=Math.round(t*t);return n>=1&&n<=N&&Math.abs(r-t)<=.5?n:0}
+
+const factors=n=>{const o=[];while(n>1){const p=spf[n];let e=0;while(n%p===0){n/=p;e++}o.push(p+(e>1?`<sup>${e}</sup>`:''))}return o.join(' × ')};
+const ltr=s=>`<bdi dir="ltr">${s}</bdi>`;
+function curveText(f){const a=curve(f,N),p=a.filter(prime).length;return `المعادلة ${ltr(poly(f))}: ${p} عدد أولي من ${a.length} (${a.length?Math.round(p/a.length*100):0}%)`}
+function info(){
+  box();
+  const m=modes[mode];let h=mode==='seq'?(view===2?'الأحمر هو الأعداد الأولية. مش متوزعة عشوائي: بتتجمع على منحنيات وخطوط.':'نفس الحلزون مرفوع لفوق: المنحنيات بقت خطوط نازلة على الجنب. لف بصباع، وقرّب بصباعين.'):m.hint;
+  if(pick){
+    h=`<b>${fmt(pick)}</b> `+(pick===1?'مش أولي ومش مركّب':prime(pick)?'عدد أولي':'= '+ltr(factors(pick)));
+    if(mode==='curve'){h+='. '+curveText(curves.get(sel??famOf(pick)));const q=Math.sqrt(4*(pick-41)+1);if(pick>=41&&Number.isInteger(q)&&sel!=='1:41')h+='. وعلى منحنى أويلر كمان'}
+    else if(mode==='seq'){const q=seqs.filter(q=>q.on&&q.set.has(pick)).map(q=>q.name);h+=q.length?'. موجود في: '+q.join('، '):'. مش في أي متتالية مختارة'}
+    else{const f=m.get(m.of(pick));if(f)h+='. العائلة: '+f.name}
+  }else if(view===3&&form!=='cone')h=formText();
+  else if(sel!=null)h=mode==='curve'?curveText(curves.get(sel))+(sel==='1:41'?'. دي معادلة أويلر الشهيرة':''):mode==='seq'?`<b>${m.get(sel).name}</b> (${m.get(sel).fx}): ${m.get(sel).ex}… عددها ${fmt(m.get(sel).set.cnt(sel==='prime'||sel==='twin'?PN():N))} لحد ${fmt(N)}`:`العائلة: ${m.get(sel).name}`;
+  else if(link){h=linkText();if(piN[PN()]>LINES)h+=' من بعيد الخطوط للجزء الداخلي بس. قرّب تشوف الباقي.'}
+  $('info').innerHTML=h;
+}
+function fams(){
+  let L;
+  if(mode==='curve'){L=curveList.map(f=>({f,p:curveP(f,PN())})).sort((a,b)=>b.p-a.p||a.f.rank-b.f.rank).slice(0,24);
+    if(sel&&!L.some(x=>x.f.id===sel)){const f=curves.get(sel);L.unshift({f,p:curveP(f,PN())})}
+    L=L.map(({f,p})=>({id:f.id,n:ltr(poly(f)),p,c:f.col.f}))}
+  else if(mode==='seq')L=seqs.filter(q=>q.on).reverse().map(q=>({id:q.id,n:q.name,p:q.set.cnt(q.id==='prime'||q.id==='twin'?PN():N),c:q.col.f}));
+  else{const m=modes[mode],a=cats(m),k=new Uint32Array(m.list.length+1);for(let n=1,e=lastP();n<=N;n++)if(n<=e||spf[n]!==n)k[a[n]]++;L=m.list.map((f,i)=>({id:f.id,n:f.name,p:k[i+1],c:f.col.f}))}
+  $('pick').hidden=mode!=='seq';if(mode!=='seq')panel(false);$('pick').textContent=`المتتاليات (${seqs.filter(q=>q.on).length})`;
+  $('fams').innerHTML=L.map(x=>`<button data-id="${x.id}" aria-pressed="${String(x.id)===String(sel)}"><i style="background:${x.c}"></i>${x.n}<small>${fmt(x.p)}</small></button>`).join('');
+}
+function choose(id,n){sel=id;pick=n||0;const s=$('fams').scrollLeft;paint();info();fams();$('fams').scrollLeft=s;save()}
+function setMode(m){mode=m;sel=null;pick=0;$('modes').innerHTML=Object.entries(modes).map(([k,v])=>`<option value="${k}"${k===m?' selected':''}>${v.name}</option>`).join('');paint();info();fams();$('fams').scrollLeft=0;save()}
+const toS=v=>Math.log10(v/100)*250,fromS=x=>{const v=100*10**(x/250),m=10**Math.max(0,Math.floor(Math.log10(v))-1);return Math.min(MAX,Math.round(v/m)*m)};
+const whole=()=>Math.abs(sc/fitScale()-1)<.02;
+function setN(v,keep){const w=W&&whole();N=v;$('lim').value=toS(v);if(document.activeElement!==$('n'))$('n').value=v;if(pick>N)pick=0;info();fams();if(!keep){if(view===3)refit();else if(w)fit();else{clamp();redraw()}}save()}
+function go(n){if(n>N)setN(Math.min(MAX,Math.max(n,Math.ceil(n*1.2/100)*100)));if(view===3){if(n>NN()){$('info').textContent=`الشكل ده بيعرض لحد ${fmt(NN())} بس. ارجع للمخروط عشان توصل للرقم.`;return}const p=pos(n);cam.x=p[0];cam.y=p[1];cam.z=p[2];cam.yaw=turn(n);cam.pitch=form==='cyl'?.15:.55;cam.d=form==='cone'?16:26;auto=false;return choose(form!=='cone'&&mode==='seq'&&sel&&Q[sel].set.has(n)?sel:null,n)}sc=Math.max(sc,26);const t=Math.sqrt(n);ox=W/2-t*sc*Math.cos(t*TAU);oy=H/2+t*sc*Math.sin(t*TAU);choose(null,n)}
+const STATE='spiral-state';
+function state(){keepCam();return{mode,view,form,mod,link,K,N:timer&&goal?goal:N,sel,pick,cams,open:!$('set').hidden,at2:W?[(W/2-ox)/sc,(oy-H/2)/sc,sc,whole()]:null}}
+let tick=0;const save=()=>{clearTimeout(tick);tick=setTimeout(()=>{if(!begun)return;const d=state();try{localStorage.setItem(STATE,JSON.stringify(d))}catch{}window.claude?.hot?.snapshot?.(()=>state())},300)};
+
+// drop-down list of sequences
+const about=q=>`${q.name}<small>${q.fx} · ${q.ex}… (${fmt(q.set.cnt(MAX))})</small>`;
+function rows(){$('list').innerHTML=seqs.slice().reverse().sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id)).map(q=>`<div class="q" data-q="${q.id}"><label><input type="checkbox" id="on-${q.id}"${q.on?' checked':''}><span>${about(q)}</span></label>${q.id==='mult'?`<input type="number" id="mk" min="2" max="5000" value="${mk}" inputmode="numeric" aria-label="مضاعفات أي رقم">`:''}<input type="color" id="col-${q.id}" value="${hexOf(q.col)}" aria-label="لون ${q.name}"></div>`).join('')}
+const ORDER=['prime','mult','even','odd','sq','cube','tri','pron','fib','pow','twin','fact','perfect','pal','lucas','pent','hex','mers'];
+function panel(open){if(open)rows();$('panel').hidden=!open;$('pick').setAttribute('aria-expanded',open)}
+function changed(){keep();if(sel&&!Q[sel]?.on)sel=null;paint();info();fams();save()}
+$('pick').onclick=()=>panel($('panel').hidden);$('done').onclick=()=>panel(false);
+for(const[b,v]of[['all',true],['none',false]])$(b).onclick=()=>{for(const q of seqs)q.on=v;sel=null;rows();changed()};
+$('list').oninput=e=>{const t=e.target,row=t.closest('.q'),q=Q[row.dataset.q];
+  if(t.type==='checkbox')q.on=t.checked;
+  else if(t.type==='color')q.col=fromHex(t.value);
+  else{const k=Math.floor(+t.value);if(!(k>=2&&k<=5000))return;setMult(k);q.on=true;row.querySelector('[type=checkbox]').checked=true;row.querySelector('span').innerHTML=about(q)}
+  changed()};
+$('panel').onkeydown=e=>{if(e.key==='Escape'){panel(false);$('pick').focus()}};
+$('modes').onchange=e=>setMode(e.target.value);
+$('more').onclick=()=>{const o=$('set').hidden;$('set').hidden=!o;$('more').setAttribute('aria-expanded',o);save()};
+$('full').onclick=()=>{const o=document.body.classList.toggle('full');if(o)panel(false);$('full').setAttribute('aria-pressed',o);$('full').setAttribute('aria-label',o?'رجّع الأدوات':'ملء الشاشة')};
+$('fams').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=mode==='curve'||mode==='seq'?b.dataset.id:+b.dataset.id;choose(id===sel?null:id)};
+$('find').onsubmit=e=>{e.preventDefault();const n=parseInt($('q').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,''));$('q').blur();if(n>=1&&n<=MAX)go(n);else $('info').textContent='اكتب رقم من 1 لحد 1,000,000.'};
+$('in').onclick=()=>zoom(1.7);$('out').onclick=()=>zoom(1/1.7);$('fit').onclick=fit;
+let goal=0;const stop=()=>{if(timer&&goal)N=goal;cancelAnimationFrame(timer);timer=0;$('play').textContent='ارسم'};
+$('lim').oninput=e=>{stop();setN(fromS(+e.target.value))};
+$('pk').onchange=e=>{const v=+e.target.value;e.target.blur();stop();setK(v)};$('pk').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('n').onchange=e=>{const v=Math.floor(+e.target.value);stop();e.target.blur();setN(Math.max(100,Math.min(MAX,v||N)))};$('n').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('play').onclick=()=>{if(timer){stop();return setN(goal,true)}goal=N;$('play').textContent='وقف';const t0=performance.now();
+  const step=t=>{const u=Math.min(1,(t-t0)/9000);N=Math.max(1,Math.round(u*u*goal));$('lim').value=toS(Math.max(100,N));$('n').value=N;draw();if(u<1)timer=requestAnimationFrame(step);else{stop();setN(goal,true)}};timer=requestAnimationFrame(step)};
+
+const pts=new Map();let moved=0,last=0,lx=0,ly=0;
+const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const mid=()=>{const p=[...pts.values()];return p.length<2?[p[0][0],p[0][1],0]:[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2,Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])]};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);if(!pts.size)moved=0;pts.set(e.pointerId,at(e));if(pts.size>1)moved=99};
+cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;const a=mid();pts.set(e.pointerId,at(e));const b=mid();moved+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(moved<6)return;if(view===3)return move3(a,b);ox+=b[0]-a[0];oy+=b[1]-a[1];if(a[2]&&b[2])zoom(b[2]/a[2],b[0],b[1]);clamp();redraw()};
+const up=e=>{if(!pts.delete(e.pointerId)||e.type!=='pointerup'||moved>=6||pts.size)return;
+  const[x,y]=at(e),now=performance.now();
+  if(now-last<320&&Math.hypot(x-lx,y-ly)<30){last=0;return zoom(2.4,x,y)}
+  last=now;lx=x;ly=y;const n=view===3?hit3(x,y):hit(x,y);
+  if(!n)return choose(null);
+  if(mode==='curve'&&sel&&onCurve(curves.get(sel),n))return choose(sel,n);
+  if(mode==='seq')return choose(sel&&modes.seq.get(sel).set.has(n)?sel:null,n);
+  choose(mode==='curve'?famOf(n):modes[mode].of(n),n)};
+cv.onpointerup=up;cv.onpointercancel=up;
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),...at(e))},{passive:false});
+cv.onkeydown=e=>{const k={ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]}[e.key];if(k){if(view===3)return move3([0,0,0],[k[0],k[1],0]);ox+=k[0];oy+=k[1];clamp();redraw()}else if(e.key==='+'||e.key==='=')zoom(1.4);else if(e.key==='-')zoom(1/1.4);else return;e.preventDefault()};
+
+const ro=new ResizeObserver(()=>{const w=$('stage').clientWidth,h=$('stage').clientHeight,d=devicePixelRatio||1,first=!W;if(!w||!h)return;
+  const all=!first&&whole();ox+=(w-W)/2;oy+=(h-H)/2;W=w;H=h;cv.width=w*d;cv.height=h*d;$('flat').width=w*Math.min(d,2);$('flat').height=h*Math.min(d,2);if(T3){size3();if(auto)refit()}if(first&&at2){sc=Math.max(fitScale()*.8,Math.min(90,at2[2]));ox=W/2-at2[0]*sc;oy=H/2+at2[1]*sc}else if(first||all)sc=fitScale(),ox=W/2,oy=H/2;draw()});
+// 3D: the same spiral as a cone. n sits √n from the axis and drops RISE per turn.
+let RISE=1.5,RS=1,auto=false; // drop per turn, width per turn
+const CAP=14400,NEAR=118,FOV=50,cam={x:0,y:0,z:0,yaw:-1,pitch:.5,d:300};let T3=null;
+let form='cone',mod=30; // 3D arrangement; numbers per turn of the cylinder
+const NN=()=>form==='cone'?N:form==='cyl'?Math.min(N,CAP,120*mod):Math.min(N,CAP);
+const unitR=()=>form==='cyl'?Math.max(30,mod/2):Math.sqrt(NN()),unitH=()=>form==='cone'?Math.sqrt(N):form==='cyl'?NN()/mod:20;
+const midY=()=>form==='land'?0:-unitH()*RISE*.55;
+// landscape: a prime stands as tall as the share of primes on its curve (k² + k + 41 is the tallest)
+const TALL=curveList[0].p,rich=n=>{if(n<2||spf[n]!==n||n>lastP())return 0;const m=Math.round(2*Math.sqrt(n)),k=m>>1,s=m&1;return curveList[curveIx[s*2*SPAN+n-k*k-(s?k:0)+SPAN]-1].p/TALL*20*RISE};
+const turn=n=>form==='cyl'?n/mod*TAU:Math.sqrt(n)*TAU;
+const pos=n=>{const a=turn(n),r=form==='cyl'?unitR():Math.sqrt(n);return[RS*r*Math.cos(a),form==='cone'?-r*RISE:form==='cyl'?-n/mod*RISE:rich(n),-RS*r*Math.sin(a)]};
+const lib=()=>window.THREE?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';e.onload=ok;e.onerror=no;document.head.append(e)});
+function init3(){
+  const re=new THREE.WebGLRenderer({canvas:$('g3'),antialias:true}),scene=new THREE.Scene(),c=new THREE.PerspectiveCamera(FOV,1,.1,5000);
+  re.setClearColor('#0d474d');scene.fog=new THREE.Fog('#0d474d',100,600);
+  scene.add(new THREE.HemisphereLight('#ffffff','#9db4b0',.78));const sun=new THREE.DirectionalLight('#fff',.35);sun.position.set(.4,1,.6);scene.add(sun);
+  const mesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial(),CAP);mesh.frustumCulled=false;mesh.setColorAt(0,new THREE.Color('#fff'));scene.add(mesh);
+  const seg=256,v=[0,0,0],ix=[],rim=1/Math.cos(Math.PI/seg);for(let i=0;i<=seg;i++){const a=i/seg*TAU;v.push(rim*Math.cos(a),-1,-rim*Math.sin(a));if(i)ix.push(0,i,i+1)}
+  const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(v,3));cg.setIndex(ix);
+  const tx=new THREE.DataTexture(texels,TEX,TEX,THREE.RGBAFormat);
+  const cone=new THREE.Mesh(cg,new THREE.ShaderMaterial({side:THREE.DoubleSide,extensions:{derivatives:true},uniforms:{tex:{value:tx},N:{value:1},R:{value:1},hole:{value:new THREE.Vector3()},fog:{value:new THREE.Vector2()},eye:{value:new THREE.Vector3()}},
+    vertexShader:'uniform float R;varying vec2 p;varying vec3 w;void main(){p=vec2(position.x,-position.z)*R;vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
+    fragmentShader:GLSL+'uniform vec3 hole,eye;uniform vec2 fog;varying vec2 p;varying vec3 w;void main(){vec2 dx=dFdx(p),dy=dFdy(p);if(distance(p,hole.xy)<hole.z)discard;vec4 c=shade(p,dx,dy);float lit=.86+.14*dot(normalize(p+.0001),vec2(.6,-.8));float f=smoothstep(fog.x,fog.y,distance(eye,w));gl_FragColor=vec4(mix(c.rgb*lit,vec3(.051,.278,.302),f),1.);}'}));
+  cone.frustumCulled=false;scene.add(cone);
+  // lines draped over the cone, drawn as thin quads of constant screen width
+  const lg=new THREE.InstancedBufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute([0,-1,0,0,1,0,1,-1,0,1,1,0],3));lg.setIndex([0,2,1,1,2,3]);
+  const lines=new THREE.Mesh(lg,new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{size:{value:new THREE.Vector2()},px:{value:2},op:{value:1},fog:cone.material.uniforms.fog,eye:cone.material.uniforms.eye},
+    vertexShader:'attribute vec3 a,b,col;uniform vec2 size;uniform float px;uniform vec3 eye;varying vec3 vc;varying float ds;void main(){vec4 A=projectionMatrix*viewMatrix*vec4(a,1.),B=projectionMatrix*viewMatrix*vec4(b,1.);vc=col;ds=distance(eye,a);if(A.w<.1||B.w<.1){gl_Position=vec4(2.,2.,2.,1.);return;}vec2 d=(B.xy/B.w-A.xy/A.w)*size;d=length(d)>1e-4?normalize(d):vec2(1.,0.);vec4 q=position.x<.5?A:B;q.xy+=vec2(-d.y,d.x)*position.y*px/size*q.w;gl_Position=q;}',
+    fragmentShader:'uniform float op;uniform vec2 fog;varying vec3 vc;varying float ds;void main(){gl_FragColor=vec4(vc,op*(1.-smoothstep(fog.x,fog.y,ds)));}'}));
+  lines.frustumCulled=false;lines.visible=false;scene.add(lines);
+  T3={lines,lkey:'',cone,tx,inst:[],key:'',re,scene,c,mesh,o:new THREE.Object3D(),k:new THREE.Color(),v:new THREE.Vector3(),l:$('lb').getContext('2d')};size3();
+}
+function size3(){const d=Math.min(2,devicePixelRatio||1);T3.re.setPixelRatio(d);T3.re.setSize(W,H,false);T3.c.aspect=W/H;T3.c.updateProjectionMatrix();$('lb').width=W*d;$('lb').height=H*d;T3.l.setTransform(d,0,0,d,0,0)}
+function need(){const R=(unitR()+1)*RS,h=unitH()*RISE,t=Math.tan(FOV*Math.PI/360);return Math.max(R*1.3/(t*Math.min(1,W/H))+R*.35,(h*Math.cos(cam.pitch)/2+R*Math.sin(cam.pitch))*1.2/t+R*.35)+(form==='cyl'?h*.55*Math.max(0,Math.sin(cam.pitch)):0)}
+function refit(){if(auto){cam.x=cam.z=0;cam.y=midY();cam.d=need()}else bound();redraw()}
+function fit3(){auto=true;cam.x=cam.z=0;cam.y=midY();cam.pitch=form==='land'?.75:form==='cyl'?.25:.4;cam.d=need();redraw()}
+const dir=()=>[Math.cos(cam.pitch)*Math.cos(cam.yaw),Math.sin(cam.pitch),-Math.cos(cam.pitch)*Math.sin(cam.yaw)];
+// pinch: come closer, then keep flying forward through the turns
+function fly(k,x=W/2,y=H/2){auto=false;const d=cam.d/k;
+  if(k>1&&cam.d>6){const h=onCone(x,y);if(h){const s=1-1/k;cam.x+=(h.x-cam.x)*s;cam.y+=(h.y-cam.y)*s;cam.z+=(h.z-cam.z)*s}}
+  if(d<5){const u=dir(),f=Math.min(6,(5-d)*2.5);cam.x-=u[0]*f;cam.y-=u[1]*f;cam.z-=u[2]*f;cam.d=5}else cam.d=Math.min(Math.max(700,need()*1.3),d);bound();redraw()}
+function bound(){const R=unitR()*RS+10,h=unitH()*RISE+15;cam.x=Math.max(-R,Math.min(R,cam.x));cam.z=Math.max(-R,Math.min(R,cam.z));cam.y=Math.max(-h,Math.min(form==='land'?h:15,cam.y))}
+function move3(a,b){const dx=b[0]-a[0],dy=b[1]-a[1];
+  if(a[2]&&b[2]){const s=2*Math.max(cam.d,12)*Math.tan(FOV*Math.PI/360)/H,sy=Math.sin(cam.yaw),cy=Math.cos(cam.yaw),sp=Math.sin(cam.pitch),cp=Math.cos(cam.pitch);
+    cam.x+=(dx*sy-dy*sp*cy)*s;cam.z+=(dx*cy+dy*sp*sy)*s;cam.y+=dy*cp*s;fly(b[2]/a[2],b[0],b[1])}
+  else{cam.yaw-=dx*.006;cam.pitch=Math.max(-1.45,Math.min(1.5,cam.pitch+dy*.006));redraw()}}
+const below=(n,e)=>{for(let m=n+mod;m<=e;m+=mod)if(spf[m]===m)return m;return 0}; // next prime in the same column
+function links3(near,qx,qy){
+  const pn=Math.min(PN(),NN()),some=piN[pn]>LINES,list=[],push=n=>{if(n>1&&n<=pn&&spf[n]===n&&list.length<LINES)list.push(n)};
+  if(some&&near)around(qx,qy,NEAR,push);else for(let i=0;i<LINES&&plist[i]<=pn;i++)list.push(plist[i]);
+  const seg=link==='next'?8:2,A=[],B=[],C=[],lift=.75+Math.sqrt(N)*.004,k=T3.k,seen=new Map();
+  const at=(p,q,u,n,m)=>{if(form==='cyl'){const t=n+(m-n)*u,a=(link==='next'?t:n)/mod*TAU,r=unitR()*RS+1.5;return[r*Math.cos(a),-t/mod*RISE,-r*Math.sin(a)]}const x=p[0]+(q[0]-p[0])*u,y=p[1]+(q[1]-p[1])*u;return[x*RS,form==='land'?.6+rich(n)+(rich(m)-rich(n))*u:lift-RISE*Math.hypot(x,y),-y*RS]};
+  for(const n of list){const m=form==='cyl'&&link!=='next'?below(n,pn):partner(n);if(!m||m>pn)continue;const h=form==='cyl'&&link!=='next'?'#ffc94a':link==='next'?GAPS.find(x=>m-n<=x[0])[2]:link==='curve'?curves.get(famOf(n)).col.f:'#14262a';
+    let c=seen.get(h);if(!c){k.set(h);seen.set(h,c=[k.r,k.g,k.b])}
+    const p=xy(n),q=xy(m);let a=at(p,q,0,n,m);for(let i=1;i<=seg;i++){const b=at(p,q,i/seg,n,m);A.push(...a);B.push(...b);C.push(...c);a=b}}
+  const old=T3.lines.geometry,geo=new THREE.InstancedBufferGeometry();geo.setIndex(old.index);geo.setAttribute('position',old.attributes.position);
+  for(const[name,v]of[['a',A],['b',B],['col',C]])geo.setAttribute(name,new THREE.InstancedBufferAttribute(new Float32Array(v),3));
+  geo.instanceCount=A.length/3;old.dispose();T3.lines.geometry=geo;T3.lines.visible=A.length>0;T3.lines.material.uniforms.op.value=Math.max(.35,Math.min(1,2500/list.length));
+}
+function draw3(){
+  if(!T3)return;const{re,scene,c,mesh,o,k,v,l}=T3;
+  // which numbers are real blocks: all of a small cone, or those near the target of a big one
+  const nn=NN(),all=nn<=CAP,cx=cam.x/RS,cy=-cam.z/RS,near=!all&&cam.d<330*RS,step=20,qx=Math.round(cx/step)*step,qy=Math.round(cy/step)*step;
+  const k2=all?`${form},${mod}`:near?`${qx},${qy},${N}`:'';
+  const lk=link&&`${form},${mod},${link},${N},${K},${piN[PN()]>LINES&&near?qx+','+qy:''}`,relink=dirty||T3.lkey!==lk;
+  if(dirty||T3.key!==k2){
+    if(dirty){T3.tx.needsUpdate=true}dirty=false;T3.key=k2;const a=T3.inst=[];
+    if(all)for(let n=1;n<=CAP;n++)a.push(n);
+    else if(near)around(qx,qy,NEAR,n=>{const t=Math.sqrt(n);if(a.length<CAP&&Math.hypot(t*Math.cos(t*TAU)-qx,t*Math.sin(t*TAU)-qy)<=NEAR)a.push(n)});
+    for(let i=0;i<a.length;i++){const n=a[i],p=pos(n),q=colAt(n),on=q&&q!==DIM,r=Math.sqrt(n),big=n===pick?1.35:1;
+      o.position.set(p[0],p[1],p[2]);o.rotation.y=turn(n);
+      if(form==='cyl')o.scale.set((on?2.2:.4)*big,Math.max(.1,RISE*.8)*big,Math.min(2*unitR()*Math.tan(Math.PI/Math.max(3,mod)),TAU*unitR()/mod*.92)*RS*big);
+      else{const y=form==='land'?Math.max(.25,p[1]):(on?.95:.22)*big;if(form==='land')o.position.y=y/2;o.scale.set(.86*RS*big,y,Math.min(2.8,r*1.3)*RS*big)}o.updateMatrix();mesh.setMatrixAt(i,o.matrix);
+      mesh.setColorAt(i,k.set(n===pick?'#ffc94a':q?q.f:'#e9e0ca'))}
+    mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true}
+  if(relink){T3.lkey=lk;if(link)links3(near,qx,qy);else T3.lines.visible=false}
+  T3.lines.material.uniforms.size.value.set(W,H);T3.lines.material.uniforms.px.value=Math.max(1.1,Math.min(5,60/cam.d));
+  mesh.count=all?nn:T3.inst.length;mesh.visible=mesh.count>0;
+  const cn=T3.cone,cu=cn.material.uniforms,Rn=Math.sqrt(N)+1;cn.visible=!all;cn.scale.set(Rn*RS,Rn*Math.max(RISE,.001),Rn*RS);cn.updateMatrixWorld();cu.R.value=Rn;cu.N.value=N;cu.hole.value.set(qx,qy,near?NEAR-.5:0);
+  const u=dir(),R=unitR()*RS,h=unitH()*RISE,sl=RISE/RS;c.position.set(cam.x+u[0]*cam.d,cam.y+u[1]*cam.d,cam.z+u[2]*cam.d);c.lookAt(cam.x,cam.y,cam.z);c.near=Math.max(.1,cam.d*.01);c.far=cam.d+R*3+h*2+100;c.updateProjectionMatrix();c.updateMatrixWorld();
+  scene.fog.near=cam.d*.9;scene.fog.far=cam.d+R*3.2+h+20;cu.fog.value.set(scene.fog.near,scene.fog.far*1.15);cu.eye.value.copy(c.position);re.render(scene,c);
+  // numbers on the near side of the cone
+  l.clearRect(0,0,W,H);l.textAlign='center';l.textBaseline='middle';l.direction='ltr';const P=c.position,F=H/2/Math.tan(FOV*Math.PI/360),side=(X,Y,Z,p)=>form==='land'?Y>0:form==='cyl'?X*p[0]+Z*p[2]>0:sl*(X*p[0]+Z*p[2])/Math.hypot(p[0],p[2])+Y>0,
+    out=form==='land'?P.y>0:form==='cyl'?Math.hypot(P.x,P.z)>R:P.y>-sl*Math.hypot(P.x,P.z),L=[],K1=all||near;
+  if(!all&&!near)dotsOn(l,n=>{const p=pos(n);if(side(P.x-p[0],P.y-p[1],P.z-p[2],p)!==out)return null;v.set(p[0],p[1],p[2]).project(c);return v.z>1?null:[(v.x+1)*W/2,(1-v.y)*H/2]},2);
+  const names=(K1?T3.inst:[]).concat(pick&&(!K1||!T3.inst.includes(pick))?pick:[]);
+  for(const n of names){if(n>nn)continue;const p=pos(n),X=P.x-p[0],Y=P.y-p[1],Z=P.z-p[2],D=Math.hypot(X,Y,Z);if(D*8>F*.8&&n!==pick||D<1)continue;
+    if(side(X,Y,Z,p)!==out)continue;v.set(p[0],p[1]+.1,p[2]).project(c);if(v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05)continue;L.push([D,n,(v.x+1)*W/2,(1-v.y)*H/2])}
+  L.sort((a,b)=>a[0]-b[0]);L.length=Math.min(L.length,450);L.reverse();
+  for(const[D,n,x,y]of L){const q=colAt(n);l.font=`600 ${Math.max(n===pick?15:0,Math.min(38,.8*Math.min(1,RS)*F/D))}px Alexandria,Tahoma,sans-serif`;l.fillStyle=n===pick?'#14262a':q?q.t:'#77736a';l.fillText(n,x,y)}
+  if(document.activeElement!==$('wN'))$('wN').value=+(2*R).toFixed(1);if(document.activeElement!==$('hN'))$('hN').value=+h.toFixed(1);
+  $('wR').value=RS;$('hR').value=RISE;
+  if(form==='cyl')rim(R,P);
+  if(out&&cam.d>R*.9){ // dimension lines: diameter in front of the base, height beside the cone
+    const sy=Math.sin(cam.yaw),cy=Math.cos(cam.yaw),at3=(a,y,b)=>[a*sy+b*cy,y,a*cy-b*sy],g1=R*1.1+1,top=form==='land'?h:0,base=form==='land'?0:-h;
+    dim(at3(-R,base,g1),at3(R,base,g1),`القطر ${fmt(+(2*R).toFixed(1))}`);
+    if(h>1)dim(at3(g1,top,0),at3(g1,base,0),`الطول ${fmt(+h.toFixed(1))}`);
+  }
+}
+function dim(a,b,text){
+  const{l,v,c}=T3,q=[a,b].map(p=>{v.set(...p).project(c);return[(v.x+1)*W/2,(1-v.y)*H/2,v.z]});if(q[0][2]>1||q[1][2]>1)return;
+  const[[x,y],[X,Y]]=q,L=Math.hypot(X-x,Y-y);if(L<8)return;const ux=(X-x)/L,uy=(Y-y)/L;
+  l.strokeStyle='#ffc94a';l.lineWidth=2;l.beginPath();l.moveTo(x,y);l.lineTo(X,Y);
+  for(const[px,py,s]of[[x,y,1],[X,Y,-1]]){l.moveTo(px-uy*7,py+ux*7);l.lineTo(px+uy*7,py-ux*7);l.moveTo(px+s*(ux*9-uy*5),py+s*(uy*9+ux*5));l.lineTo(px,py);l.lineTo(px+s*(ux*9+uy*5),py+s*(uy*9-ux*5))}
+  l.stroke();l.font='600 12px Alexandria,Tahoma,sans-serif';l.direction='rtl';const w=l.measureText(text).width+12,mx=Math.max(w/2+4,Math.min(W-w/2-4,(x+X)/2)),my=Math.max(16,Math.min(H-16,(y+Y)/2));
+  l.fillStyle='#ffc94a';l.fillRect(mx-w/2,my-10,w,20);l.fillStyle='#2a2000';l.fillText(text,mx,my+1);l.direction='ltr';
+}
+function shape(rs,rise){const old=RISE,was=RS;RS=Math.max(.3,Math.min(3,rs));cam.x*=RS/was;cam.z*=RS/was;RISE=Math.max(0,Math.min(5,rise));
+  if(auto){cam.y=midY();cam.d=Math.max(cam.d,need())}else cam.y=old?cam.y*RISE/old:midY();
+  dirty=true;redraw();save()}
+$('wR').oninput=e=>shape(+e.target.value,RISE);$('hR').oninput=e=>shape(RS,+e.target.value);
+$('wN').onchange=e=>{if(+e.target.value>0)shape(e.target.value/2/unitR(),RISE);e.target.blur();redraw()};
+$('hN').onchange=e=>{if(e.target.value!=='')shape(RS,e.target.value/unitH());e.target.blur();redraw()};
+for(const i of['wN','hN'])$(i).onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('orig').onclick=()=>{shape(1,1.5);fit3()};
+const ray=(x,y)=>{const q=T3.ray||(T3.ray=new THREE.Raycaster());q.setFromCamera({x:x/W*2-1,y:1-y/H*2},T3.c);return q};
+const onCone=(x,y)=>ray(x,y).intersectObject(form==='cone'?T3.cone:T3.mesh)[0]?.point;
+function hit3(x,y){const h=ray(x,y).intersectObject(T3.mesh)[0];if(T3.mesh.count&&h)return T3.inst[h.instanceId]||0;if(form!=='cone')return 0;const p=onCone(x,y);return p?nAt(p.x/RS,-p.z/RS):0}
+async function setView(v){
+  if(v===3&&!T3){$('info').textContent='بيحمّل المنظر الثلاثي…';try{await lib();init3()}catch(e){T3=null;$('info').textContent='المنظر الثلاثي مش شغال على الجهاز ده.';return}loadCam()}
+  stop();view=v;dirty=true;$('stage').classList.toggle('d3',v===3);document.body.classList.toggle('v3',v===3);$('v2').setAttribute('aria-pressed',v===2);$('v3').setAttribute('aria-pressed',v===3);
+  tabs();info();
+  redraw();save()}
+$('tabs').onclick=async e=>{const f=e.target.dataset.f;if(!f)return;if(f==='flat')return setView(2);if(view!==3)await setView(3);if(T3)setForm(f)};tabs();
+$('form').onchange=e=>setForm(e.target.value);$('mod').onchange=e=>{e.target.blur();setMod(Math.max(1,Math.min(1000,Math.floor(+e.target.value)||mod)))};$('mod').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('v2').onclick=()=>setView(2);$('v3').onclick=()=>setView(3);
+let begun=false;
+function start(d){
+  if(begun)return;
+  if(!d)try{d=JSON.parse(localStorage.getItem(STATE))}catch{}
+  d=d||{};const num=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b;
+  if(num(d.N,100,MAX))N=Math.floor(d.N);if(num(d.K,1,plist.length))K=Math.floor(d.K);if(num(d.mod,1,1000))mod=Math.floor(d.mod);
+  if(['next','near','curve'].includes(d.link))link=d.link;if(['cone','cyl','land'].includes(d.form))form=d.form;
+  for(const f of['cone','cyl','land']){const c=d.cams?.[f];if(c&&Object.keys(cam).every(k=>num(c[k],-1e5,1e5))&&num(c.RS,.3,3)&&num(c.RISE,0,5)&&c.d>0)cams[f]=c}
+  if(Array.isArray(d.at2)&&!d.at2[3]&&d.at2.slice(0,3).every(v=>num(v,-1e4,1e4))&&d.at2[2]>0)at2=d.at2;
+  $('pk').value=K||'';$('link').value=link;$('mod').value=mod;$('modL').hidden=form!=='cyl';
+  if(d.open){$('set').hidden=false;$('more').setAttribute('aria-expanded',true)}
+  setMode(modes[d.mode]?d.mode:'seq');setN(N,true);
+  const m=modes[mode],okSel=d.sel!=null&&(mode==='curve'?curves.has(d.sel):mode==='seq'?Q[d.sel]?.on:m.list.some(x=>x.id===d.sel));
+  if(okSel||num(d.pick,1,N))choose(okSel?d.sel:null,num(d.pick,1,N)?d.pick:0);
+  begun=true;ro.observe($('stage'));if(d.view===3)setView(3)}
+const hot=window.claude?.hot;hot?.ready?hot.ready(start):start(hot?.data);
+document.fonts?.load('600 16px Alexandria').then(redraw,()=>{});
+}
+</script>
+</body>
+</html>

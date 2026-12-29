@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الأعداد الأولية بإيدك</title>
+<meta name="claude:search" content="Interactive Arabic lesson on prime numbers. The reader arranges dots into rectangles, factors numbers, tests primality up to the square root, runs the sieve of Eratosthenes, tries Euclid's proof, 6n±1, prime density, Fermat's little theorem, Goldbach, twin primes, the Riemann estimate and Euler's formula, then plays a quiz. Teal and ivory bands with gold accents.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<style>
+:root{--teal:#0d474d;--deep:#083339;--ivory:#fbf5e6;--ink:#14262a;--gold:#ffc94a;--red:#d3213f;--blue:#1668c7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;color-scheme:light;background:var(--teal);color:var(--ivory);font:16px/1.7 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.15;font-weight:800;margin:0 0 10px}
+h2{font-size:clamp(23px,5.5vw,32px);line-height:1.3;font-weight:800;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+section{padding:36px 16px}
+.in{max-width:1120px;margin:auto;display:grid;gap:18px}
+.light{background:var(--ivory);color:var(--ink)}
+.lab{background:var(--deep);color:var(--ivory);border-radius:16px;padding:16px}
+.say{font-weight:600;margin:12px 0 0;min-height:54px}.say b{color:var(--gold)}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;min-width:44px;border:0;border-radius:10px;background:#17575e;padding:0 14px;cursor:pointer}
+button.go{background:var(--gold);color:#2a2000;font-weight:600}
+button[aria-pressed=true]{background:var(--gold);color:#2a2000;font-weight:600}
+button:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ctl input[type=number]{width:112px;height:44px;border:0;border-radius:10px;background:var(--ivory);color:var(--ink);text-align:center;font-weight:600}
+.ctl input[type=range]{flex:1 1 160px;height:44px;direction:ltr;accent-color:var(--gold)}
+.chip{display:inline-block;border-radius:8px;padding:4px 11px;font-weight:600;background:var(--red);color:#fff}
+.chip.c{background:#d9d2bf;color:var(--ink)}
+bdi{white-space:nowrap}
+nav{position:sticky;top:0;z-index:3;background:var(--deep);display:flex;gap:4px;overflow-x:auto;padding:4px 12px;scrollbar-width:none}
+nav a{flex:none;color:var(--ivory);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px}
+nav a:hover{background:#17575e}
+.g{display:grid;gap:3px;direction:ltr;margin-top:12px}
+.g>*{min-height:0;min-width:0;padding:0;aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font-size:13px;background:var(--ivory);color:var(--ink);line-height:1}
+@media(min-width:900px){section{padding:56px 24px}.in{grid-template-columns:2fr 3fr;gap:40px;align-items:start}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#rects{display:grid;gap:14px;margin-top:14px;direction:ltr;max-height:340px;overflow-y:auto}
+#rects div{display:flex;align-items:center;gap:12px}#rects svg{display:block;flex:0 1 auto}#rects span{flex:none;font-size:14px}
+</style>
+<section id="s1"><div class="in"><div><h1>الأعداد الأولية بإيدك</h1>
+<p>رصّ النقط في مستطيل. لو العدد مالوش غير صف واحد طويل، يبقى <b>أولي</b>. لو نفع مستطيل تاني، يبقى <b>مركّب</b>.</p>
+<p>جرّب 12 وبعدها 13.</p></div>
+<div class="lab"><div class="ctl" data-id="n1" data-v="12" data-min="1" data-max="60"></div><div id="rects"></div><p class="say" id="o1" aria-live="polite"></p></div></div></section>
+<nav aria-label="أجزاء الدرس"><a href="#s2">التحليل</a><a href="#s3">الاختبار</a><a href="#s4">الغربال</a><a href="#s5">ما بتخلصش</a><a href="#s6">6n ± 1</a><a href="#s7">بتقل</a><a href="#s8">فيرما</a><a href="#s9">جولدباخ</a><a href="#s10">التوائم</a><a href="#s11">ريمان</a><a href="#s12">أويلر</a><a href="#s13">اختبر نفسك</a></nav>
+
+<style>.tree{font-size:20px;margin-top:14px;display:grid;gap:10px;direction:ltr;justify-items:center}.tree div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}</style>
+<section id="s2" class="light"><div class="in"><div><h2>كل عدد مبني من أوليات بطريقة واحدة</h2>
+<p>فكّك أي عدد خطوة خطوة لحد ما يفضل أوليات بس (الأحمر). مهما بدأت التفكيك، هتوصل لنفس القطع.</p>
+<p>عشان كده 1 مش أولي: لو حسبناه، كنا هنقدر نزوّد × 1 على طول ومش هيبقى فيه تحليل واحد.</p></div>
+<div class="lab"><div class="ctl" data-id="n2" data-v="360" data-min="2" data-max="9999"></div><div class="tree" id="tree"></div><p class="say" id="o2" aria-live="polite"></p></div></div></section>
+
+<section id="s3"><div class="in"><div><h2>جرّب القسمة لحد الجذر وبس</h2>
+<p>لو العدد = أ × ب، واحد منهم لازم يكون أصغر من الجذر التربيعي أو يساويه. يعني لو ما لقيتش قاسم لحد الجذر، مفيش قاسم أصلاً.</p></div>
+<div class="lab"><div class="ctl" data-id="n3" data-v="97" data-min="2" data-max="9999"></div><div class="row" id="tests" style="margin-top:12px"></div>
+<div class="row" style="margin-top:12px"><button class="go" id="step3">اقسم على اللي بعده</button><button id="all3">كمّل للآخر</button></div><p class="say" id="o3" aria-live="polite"></p></div></div></section>
+
+<style>#sieve{grid-template-columns:repeat(10,1fr)}#sieve>*{transition:opacity .3s}#sieve .p{background:var(--red);color:#fff;font-weight:600}#sieve .x{opacity:.8;color:#fff}</style>
+<section id="s4" class="light"><div class="in"><div><h2>الغربال: امسح المضاعفات واللي يفضل أولي</h2>
+<p>إراتوستينس عملها من أكتر من 2000 سنة. امسح مضاعفات 2، وبعدها 3، وبعدها 5، وبعدها 7. لحد 100 كفاية تقف عند 7 لأن الجذر 10.</p></div>
+<div class="lab"><div class="row" id="sb"></div><div class="g" id="sieve"></div><p class="say" id="o4" aria-live="polite"></p></div></div></section>
+
+<section id="s5"><div class="in"><div><h2>الأوليات ما بتخلصش</h2>
+<p>برهان إقليدس: خد أي مجموعة أوليات، اضربهم وزوّد 1. الناتج يقسم على أي واحد فيهم ويفضل 1، يبقى قواسمه الأولية كلها جديدة.</p>
+<p>الناتج نفسه مش شرط يكون أولي. اختار 2 و3 و5 و7 و11 و13 وشوف.</p></div>
+<div class="lab"><div class="row" id="eb"></div><p class="say" id="o5" aria-live="polite" style="font-size:18px"></p></div></div></section>
+
+<style>#six{grid-template-columns:repeat(6,1fr)}#six>*{aspect-ratio:2.1}#six .p{background:var(--red);color:#fff;font-weight:600}#six .t{background:var(--gold)}#six .d{opacity:.45}</style>
+<section id="s6" class="light"><div class="in"><div><h2>بعد 3، كل أولي جنب مضاعف لـ 6</h2>
+<p>رصّ الأعداد 6 في كل صف. أربع أعمدة بتتقفل لأنها مضاعفات 2 أو 3. اللي فاضل عمودين: <bdi dir="ltr">6n + 1</bdi> و <bdi dir="ltr">6n − 1</bdi>.</p>
+<p>بس العكس مش صحيح. الأصفر في العمودين دول ومع ذلك مركّب. المسه تعرف ليه.</p></div>
+<div class="lab"><div class="g" id="six"></div><p class="say" id="o6" aria-live="polite">المس أي رقم.</p></div></div></section>
+
+<style>#strip{grid-template-columns:repeat(20,1fr)}#strip>*{border-radius:3px;background:#2b666c}#strip .p{background:var(--gold)}</style>
+<section id="s7"><div class="in"><div><h2>كل ما تكبر، الأوليات بتقل</h2>
+<p>حوالين العدد N، تقريباً واحد من كل ln(N) أولي. حرّك الشريط وشوف 100 رقم ورا بعض بيبدأوا من N.</p></div>
+<div class="lab"><div class="ctl" data-id="n7" data-v="1000" data-min="10" data-max="999000" data-log="1"></div><div class="g" id="strip"></div><p class="say" id="o7" aria-live="polite"></p></div></div></section>
+
+<style>#fer{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin-top:12px}#fer div{border-radius:8px;padding:8px 4px;text-align:center;background:var(--gold);color:#2a2000;font-size:14px;line-height:1.4}#fer .z{background:#2b7a5c;color:#fff}#fer b{display:block;font-size:20px}</style>
+<section id="s8" class="light"><div class="in"><div><h2>فيرما: <bdi dir="ltr">aᵖ − a</bdi> يقبل القسمة على p الأولي</h2>
+<p>اختار p وشوف باقي القسمة لكل a من 2 لـ 13. لو p أولي، كل البواقي صفر. لو طلع باقي واحد مش صفر، يبقى p مركّب من غير ما تعرف قواسمه.</p>
+<p>الفكرة دي أساس اختبارات الأوليات الكبيرة في التشفير. بس لو جرّبت a واحد ممكن تتخدع: جرّب 341 مع a = 2.</p></div>
+<div class="lab"><div class="ctl" data-id="n8" data-v="7" data-min="2" data-max="2000"></div><div class="row" style="margin-top:8px"><button data-f="13">13</button><button data-f="15">15</button><button data-f="341">341</button><button data-f="561">561</button></div><div id="fer"></div><p class="say" id="o8" aria-live="polite"></p></div></div></section>
+
+<style>#gold{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-height:210px;overflow-y:auto}</style>
+<section id="s9"><div class="in"><div><h2>جولدباخ: كل زوجي مجموع أوليين؟</h2>
+<p>من سنة 1742 وكل عدد زوجي أكبر من 2 اتجرّب طلع مجموع عددين أوليين. لسه محدش أثبت إنه صح دايماً. حاول تلاقي عدد يكسر القاعدة.</p></div>
+<div class="lab"><div class="ctl" data-id="n9" data-v="100" data-min="4" data-max="2000" data-step="2"></div><div id="gold"></div><p class="say" id="o9" aria-live="polite"></p></div></div></section>
+
+<section id="s10" class="light"><div class="in"><div><h2>التوائم: هل بتخلص؟</h2>
+<p>أوليين الفرق بينهم 2، زي 11 و13. بيقلوا كل ما نكبر لكن بيفضلوا يظهروا. محدش أثبت لحد دلوقتي إنهم ما بيخلصوش.</p></div>
+<div class="lab"><div class="ctl" data-id="n10" data-v="200" data-min="10" data-max="1000000" data-log="1"></div><p class="say" id="o10" aria-live="polite"></p></div></div></section>
+
+<style>#ch{width:100%;height:260px;display:block;direction:ltr}#ch text{font:13px Alexandria,Tahoma,sans-serif;fill:var(--ivory)}</style>
+<section id="s11"><div class="in"><div><h2>ريمان: قد إيه التوقع قريب من الحقيقة؟</h2>
+<p>فيه معادلة اسمها Li بتتوقع عدد الأوليات لحد N. فرضية ريمان معناها إن الغلط فيها بيفضل صغير جداً دايماً، في حدود جذر N تقريباً.</p>
+<p>هي من مسائل الألفية، وجايزتها مليون دولار.</p></div>
+<div class="lab"><div class="ctl" data-id="n11" data-v="100000" data-min="3000" data-max="1000000" data-log="1"></div><svg id="ch" role="img" aria-label="عدد الأوليات الفعلي مقابل التوقع"></svg><p class="say" id="o11" aria-live="polite"></p></div></div></section>
+
+<style>#eu{grid-template-columns:repeat(10,1fr)}#eu .p{background:var(--red);color:#fff}#eu .t{background:var(--gold)}#eu [aria-pressed=true]{outline:3px solid #fff}</style>
+<section id="s12" class="light"><div class="in"><div><h2>معادلة أويلر بتطلع 40 أولي ورا بعض</h2>
+<p><bdi dir="ltr">k² + k + 41</bdi> بتدّي أولي لكل k من 0 لحد 39. المس 40 وشوف ليه بتقف. مفيش كثيرة حدود بالشكل ده بتدّي أوليات للأبد.</p></div>
+<div class="lab"><div class="g" id="eu"></div><p class="say" id="o12" aria-live="polite"></p></div></div></section>
+
+<style>#big{font-size:84px;font-weight:800;line-height:1.1;text-align:center;margin:4px 0 12px}#s13 .row{justify-content:center}#s13 .row button{min-width:120px;background:var(--gold);color:#2a2000;font-weight:600}</style>
+<section id="s13"><div class="in"><div><h2>أولي ولا مركّب؟</h2>
+<p>جرّب القسمة على 2 و3 و5 و7 و11 و13 في دماغك. تلميح لـ 3: اجمع الأرقام، لو المجموع يقبل القسمة على 3 يبقى العدد كمان.</p>
+<p><a style="color:var(--gold)" href="spiral.html">ارجع للحلزون</a> وشوف الأوليات لحد 10,000.</p></div>
+<div class="lab"><div id="big">91</div><div class="row"><button data-a="1">أولي</button><button data-a="0">مركّب</button></div><p class="say" id="o13" aria-live="polite"></p></div></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),MAX=1000100,spf=new Uint32Array(MAX+1);
+for(let i=2;i<=MAX;i++)if(!spf[i]){spf[i]=i;if(i*i<=MAX)for(let j=i*i;j<=MAX;j+=i)if(!spf[j])spf[j]=i}
+const P=n=>n>1&&spf[n]===n,F=n=>n.toLocaleString('en-US'),L=t=>`<bdi dir="ltr">${t}</bdi>`;
+const pi=new Uint32Array(MAX+1),li=new Float64Array(MAX+1),tw=new Uint32Array(MAX+1);
+for(let n=2;n<=MAX;n++){pi[n]=pi[n-1]+(P(n)?1:0);li[n]=li[n-1]+1/Math.log(n);tw[n]=tw[n-1]+(P(n)&&P(n-2)?1:0)}
+const fac=n=>{const a=[];for(let p=2;p*p<=n;p++)while(n%p===0){a.push(p);n/=p}if(n>1)a.push(n);return a};
+const chips=a=>a.map(x=>`<span class="chip">${F(x)}</span>`).join(' × ');
+
+// number + slider controls
+const run={},val={};
+for(const c of document.querySelectorAll('.ctl')){
+  const{id,v,min,max,step=1,log}=c.dataset,lo=+min,hi=+max,st=+step;
+  c.innerHTML=`<button aria-label="أقل">−</button><input type="number" inputmode="numeric" id="${id}" min="${min}" max="${max}" step="${step}" aria-label="العدد"><button aria-label="أكتر">+</button><input type="range" id="${id}r" aria-label="حرّك العدد">`;
+  const[a,num,b,rg]=c.children;rg.min=log?0:lo;rg.max=log?1000:hi;rg.step=log?1:st;
+  const set=(x,from)=>{if(!Number.isFinite(x))return;x=Math.max(lo,Math.min(hi,Math.round((x-lo)/st)*st+lo));val[id]=x;if(from!==num)num.value=x;if(from!==rg)rg.value=log?Math.log(x/lo)/Math.log(hi/lo)*1000:x;run[id]?.(x)};
+  c.set=set;a.onclick=()=>set(val[id]-st);b.onclick=()=>set(val[id]+st);
+  num.oninput=()=>{const x=+num.value;if(num.value&&x>=lo&&x<=hi)set(x,num)};num.onchange=()=>set(+num.value||lo);
+  rg.oninput=()=>{let x=log?lo*(hi/lo)**(rg.value/1000):+rg.value;if(log){const m=10**Math.max(0,Math.floor(Math.log10(x))-1);x=Math.round(x/m)*m}set(x,rg)};
+}
+const setN=(id,x)=>$(id).parentNode.set(x);
+
+run.n1=n=>{const r=[];for(let a=1;a*a<=n;a++)if(n%a===0)r.push([a,n/a]);
+  $('rects').innerHTML=r.map(([a,b],i)=>`<div><svg viewBox="0 0 ${b} ${a}" width="${b*(b>24?10:16)}"><g fill="${i?'#ffc94a':P(n)?'#ff5570':'#fbf5e6'}">${Array.from({length:n},(_,k)=>`<circle cx="${k%b+.5}" cy="${(k/b|0)+.5}" r=".4"/>`).join('')}</g></svg><span>${a} × ${b}</span></div>`).join('');
+  $('o1').innerHTML=n===1?'<b>1</b> مش أولي ومش مركّب. الأولي لازم يكون له قاسمين مختلفين.':P(n)?`<b>${n} أولي.</b> مالوش غير صف واحد.`:`<b>${n} مركّب.</b> فيه ${r.length-1} مستطيل غير الصف الواحد.`};
+
+run.n2=n=>{const f=fac(n),rows=[];let rest=n,d=[];for(const p of f.slice(0,-1)){d.push(p);rest/=p;rows.push([d.slice(),rest])}
+  $('tree').innerHTML=`<div><span class="chip ${P(n)?'':'c'}">${F(n)}</span></div>`+rows.map(([a,q])=>`<div>${chips(a)} × <span class="chip ${P(q)?'':'c'}">${F(q)}</span></div>`).join('');
+  const m={};f.forEach(p=>m[p]=(m[p]||0)+1);
+  $('o2').innerHTML=f.length<2?`<b>${F(n)}</b> أولي، ما بيتفككش.`:`<b>${F(n)}</b> = `+L(Object.entries(m).map(([p,e])=>p+(e>1?`<sup>${e}</sup>`:'')).join(' × '))};
+
+let k3=0;const cand=n=>{const a=[];for(let p=2;p*p<=n;p++)if(P(p))a.push(p);return a};
+function show3(){const n=val.n3,c=cand(n),t=c.slice(0,k3),hit=t.find(p=>n%p===0),end=hit||k3>=c.length;
+  $('tests').innerHTML=t.map(p=>`<span class="chip ${n%p?'c':''}">${L(`${n} ÷ ${p}`)} باقي ${n%p}</span>`).join('');
+  $('step3').disabled=$('all3').disabled=!!end;
+  $('o3').innerHTML=hit?`<b>مركّب:</b> ${L(`${n} = ${hit} × ${n/hit}`)}`:end?`<b>أولي.</b> جرّبنا ${c.length} قسمة بس بدل ${F(n-2)}.`:`الجذر التربيعي حوالي ${Math.sqrt(n).toFixed(1)}، يعني عندك ${c.length} أوليات تجربهم بالكتير.`}
+run.n3=()=>{k3=0;show3()};
+const adv=()=>{const n=val.n3,c=cand(n);if(k3<c.length&&!c.slice(0,k3).some(p=>n%p===0)){k3++;return true}};
+$('step3').onclick=()=>{adv();show3()};$('all3').onclick=()=>{while(adv());show3()};
+
+const SC={2:'#1668c7',3:'#a8690a',5:'#2b7a5c',7:'#7a3fb0'};let on=new Set();
+$('sb').innerHTML=[2,3,5,7].map(p=>`<button data-p="${p}" aria-pressed="false">× ${p}</button>`).join('')+'<button id="r4">من الأول</button>';
+function sieve(){const done=on.size===4;let left=0;
+  $('sieve').innerHTML=Array.from({length:100},(_,i)=>{const n=i+1,by=[...on].sort((a,b)=>a-b).find(p=>n>p&&n%p===0);if(n>1&&!by)left++;
+    return n===1?'<div style="opacity:.35">1</div>':by?`<div class="x" style="background:${SC[by]}">${n}</div>`:`<div class="${done||on.has(n)?'p':''}">${n}</div>`}).join('');
+  for(const b of $('sb').querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',on.has(+b.dataset.p));
+  $('o4').innerHTML=done?'<b>فضل 25 عدد، وكلهم أوليات.</b>':`فاضل <b>${left}</b> عدد من غير مسح.`}
+$('sb').onclick=e=>{const p=+e.target.dataset.p;if(p)on.has(p)?on.delete(p):on.add(p);else if(e.target.id==='r4')on.clear();else return;sieve()};sieve();
+
+const E5=new Set([2,3,5]);$('eb').innerHTML=[2,3,5,7,11,13].map(p=>`<button data-p="${p}">${p}</button>`).join('');
+function eu5(){const a=[...E5].sort((x,y)=>x-y);for(const b of $('eb').children)b.setAttribute('aria-pressed',E5.has(+b.dataset.p));
+  if(!a.length)return $('o5').textContent='اختار أولي واحد على الأقل.';
+  const n=a.reduce((x,y)=>x*y,1)+1,f=fac(n);$('o5').innerHTML=`${L(a.join(' × ')+' + 1 = <b>'+F(n)+'</b>')}<br>${f.length<2?`${F(n)} نفسه أولي جديد.`:`مركّب: ${L(chips(f))}<br>وقواسمه كلها مش في مجموعتك.`}`}
+$('eb').onclick=e=>{const p=+e.target.dataset.p;if(!p)return;E5.has(p)?E5.delete(p):E5.add(p);eu5()};eu5();
+
+$('six').innerHTML=Array.from({length:72},(_,i)=>{const n=i+1,c=n%6;return`<button data-n="${n}" class="${P(n)?'p':(c===1||c===5)&&n>1?'t':'d'}">${n}</button>`}).join('');
+$('six').onclick=e=>{const n=+e.target.dataset.n;if(!n)return;const c=n%6,k=c===5?(n+1)/6:(n-1)/6;
+  $('o6').innerHTML=n===1?'<b>1</b> مش أولي.':n<4?`<b>${n}</b> أولي، بس هو و${n===2?3:2} استثناء قبل القاعدة.`:c===1||c===5?`<b>${n}</b> = ${L(`6×${k} ${c===5?'−':'+'} 1`)}، و${P(n)?'هو أولي.':`مركّب: ${L(fac(n).join(' × '))}`}`:`<b>${n}</b> مضاعف ${c%2===0&&c%3===0?'2 و3':c%2===0?'2':'3'}، مستحيل يكون أولي.`};
+
+run.n7=n=>{let c=0;$('strip').innerHTML=Array.from({length:100},(_,i)=>{const p=P(n+i);c+=p;return`<div class="${p?'p':''}" title="${n+i}"></div>`}).join('');
+  $('o7').innerHTML=`من ${F(n)} لحد ${F(n+99)}: <b>${c}</b> أولي. القاعدة بتتوقع حوالي ${Math.round(li[n+99]-li[n-1])}، يعني واحد من كل ${Math.log(n+50).toFixed(1)}.`};
+
+const pw=(a,e,m)=>{let r=1n;a=BigInt(a);m=BigInt(m);for(let x=BigInt(e);x;x>>=1n){if(x&1n)r=r*a%m;a=a*a%m}return Number(r)};
+run.n8=p=>{let z=0;$('fer').innerHTML=Array.from({length:12},(_,i)=>{const a=i+2,r=((pw(a,p,p)-a)%p+p)%p;z+=!r;return`<div class="${r?'':'z'}">a = ${a}<b>${r}</b></div>`}).join('');
+  $('o8').innerHTML=P(p)?`<b>${p} أولي</b>، وكل البواقي صفر.`:z===12?`<b>${p} = ${L(fac(p).join(' × '))}</b> مركّب وخدع الاختبار كله! ${p===561||p===1105||p===1729?'النوع النادر ده اسمه عدد كارمايكل.':''}`:`<b>${p} مركّب:</b> ${12-z} من 12 كشفوه${z?`، و${z} اتخدعوا`:''}.`};
+for(const b of document.querySelectorAll('[data-f]'))b.onclick=()=>setN('n8',+b.dataset.f);
+
+run.n9=n=>{const a=[];for(let p=2;p<=n/2;p++)if(P(p)&&P(n-p))a.push(p);$('gold').innerHTML=a.map(p=>`<span class="chip">${L(`${p} + ${n-p}`)}</span>`).join('');$('o9').innerHTML=`<b>${F(n)}</b> له ${a.length} ${a.length>10||a.length<3?'طريقة':'طرق'}.`};
+run.n10=n=>{const a=[];for(let p=n;p>4&&a.length<6;p--)if(P(p)&&P(p-2))a.push(`<span class="chip">${L(`${F(p-2)} , ${F(p)}`)}</span>`);$('o10').innerHTML=`لحد ${F(n)} فيه <b>${F(tw[n])}</b> زوج توائم. آخرهم:<br><span class="row" style="margin-top:8px">${a.join('')}</span>`};
+
+function chart(){const N=val.n11,s=$('ch'),w=s.clientWidth,h=260,t=18,b=26,mx=Math.max(li[N],pi[N])*1.05,X=n=>n/N*(w-8)+4,Y=v=>h-b-v/mx*(h-b-t);if(!w)return;
+  const line=f=>{let d='';for(let i=0;i<=150;i++){const n=Math.max(2,Math.round(N*i/150));d+=(i?'L':'M')+X(n).toFixed(1)+' '+Y(f(n)).toFixed(1)}return d};
+  s.innerHTML=`<path d="M4 ${h-b}H${w-4}" stroke="#5b8a8e"/><path d="${line(n=>n/Math.log(n))}" fill="none" stroke="#7fb8ff" stroke-width="2" stroke-dasharray="5 5"/><path d="${line(n=>li[n])}" fill="none" stroke="#ffc94a" stroke-width="6" opacity=".75"/><path d="${line(n=>pi[n])}" fill="none" stroke="#ff5570" stroke-width="2"/>
+  <circle cx="12" cy="16" r="5" fill="#ff5570"/><text x="22" y="21">Primes</text><circle cx="12" cy="38" r="5" fill="#ffc94a"/><text x="22" y="43">Li</text><circle cx="12" cy="60" r="5" fill="#7fb8ff"/><text x="22" y="65">N / ln N</text><text x="${w-4}" y="${h-7}" text-anchor="end">${F(N)}</text><text x="4" y="${h-7}">0</text>`}
+run.n11=N=>{chart();$('o11').innerHTML=`الحقيقي <b>${F(pi[N])}</b>، وتوقع Li حوالي ${F(Math.round(li[N]))}. الفرق ${F(Math.abs(Math.round(li[N])-pi[N]))} بس، والحد اللي ريمان بتسمح بيه هنا حوالي ${F(Math.round(Math.sqrt(N)*Math.log(N)/8/Math.PI))}.`};
+
+const ev=k=>k*k+k+41;$('eu').innerHTML=Array.from({length:60},(_,k)=>`<button data-k="${k}" class="${P(ev(k))?'p':'t'}">${k}</button>`).join('');
+function eu12(k){for(const b of $('eu').children)b.setAttribute('aria-pressed',+b.dataset.k===k);const v=ev(k);$('o12').innerHTML=`${L(`${k}² + ${k} + 41 = <b>${F(v)}</b>`)}، ${P(v)?'أولي.':`مركّب: ${L(fac(v).join(' × '))}`}`}
+$('eu').onclick=e=>{if(e.target.dataset.k)eu12(+e.target.dataset.k)};eu12(5);
+
+let q=91,ok=0,all=0;const tricky=[],pr=[];for(let n=11;n<300;n+=2)if(n%5&&n!==91)(P(n)?pr:tricky).push(n);
+for(const b of document.querySelectorAll('[data-a]'))b.onclick=()=>{const right=P(q)===!!+b.dataset.a;all++;ok+=right;
+  $('o13').innerHTML=`${right?'صح!':'لأ.'} <b>${q}</b> ${P(q)?`أولي، مالوش قاسم لحد جذره (${Math.sqrt(q).toFixed(1)}).`:`مركّب: ${L(fac(q).join(' × '))}`}<br>نتيجتك ${ok} من ${all}.`;
+  const a=Math.random()<.5?pr:tricky;let x;do x=a[Math.random()*a.length|0];while(x===q);q=x;$('big').textContent=q};
+
+function boot(d){for(const c of document.querySelectorAll('.ctl'))c.set(+(d?.[c.dataset.id]??c.dataset.v))}
+const ro=new ResizeObserver(()=>val.n11&&chart());ro.observe($('ch'));
+const hot=window.claude?.hot;boot();addEventListener('input',()=>hot?.snapshot?.(()=>({...val})));hot?.ready?.(d=>d&&boot(d));
+}
+</script>
+</body>
+</html>
