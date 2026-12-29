@@ -1,218 +1,128 @@
-<div dir="rtl">
+**[النسخة العربية](README.ar.md)** · **[▶ Open the interactive journey](https://mokhtarawwad.github.io/discover-primes/)** · **[🎮 Kids edition: the Prime Number Adventure](https://mokhtarawwad.github.io/discover-primes/kids.html)**
 
-**[English version](README.en.md)** · **[▶ افتح الرحلة التفاعلية](https://mokhtarawwad.github.io/discover-primes/)** · **[🎮 نسخة الأطفال: مغامرة الأعداد الأولية](https://mokhtarawwad.github.io/discover-primes/kids.html)**
+# Discover the primes yourself
 
-# اكتشف الأعداد الأولية بنفسك
+**A journey from a picture of a spiral to a formula that produces every prime up to one billion, with interactive tools and code you can run yourself.**
 
-**رحلة من صورة حلزون إلى معادلة تولّد كل الأعداد الأولية حتى مليار، مع أدوات تفاعلية وكود تجربه بنفسك.**
+This is an educational article. It presents nothing new to mathematics: everything we reach has been known for a long time, and the end of the article names who found it and when. What it shows is how you can get there on your own, by drawing, experimenting and asking why, and then check it by computation.
 
-هذا مقال تعليمي. لا يقدّم نتائج رياضية جديدة: كل ما وصلنا إليه معروف منذ زمن، وفي آخر المقال أسماء أصحابه وتواريخه. لكنه يوضح كيف يمكن أن تصل إلى هذه النتائج بنفسك، بالرسم والتجربة والسؤال، ثم تتحقق منها بالحساب.
+<p align="center"><img src="docs/img/spiral.png" width="46%" alt="Prime spiral"> <img src="docs/img/cylinder.png" width="46%" alt="Cylinder with 30 numbers per turn"></p>
 
-<p align="center"><img src="docs/img/spiral.png" width="46%" alt="حلزون الأعداد الأولية"> <img src="docs/img/cylinder.png" width="46%" alt="أسطوانة بلفة 30"></p>
+**Try the tools:** [the bilingual interactive journey](docs/index.html) · [spiral, cone and cylinder](docs/spiral.html) · [step-by-step prime lesson (Arabic)](docs/lesson.html)
 
-**جرّب الأدوات التفاعلية:** [الرحلة التفاعلية بالعربي والإنجليزي](docs/index.html) · [الحلزون والمخروط والأسطوانة](docs/spiral.html) · [درس الأعداد الأولية خطوة بخطوة](docs/lesson.html)
+> Live pages: **https://mokhtarawwad.github.io/discover-primes/** · [spiral](https://mokhtarawwad.github.io/discover-primes/spiral.html) · [lesson](https://mokhtarawwad.github.io/discover-primes/lesson.html)
 
-**الرحلة في أربع محطات:**
+**The journey in four stops:**
 
-| المحطة | المستوى | الفصول |
+| Stop | Level | Chapters |
 |---|---|---|
-| 1. البداية | سهل | ما العدد الأولي، والغربال |
-| 2. الأنماط | متوسط | الحلزون، والأسطوانة والأعمدة الفارغة |
-| 3. المعادلة | أعمق | p = 30k + r، والتحقق حتى مليار، وسباق تشيبيشيف |
-| 4. حدود المعرفة | الحدود | الحدسيات، والمعادلة السحرية، ولماذا تهم، والجديد، وما لم يُحل |
-
-> الصفحات منشورة على: **https://mokhtarawwad.github.io/discover-primes/** · [الحلزون](https://mokhtarawwad.github.io/discover-primes/spiral.html) · [الدرس](https://mokhtarawwad.github.io/discover-primes/lesson.html)
+| 1. The start | Easy | What a prime is; the sieve |
+| 2. Patterns | Medium | The spiral; the cylinder and its empty columns |
+| 3. The formula | Deeper | p = 30k + r; verification to a billion; Chebyshev's race |
+| 4. The frontier | The edge | Conjectures; the magic formula; why primes matter; what's new; what's unsolved |
 
 ---
 
-## المحتويات
+## 1. What is a prime?
 
-1. [ما العدد الأولي؟](#1-ما-العدد-الأولي)
-2. [الحلزون: الأوليات ليست عشوائية تماماً](#2-الحلزون-الأوليات-ليست-عشوائية-تماماً)
-3. [المنحنيات ومعادلة أويلر](#3-المنحنيات-ومعادلة-أويلر)
-4. [من الحلزون إلى الأسطوانة: الأعمدة الفارغة](#4-من-الحلزون-إلى-الأسطوانة-الأعمدة-الفارغة)
-5. [قانون الأعمدة الثلاثة](#5-قانون-الأعمدة-الثلاثة)
-6. [مقارنة كل اللفات من 1 إلى 1000](#6-مقارنة-كل-اللفات-من-1-إلى-1000)
-7. [المعادلة: p = 30k + r](#7-المعادلة-p--30k--r)
-8. [التحقق حتى مليار](#8-التحقق-حتى-مليار)
-9. [أي عمود يكسب؟ سباق تشيبيشيف](#9-أي-عمود-يكسب-سباق-تشيبيشيف)
-10. [أربع حدسيات مفتوحة جرّبناها حتى مليون](#10-أربع-حدسيات-مفتوحة-جرّبناها-حتى-مليون)
-11. [لماذا لا توجد معادلة سحرية؟](#11-لماذا-لا-توجد-معادلة-سحرية)
-12. [لماذا تهم الأعداد الأولية؟](#12-لماذا-تهم-الأعداد-الأولية)
-13. [الجديد في عالم الأوليات](#13-الجديد-في-عالم-الأوليات)
-14. [ما لم يُحل بعد](#14-ما-لم-يُحل-بعد)
-15. [ما الذي اكتشفناه فعلاً؟](#15-ما-الذي-اكتشفناه-فعلاً)
-16. [جرّب بنفسك](#16-جرّب-بنفسك)
-17. [المراجع](#17-المراجع)
+A prime is a number above 1 that is divisible only by 1 and itself: 2, 3, 5, 7, 11, 13, ...
 
----
+A number with other divisors is **composite**, like 12 = 2 × 2 × 3. Every number above 1 is either prime or a product of primes in exactly one way (the fundamental theorem of arithmetic), which is why primes are called the atoms of arithmetic.
 
-## 1. ما العدد الأولي؟
+**Quick test:** to check whether n is prime, try dividing by primes up to √n. If n = a × b, one of the two must be ≤ √n.
 
-العدد الأولي عدد أكبر من 1 لا يقبل القسمة إلا على 1 وعلى نفسه: 2، 3، 5، 7، 11، 13، ...
+## 2. The spiral: primes are not quite random
 
-العدد الذي له قواسم أخرى يسمى **مركّباً**، مثل 12 = 2 × 2 × 3. وكل عدد أكبر من 1 إما أولي، وإما حاصل ضرب أوليات بطريقة واحدة فقط (المبرهنة الأساسية في الحساب). لهذا تُشبَّه الأوليات بذرّات الأعداد.
+Place n at distance √n from the centre, at angle 2π√n. This is the **Sacks spiral** (Robert Sacks, 1994), a round version of the **Ulam spiral** (Stanisław Ulam, 1963). Colour the primes red and something odd appears: they gather along **curves**.
 
-**اختبار سريع:** لتعرف هل n أولي، يكفي أن تجرّب القسمة على الأوليات حتى √n. فإذا كان n = a × b، فلا بد أن يكون أحدهما ≤ √n.
+<p align="center"><img src="docs/img/spiral-zoom.png" width="70%" alt="The spiral, zoomed in"></p>
 
-> **جرّب:** هل 91 أولي؟ (الجواب في [الدرس التفاعلي](docs/lesson.html))
+## 3. Curves and Euler's polynomial
 
----
-
-## 2. الحلزون: الأوليات ليست عشوائية تماماً
-
-ارسم الأعداد على حلزون: العدد n على بعد √n من المركز، وبزاوية 2π√n. هذا **حلزون ساكس** (Robert Sacks, 1994)، وهو نسخة دائرية من **حلزون أولام** (Stanisław Ulam, 1963).
-
-لوّن الأوليات بالأحمر، وستلاحظ شيئاً غريباً: الأوليات لا تتوزع كالرذاذ، بل تتجمع على **منحنيات** وخطوط.
-
-<p align="center"><img src="docs/img/spiral-zoom.png" width="70%" alt="الحلزون مكبّراً"></p>
-
-**في الأداة:** اختر «مسطح»، كبّر بإصبعين، والمس أي رقم لترى تحليله.
-
----
-
-## 3. المنحنيات ومعادلة أويلر
-
-في حلزون ساكس، كل لفة تبدأ بعدد مربع (1، 4، 9، 16، ...). لذلك تقع الأعداد التي على صورة **k² + c** على خط واحد، والأعداد التي على صورة **k² + k + c** على خط آخر.
-
-بعض هذه المنحنيات غنية جداً بالأوليات. أشهرها معادلة **أويلر** (1772):
+Each turn of the Sacks spiral starts at a square (1, 4, 9, 16, ...), so numbers of the form **k² + c** sit on one curve and **k² + k + c** on another. Some curves are very rich in primes. The most famous is **Euler's** (1772):
 
 $$f(k) = k^2 + k + 41$$
 
-تعطي عدداً أولياً لكل k من 0 إلى 39، أي 40 عدداً أولياً متتالياً. ثم تتوقف عند k = 40، لأن 40² + 40 + 41 = 41².
+It is prime for every k from 0 to 39, forty primes in a row, and fails at k = 40 because 40² + 40 + 41 = 41². Up to one million it gives **581 primes out of 1000 values** (58%), while about 7% of ordinary numbers in that range are prime.
 
-حتى مليون، فيها **581 عدداً أولياً من 1000 قيمة** (58%)، بينما نسبة الأوليات بين الأعداد العادية في هذا النطاق حوالي 7%.
+## 4. From spiral to cylinder: empty columns
 
-**في الأداة:** من «خيارات»، اختر «عائلات المنحنيات»، ثم «خطوط بينهم ← على نفس المنحنى».
+Make every turn the same length m. Each **vertical column** then holds numbers with the same remainder mod m.
 
----
+<p align="center"><img src="docs/img/cylinder-14.png" width="70%" alt="Primes per column with 14 per turn"></p>
 
-## 4. من الحلزون إلى الأسطوانة: الأعمدة الفارغة
+**Example: 14 per turn** (numbers up to 1,680):
 
-الحلزون جميل، لكن المسافة بين اللفات تكبر. ماذا لو جعلنا **كل لفة بنفس الطول**؟
-
-رصّ الأعداد على أسطوانة، كل لفة فيها m عدداً. بهذا يصبح كل **عمود رأسي** مجموعة أعداد لها نفس باقي القسمة على m.
-
-<p align="center"><img src="docs/img/cylinder-14.png" width="70%" alt="أسطوانة بلفة 14"></p>
-
-**مثال: لفة 14** (الأعداد حتى 1,680):
-
-| نوع العمود | العدد | الأعمدة |
+| Column type | How many | Columns |
 |---|---:|---|
-| 🔴 فيه أوليات كثيرة | 6 | 1، 3، 5، 9، 11، 13 |
-| 🟡 فيه عدد أولي واحد فقط | 2 | 2 و 7 |
-| ⚪ فارغ تماماً | 6 | 4، 6، 8، 10، 12، 14 |
+| 🔴 many primes | 6 | 1, 3, 5, 9, 11, 13 |
+| 🟡 exactly one prime | 2 | 2 and 7 |
+| ⚪ empty | 6 | 4, 6, 8, 10, 12, 14 |
 
-**لماذا الأعمدة الفارغة فارغة؟** لأن 14 = 2 × 7. والعمود 4 مثلاً فيه 4، 18، 32، 46، ... كلها زوجية. أي عمود رقمه يشترك مع 14 في قاسم، فكل أعداده تقبل القسمة على هذا القاسم، فلا يمكن أن يكون فيها أولي.
+**Why are the empty columns empty?** Because 14 = 2 × 7. Column 4 holds 4, 18, 32, 46, ... all even. Any column whose number shares a factor with 14 is entirely divisible by that factor, so it can hold no prime. Column 2 holds 2 itself and then only even numbers, so exactly one prime.
 
-**والأعمدة الصفراء؟** العمود 2 فيه العدد 2 نفسه، ثم 16، 30، 44، ... كلها زوجية. إذن فيه أولي واحد فقط.
+## 5. The three-column law
 
----
-
-## 5. قانون الأعمدة الثلاثة
-
-من التجربة على لفات كثيرة، يظهر قانون واضح. في لفة طولها m:
-
-| نوع العمود | عدده | المعنى |
+| Column | How many | Meaning |
 |---|---|---|
-| 🔴 أحمر | **φ(m)** | عدد الأرقام من 1 إلى m التي ليس بينها وبين m قاسم مشترك غير 1 |
-| 🟡 أصفر | **ω(m)** | عدد الأوليات التي تقسم m |
-| ⚪ فارغ | **m − φ(m) − ω(m)** | الباقي |
+| 🔴 red | **φ(m)** | numbers from 1 to m sharing no factor with m (Euler's totient, 1763) |
+| 🟡 yellow | **ω(m)** | primes that divide m |
+| ⚪ empty | **m − φ(m) − ω(m)** | the rest |
 
-الدالة φ اسمها **دالة أويلر** (1763).
+**Example: 42 per turn.** 42 = 2 × 3 × 7. Removing multiples of 2 leaves 21 columns, of 3 leaves 14, of 7 leaves **12** = φ(42). So 12 red, 3 yellow, and **27 empty** (64%). Its neighbours 41 and 43 have no empty column at all, because they are prime.
 
-**مثال: لفة 42**
+> We checked this law on **every m from 1 to 1000** using the primes up to one million: true in 1000 of 1000.
 
-42 = 2 × 3 × 7، فكل واحد من هذه الأوليات يغلق مجموعة من الأعمدة:
+## 6. Comparing every turn length from 1 to 1000
 
-| الخطوة | الأعمدة الباقية |
-|---|---:|
-| البداية | 42 |
-| بعد حذف مضاعفات 2 | 21 |
-| بعد حذف مضاعفات 3 | 14 |
-| بعد حذف مضاعفات 7 | **12** = φ(42) |
+<p align="center"><img src="docs/img/compare.png" width="80%" alt="Share of empty columns for each m"></p>
 
-إذن: 12 أحمر، و3 صفراء (2 و3 و7 أنفسهم)، و **27 فارغاً** (64%).
-
-وقارنها بجيرانها: لفة 41 ولفة 43 ليس فيهما أي عمود فارغ، لأن 41 و43 عددان أوليان.
-
-> تحققنا من هذا القانون على **كل لفة من 1 إلى 1000** باستخدام الأوليات حتى مليون: صحيح في 1000 من 1000.
-
----
-
-## 6. مقارنة كل اللفات من 1 إلى 1000
-
-<p align="center"><img src="docs/img/compare.png" width="80%" alt="نسبة الأعمدة الفارغة لكل لفة"></p>
-
-| الملاحظة | التفسير |
+| Observation | Reason |
 |---|---|
-| **لا يوجد عمود فارغ** في 169 لفة | هي 1 والأعداد الأولية الـ 168 حتى 1000 |
-| أعلى نسبة فراغ: **840** (76.7%) | 840 = 2³ × 3 × 5 × 7، تقسمها أوليات صغيرة كثيرة |
-| الأرقام القياسية: 6، 30، 210، 840 | كلها حواصل ضرب الأوليات الأولى |
-| أول قيم للأعمدة الفارغة | 0، 0، 0، 1، 0، 2، 0، 3، 2، 4، 0، 6، ... |
+| **No empty column** for 169 values | 1 and the 168 primes below 1000 |
+| Emptiest: **840** (76.7%) | 840 = 2³ × 3 × 5 × 7 has many small prime factors |
+| Record holders: 6, 30, 210, 840 | products of the first primes |
+| First values of the empty count | 0, 0, 0, 1, 0, 2, 0, 3, 2, 4, 0, 6, ... |
 
-**الخلاصة:** ما يحدد عدد الأعمدة الفارغة ليس حجم اللفة، بل **الأوليات الصغيرة التي تقسمها**.
+What decides the number of empty columns is not the size of m, but **the small primes that divide it**.
 
-**في الأداة:** اختر «أسطوانة»، ثم «قارن كل اللفات 1–1000».
+## 7. The formula: p = 30k + r
 
----
-
-## 7. المعادلة: p = 30k + r
-
-اختر لفة 30 = 2 × 3 × 5. الأعمدة الحمراء فيها 8 فقط من 30:
+With 30 = 2 × 3 × 5 per turn, only 8 of 30 columns are red:
 
 $$r \in \{1,\ 7,\ 11,\ 13,\ 17,\ 19,\ 23,\ 29\}$$
 
-إذن **كل عدد أولي أكبر من 5** على الصورة:
+So **every prime above 5** has the form
 
-$$\boxed{p = 30k + r}$$
+$$\boxed{p = 30k + r}, \quad k = 0, 1, 2, \dots$$
 
-حيث k = 0، 1، 2، ...
+Not everything the formula produces is prime: k = 1, r = 19 gives 49 = 7 × 7. So we add a condition:
 
-**لكن ليس كل ما تولّده المعادلة أولياً.** مثلاً k = 1 و r = 19 تعطي 49 = 7 × 7. لذلك نضيف شرطاً:
+$$p \text{ is prime} \iff p \bmod q \neq 0 \text{ for every prime } 7 \le q \le \sqrt{p}$$
 
-$$p \text{ أولي} \iff p \bmod q \neq 0 \text{ لكل عدد أولي } 7 \le q \le \sqrt{p}$$
+Division by 2, 3 and 5 is never needed. The primes are {2, 3, 5} together with the values that pass the condition.
 
-ولا نحتاج القسمة على 2 و3 و5، فالعمود الأحمر مضمون ألا يقبلها.
-
-**ومعها الأوليات الصغيرة:** الأوليات كلها = {2، 3، 5} ∪ {الأعداد التي تولّدها المعادلة وتحقق الشرط}.
-
-| k | r | الناتج | أولي؟ |
-|---:|---:|---:|:-:|
-| 0 | 7 | 7 | ✅ |
-| 1 | 1 | 31 | ✅ |
-| 1 | 19 | 49 | ❌ 7 × 7 |
-| 3 | 7 | 97 | ✅ |
-
-**الفائدة:** بدل فحص كل الأعداد، نفحص 8 من كل 30، أي 27% فقط. وكلما كبّرت اللفة زاد التوفير:
-
-| اللفة | الأعمدة الحمراء | نتخطى |
+| Numbers per turn | Red columns | Skipped |
 |---:|---:|---:|
 | 6 | 2 | 67% |
 | 30 | 8 | 73% |
 | 210 | 48 | 77% |
 | 2310 | 480 | 79% |
 
-هذه الطريقة معروفة باسم **تحليل العجلة** (Wheel factorization)، وهي تطوير لغربال إراتوستينس.
-
-**في الكود:** [`prime_wheel.py`](prime_wheel.py)
+This is known as **wheel factorisation**, a refinement of the sieve of Eratosthenes.
 
 ```python
 from prime_wheel import primes_upto, count_upto, last_primes, is_prime
 
-primes_upto(1000)                  # كل الأوليات حتى 1000
+primes_upto(1000)                  # every prime up to 1000
 is_prime(999_999_937)              # True
-count_upto(1_000_000_000)          # عددها حتى مليار، وعدد كل عمود
-last_primes(10, 1_000_000_000)     # آخر 10 أوليات قبل مليار
+count_upto(1_000_000_000)          # how many up to a billion, per column
+last_primes(10, 1_000_000_000)     # the last 10 primes below a billion
 ```
 
----
+## 8. Verification to one billion
 
-## 8. التحقق حتى مليار
-
-لم نكتفِ بأن تبدو المعادلة صحيحة، بل قارنّاها بطرق مستقلة:
-
-| حتى | عدد الأوليات بمعادلتنا | العدد المنشور | تطابق |
+| Up to | Our count | Published | Match |
 |---:|---:|---:|:-:|
 | 1,000 | 168 | 168 | ✅ |
 | 1,000,000 | 78,498 | 78,498 | ✅ |
@@ -220,17 +130,15 @@ last_primes(10, 1_000_000_000)     # آخر 10 أوليات قبل مليار
 | 100,000,000 | 5,761,455 | 5,761,455 | ✅ |
 | 1,000,000,000 | **50,847,534** | **50,847,534** | ✅ |
 
-**ما الذي فحصناه:**
+- **Every number from 0 to one million:** `is_prime` and the generator agree with plain trial division and with sympy. Zero errors.
+- **Every turn length from 1 to 1000:** the generator returns the same 78,498 primes in the same order.
+- **Up to 100 million:** number-for-number match with an independent sieve.
+- **Up to one billion:** the count matches the published value, and the last prime below a billion is **999,999,937**.
+- **The last 1000 primes below a billion:** [`results/last_1000_primes_below_1e9.txt`](results/last_1000_primes_below_1e9.txt), from 999,979,129 to 999,999,937, each checked by sympy.
 
-- **كل رقم من 0 إلى مليون:** نتيجة `is_prime` ومولّد الأوليات مطابقة لاختبار قسمة بسيط ومستقل، ولمكتبة sympy. صفر أخطاء.
-- **كل لفة من 1 إلى 1000:** الدالة تعطي الأوليات الـ 78,498 نفسها بالترتيب نفسه.
-- **حتى 100 مليون:** مطابقة رقماً برقم لغربال مستقل.
-- **حتى مليار:** العدد مطابق للقيمة المنشورة، وآخر عدد أولي قبل مليار هو **999,999,937**.
-- **آخر 1000 أولي قبل مليار:** [`results/last_1000_primes_below_1e9.txt`](results/last_1000_primes_below_1e9.txt)، من 999,979,129 إلى 999,999,937، تحققت منها sympy واحداً واحداً.
+**The eight columns up to a billion:**
 
-**الأعمدة الثمانية حتى مليار:**
-
-| العمود | الأوليات |
+| Column | Primes |
 |---:|---:|
 | 1 | 6,355,189 |
 | 7 | 6,356,475 |
@@ -241,218 +149,177 @@ last_primes(10, 1_000_000_000)     # آخر 10 أوليات قبل مليار
 | 23 | 6,356,436 |
 | 29 | 6,356,346 |
 
-الفرق بين أكبر عمود وأصغر عمود 1,488 من 6.36 مليون، أي **0.02%**. وكلما كبر النطاق تقاربت الأعمدة أكثر (0.06% حتى 100 مليون). هذا ما تقوله **مبرهنة ديريشليه** (1837): الأوليات تتوزع بالتساوي على الأعمدة الحمراء على المدى الطويل.
+The largest and smallest columns differ by 1,488 out of 6.36 million, **0.02%**, and the gap shrinks as the range grows (0.06% at 100 million). This is **Dirichlet's theorem** (1837): primes spread evenly across the red columns in the long run. The interactive page runs the same count to a billion in your browser in a few seconds.
 
-التشغيل حتى مليار يستغرق 6 ثوانٍ تقريباً، لأن الدالة `count_upto` تعمل على أجزاء من 10 ملايين عدد، فلا تمتلئ الذاكرة.
+Full results: [`results/results.md`](results/results.md)
 
-**النتائج الكاملة:** [`results/results.md`](results/results.md)
+## 9. Which column wins? Chebyshev's race
 
----
+The columns are nearly level but not exactly, and the small gap has a pattern:
 
-## 9. أي عمود يكسب؟ سباق تشيبيشيف
-
-الأعمدة متعادلة تقريباً، لكنها ليست متساوية تماماً. وفي الفرق الصغير نمط:
-
-| اللفة | الأعمدة (حتى مليون) | الأكبر |
+| Per turn | Columns (up to one million) | Leader |
 |---:|---|---|
 | 3 | 1: 39,231 · 2: 39,266 | 2 |
 | 4 | 1: 39,175 · 3: 39,322 | 3 |
 | 10 | 1: 19,617 · 3: 19,665 · 7: 19,621 · 9: 19,593 | 3 |
 
-في كل مرة، **العمود الذي رقمه ليس مربعاً** (باقي قسمة مربع على m) هو الذي يكسب. فالعدد 1 مربع (1 × 1)، والعمود 1 متأخر دائماً تقريباً.
+Each time, **the column whose number is not a square** mod m leads. Across 998 turn lengths (3 to 1000), non-square columns won in **921 (92%)**. This is **Chebyshev's bias** (1853), explained by Rubinstein and Sarnak in 1994.
 
-ومن 998 لفة (3 إلى 1000): الأعمدة غير المربعة كسبت في **921 لفة (92%)**.
+## 9b. Twins on the cylinder: only three families
 
-هذه الظاهرة اسمها **سباق تشيبيشيف** (Pafnuty Chebyshev, 1853). وفسّرها Rubinstein و Sarnak سنة 1994: التعادل يحدث على المدى الطويل جداً، لكن المربعات تبقى متأخرة قليلاً في الطريق.
+Twin primes are two primes 2 apart, like 11 and 13. On the cylinder, after (3, 5) and (5, 7), **every** pair falls into one of three families mod 30, because p and p + 2 must both sit in red columns:
 
----
-
-## 9ب. التوائم على الأسطوانة: ثلاث عائلات فقط
-
-التوأمان عددان أوليان الفرق بينهما 2، مثل 11 و13. على الأسطوانة، وبعد (3، 5) و(5، 7)، يقع **كل** زوج في واحدة من ثلاث عائلات حسب باقي القسمة على 30، لأن p و p + 2 يجب أن يكونا معاً في الأعمدة الحمراء:
-
-| العائلة | مثال | حتى مليون |
+| Family | Example | To one million |
 |---|---|---:|
-| 30k + 11 | 11، 13 | 2,736 |
-| 30k + 17 | 17، 19 | 2,734 |
-| 30k + 29 | 29، 31 | 2,697 |
-| البداية | (3، 5) و(5، 7) | 2 |
-| **المجموع** | | **8,169** |
+| 30k + 11 | 11, 13 | 2,736 |
+| 30k + 17 | 17, 19 | 2,734 |
+| 30k + 29 | 29, 31 | 2,697 |
+| Start | (3, 5), (5, 7) | 2 |
+| **Total** | | **8,169** |
 
-آخر زوج قبل المليون: 999,959 و 999,961. التوائم تقل كلما كبرنا (35 حتى ألف، 205 حتى 10 آلاف، 1,224 حتى 100 ألف)، لكنها لا تختفي. **في الرحلة التفاعلية** ارسمها على الأسطوانة، والمس أي شرطة لتعرف رقميها.
+The last pair below a million: 999,959 and 999,961. Twins thin out (35 below a thousand, 205 below ten thousand, 1,224 below a hundred thousand) but never vanish. **In the interactive journey** you can draw them on the cylinder and tap any dash to see its pair.
 
-### آخر الأبحاث عن التوائم
+### Latest research on twins
 
-السؤال: هل هناك عدد لا نهائي من أوليين الفرق بينهما 2؟ لم يُثبت بعد. لكن الرياضيين أثبتوا شيئاً أضعف: **هناك فجوة محددة تتكرر بلا نهاية**، وظلوا يصغّرونها:
+The question, whether infinitely many primes are 2 apart, is still open. What has been proved is weaker: **some fixed gap recurs forever**, and that gap keeps shrinking:
 
-| السنة | من | الفجوة التي تتكرر بلا نهاية | الحالة |
+| Year | Who | Gap that recurs forever | Status |
 |---|---|---:|---|
-| 2013 | Yitang Zhang | 70,000,000 | محكَّمة |
-| 2013 | Polymath | 4,680 | محكَّمة |
-| 2013 | James Maynard | 600 | محكَّمة |
-| 2014 | Polymath 8b | **246** | **محكَّمة، أصغر رقم مؤكد** |
-| 30 أغسطس 2026 | OpenAI (نموذج GPT-6 Astra) | 186 | مسودة، مع تحقق بلغة Lean يعتمد على افتراضات معلنة |
-| 31 أغسطس 2026 | Julia Stadlmann | 240 | مسودة على arXiv |
-| 2 سبتمبر 2026 | Zhao Song و Song Yue | 236 | مسودة |
-| 3 سبتمبر 2026 | Axiom Math | 212 | مسودة، تحقق بـ AxiomProver |
+| 2013 | Yitang Zhang | 70,000,000 | refereed |
+| 2013 | Polymath | 4,680 | refereed |
+| 2013 | James Maynard | 600 | refereed |
+| 2014 | Polymath 8b | **246** | **refereed, smallest confirmed** |
+| 30 Aug 2026 | OpenAI (GPT-6 Astra model) | 186 | preprint, Lean check resting on stated assumptions |
+| 31 Aug 2026 | Julia Stadlmann | 240 | arXiv preprint |
+| 2 Sep 2026 | Zhao Song and Song Yue | 236 | preprint |
+| 3 Sep 2026 | Axiom Math | 212 | preprint, checked with AxiomProver |
 
-**المعنى:** في أواخر صيف 2026، في أسبوع واحد تقريباً، أعلنت أربع جهات أرقاماً أصغر من 246، اثنتان منها بمساعدة الذكاء الاصطناعي. أصغرها 186. لكن لم يُحكَّم أي منها بعد، فالرقم المؤكد ما زال 246. والوصول إلى 2 يحتاج فكرة جديدة، لأن طرق الغربال تصطدم بـ **«مشكلة الزوجية»**: لا تستطيع التمييز بين عدد له عدد فردي من العوامل الأولية وعدد له عدد زوجي منها.
+**What it means:** in roughly one week at the end of summer 2026, four groups announced numbers below 246, two of them with AI help; the smallest is 186. None is refereed yet, so the confirmed figure is still 246. Getting to 2 needs a new idea, because sieve methods hit the **parity problem**: they cannot tell numbers with an odd number of prime factors from those with an even number.
 
-**أرقام قياسية:** أكبر توأمين معروفين هما **2996863034895 × 2¹²⁹⁰⁰⁰⁰ ± 1**، وفي كل منهما 388,342 رقماً (2016). وتحت 10¹⁸ يوجد 808,675,888,577,436 زوج توائم.
+**Records:** the largest known twin primes are **2996863034895 × 2¹²⁹⁰⁰⁰⁰ ± 1**, each with 388,342 digits (2016). Below 10¹⁸ there are 808,675,888,577,436 twin pairs.
 
-**في الحلزون:** زر **«توائم»** فوق يلوّن التوائم بعائلاتها الثلاث على أي شكل: المسطح والمخروط والأسطوانة والتضاريس. جرّب الأسطوانة بلفة 30: تظهر ثلاثة أزواج من الأعمدة فقط.
+**In the spiral:** the **Twins** button colours the twins by their three families on any shape: flat, cone, cylinder or landscape. Try the cylinder with 30 per turn: only three pairs of columns light up.
 
----
+## 10. Four open conjectures, tested to one million
 
-## 10. أربع حدسيات مفتوحة جرّبناها حتى مليون
-
-| الحدسية | السؤال | ما جرّبناه | النتيجة |
+| Conjecture | Question | What we tried | Result |
 |---|---|---|---|
-| **جولدباخ** (1742) | هل كل عدد زوجي أكبر من 2 مجموع عددين أوليين؟ | 499,999 عدداً زوجياً | لا استثناء. أصعبها 503,222 = 523 + 502,699 |
-| **ليجاندر** | هل يوجد دائماً عدد أولي بين n² و (n+1)²؟ | n من 1 إلى 999 | لا استثناء. أقل فترة فيها عددان أوليان |
-| **n² + 1** | هل أوليات n² + 1 لا نهائية؟ | n حتى مليون (أعداد حتى 10¹²) | 54,110 عدداً أولياً، والعدد يزيد باستمرار |
-| **ميرسين** | هل أوليات 2ᵖ − 1 لا نهائية؟ | p حتى 5000 باختبار لوكاس-ليمر | 20 عدداً، أكبرها 2⁴⁴²³ − 1 |
+| **Goldbach** (1742) | Is every even number above 2 a sum of two primes? | 499,999 even numbers | No exception. Hardest: 503,222 = 523 + 502,699 |
+| **Legendre** | Is there always a prime between n² and (n+1)²? | n from 1 to 999 | No exception. The emptiest interval has 2 primes |
+| **n² + 1** | Are there infinitely many primes n² + 1? | n up to one million (numbers to 10¹²) | 54,110 primes, and the count keeps growing |
+| **Mersenne** | Are there infinitely many primes 2ᵖ − 1? | p up to 5000, Lucas–Lehmer test | 20 found, the largest 2⁴⁴²³ − 1 |
 
-**مهم جداً:** عدم وجود استثناء حتى مليون **ليس إثباتاً**. الحدسيات الأربع ما زالت مفتوحة في الرياضيات. وقد جُرّبت حدسية جولدباخ بالحاسوب حتى 4 × 10¹⁸، وما زالت بلا إثبات.
+**No exception up to a million is not a proof.** All four remain open. Goldbach has been checked by computer to 4 × 10¹⁸. Only 52 Mersenne primes are known; the largest, **2¹³⁶²⁷⁹⁸⁴¹ − 1** with 41,024,320 digits, was found in October 2024 by GIMPS.
 
-أوليات ميرسين المعروفة 52 فقط، وأكبرها **2¹³⁶²⁷⁹⁸⁴¹ − 1** وفيه 41,024,320 رقماً، اكتُشف في أكتوبر 2024 ضمن مشروع GIMPS.
+Code: [`conjectures.py`](conjectures.py) · Output: [`results/conjectures.txt`](results/conjectures.txt)
 
-**الكود:** [`conjectures.py`](conjectures.py) · **النتائج:** [`results/conjectures.txt`](results/conjectures.txt)
+## 11. Is there a magic formula?
 
----
+**No polynomial** like an² + bn + c gives only primes; this is proved. Even Euler's fails at 40.
 
-## 11. لماذا لا توجد معادلة سحرية؟
-
-**لا توجد كثيرة حدود** (مثل an² + bn + c) **تعطي أوليات فقط** لكل n. وهذا مثبت. حتى معادلة أويلر k² + k + 41 تفشل عند k = 40.
-
-**لكن توجد معادلات صحيحة تعطي الأوليات فقط.** مثلاً، من **مبرهنة ويلسون** (n + 1 أولي إذا وفقط إذا كان n! يترك باقياً n عند قسمته على n + 1):
+There is, though, an exactly correct formula built on **Wilson's theorem** (n + 1 is prime exactly when n! leaves remainder n mod n + 1):
 
 $$f(n) = 2 + (n-1)\left\lfloor \frac{n! \bmod (n+1)}{n} \right\rfloor$$
 
-- إذا كان n + 1 أولياً، تعطي n + 1.
-- وإلا تعطي 2.
+It returns n + 1 when that is prime and 2 otherwise: every prime and nothing else. We checked it for every n up to 2999. It is useless in practice: reaching primes near a billion means computing (one billion)!, a number with more than 8 billion digits.
 
-أي أنها تعطي **كل** الأوليات و **فقط** الأوليات. جرّبناها لكل n حتى 2999 وأعطت الأوليات حتى 3000 بالضبط.
+The wheel formula is **practical** but needs a condition; Wilson's is **exact** but impractical. No known formula is both, and that is one of the big open questions.
 
-**لكنها غير عملية:** للوصول إلى أوليات قرب مليار تحتاج حساب (مليار)!، وهو عدد طوله أكثر من 8 مليارات رقم.
+## 12. Why primes matter
 
-**الخلاصة:** معادلة العجلة **عملية** لكنها تحتاج شرطاً، ومعادلة ويلسون **دقيقة** لكنها غير عملية. ولا توجد معادلة معروفة تجمع الاثنين، وهذا من الأسئلة الكبيرة في الرياضيات.
+- **Security online:** multiplying two large primes is easy, factoring the product is very hard. RSA rests on this. The interactive page lets you try it: two more digits make factoring about 10 times more work. Real RSA keys use primes of about 300 digits.
+- **Computing:** error-correcting codes, hash tables, random number generators.
+- **Nature:** periodical cicadas emerge every 13 or 17 years, both prime.
+- **Mathematics itself:** simple questions about primes drove the invention of deep tools in analysis and algebra.
 
----
+## 13. What's new
 
-## 12. لماذا تهم الأعداد الأولية؟
-
-- **الأمان على الإنترنت:** ضرب عددين أوليين كبيرين سهل، لكن تحليل الناتج إلى أولياته صعب جداً. على هذا يقوم تشفير RSA. في [الرحلة التفاعلية](docs/index.html#c10) جرّب بنفسك: كل رقمين إضافيين يضاعفان عمل التحليل حوالي 10 مرات. مفاتيح RSA الحقيقية فيها أوليات من حوالي 300 رقم.
-- **في الحوسبة:** الأكواد التي تصحح الأخطاء، وجداول التجزئة، ومولدات الأعداد العشوائية.
-- **في الطبيعة:** حشرات السيكادا تخرج كل 13 أو 17 سنة، وهما عددان أوليان.
-- **في الرياضيات نفسها:** أسئلة الأوليات البسيطة قادت إلى اختراع أعمق أدوات التحليل والجبر.
-
----
-
-## 13. الجديد في عالم الأوليات
-
-| السنة | من | ماذا |
+| Year | Who | What |
 |---|---|---|
-| 2004 | Ben Green و Terence Tao | الأوليات تحوي متتاليات حسابية بأي طول، مثل 5، 11، 17، 23، 29 |
-| 2013 | Yitang Zhang | أول إثبات أن فجوات محدودة (أقل من 70 مليون) بين الأوليات تتكرر بلا نهاية |
-| 2013 | Harald Helfgott | «جولدباخ الضعيفة»: كل عدد فردي أكبر من 5 مجموع ثلاثة أوليات |
-| 2014 | James Maynard ومشروع Polymath | الفجوة المتكررة نزلت إلى 246 |
-| 2024 | Larry Guth و James Maynard | أول تحسين منذ عقود في تقدير أصفار دالة زيتا، خطوة نحو فرضية ريمان. نُشر في Annals of Mathematics سنة 2026 |
-| 2024 | Ben Green و Mehtaab Sawhney | أوليات لا نهائية على صورة p² + 4q² حيث p و q أوليان |
-| 2024 | GIMPS · Luke Durant | أكبر عدد أولي معروف: 2¹³⁶²⁷⁹⁸⁴¹ − 1، فيه 41,024,320 رقماً |
-| 2024–2025 | Craig و van Ittersum و Ono | طرق جديدة لاكتشاف الأوليات عبر تجزئات الأعداد بدل القسمة |
-| أغسطس–سبتمبر 2026 | OpenAI و Stadlmann و Song–Yue و Axiom | أربع مسودات تخفّض الفجوة المتكررة من 246 إلى 186 و240 و236 و212. لم تُحكَّم بعد (التفاصيل في قسم التوائم) |
-| نوفمبر 2026 | Levent Alpöge بمساعدة Claude | برهان لفرضية ريمان ونسختها المعممة لدوال ديريشليه، منشور ككود Lean من نحو 17 مليون سطر. أعلنت جهتا Lean FRO و Mathlib ثقتهما في صحته، وينتظر شرحاً بشرياً كاملاً منشوراً |
+| 2004 | Ben Green and Terence Tao | The primes contain arithmetic progressions of any length, like 5, 11, 17, 23, 29 |
+| 2013 | Yitang Zhang | First proof that bounded gaps (under 70 million) between primes recur forever |
+| 2013 | Harald Helfgott | Weak Goldbach: every odd number above 5 is a sum of three primes |
+| 2014 | James Maynard and Polymath | The recurring gap brought down to 246 |
+| 2024 | Larry Guth and James Maynard | First improvement in decades on zeros of the zeta function, a step toward the Riemann hypothesis; published in Annals of Mathematics, 2026 |
+| 2024 | Ben Green and Mehtaab Sawhney | Infinitely many primes p² + 4q² with p and q prime |
+| 2024 | GIMPS · Luke Durant | Largest known prime: 2¹³⁶²⁷⁹⁸⁴¹ − 1, with 41,024,320 digits |
+| 2024–2025 | Craig, van Ittersum and Ono | New ways to detect primes through integer partitions instead of division |
+| Aug–Sep 2026 | OpenAI, Stadlmann, Song–Yue, Axiom | Four preprints lowering the recurring gap from 246 to 186, 240, 236 and 212. Not yet refereed (details in the twins section) |
+| Nov 2026 | Levent Alpöge, with Claude | A proof of the Riemann hypothesis and its generalisation to Dirichlet L-functions, released as about 17 million lines of Lean. The Lean FRO and Mathlib stated full confidence in it; a complete human-written account is still awaited |
 
----
+## 14. Still unsolved
 
-## 14. ما لم يُحل بعد
-
-| المسألة | منذ | السؤال |
+| Problem | Since | Question |
 |---|---|---|
-| فرضية ريمان | 1859 | هل كل الأصفار غير البديهية لدالة زيتا على خط واحد؟ أُعلن برهان بلغة Lean في نوفمبر 2026 وتحققت منه الحواسيب؛ ما زال الشرح البشري الكامل والمراجعة المنشورة وقرار جائزة معهد Clay قيد الانتظار |
-| جولدباخ | 1742 | كل زوجي أكبر من 2 مجموع أوليين؟ صحيحة حتى 4 × 10¹⁸ |
-| التوائم | 1849 | هل الأوليات التي بينها 2 لا نهائية؟ المثبت المحكَّم فجوة ≤ 246، ومسودات 2026 أعلنت حتى 186. العائق «مشكلة الزوجية» في طرق الغربال |
-| ليجاندر | 1912 (لانداو) | هل يوجد أولي بين كل مربعين متتاليين؟ |
-| n² + 1 | 1912 (لانداو) | هل أولياتها لا نهائية؟ |
-| ميرسين | — | هل أوليات 2ᵖ − 1 لا نهائية؟ نعرف 52 فقط |
-| الأعداد التامة الفردية | — | هل يوجد عدد تام فردي؟ كل المعروف زوجي ومرتبط بأوليات ميرسين |
+| Riemann hypothesis | 1859 | Do all non-trivial zeros of zeta lie on one line? A Lean proof was announced in November 2026 and verified by computer; a full human account, peer-reviewed publication and the Clay Institute's prize decision are pending |
+| Goldbach | 1742 | Is every even number above 2 a sum of two primes? True to 4 × 10¹⁸ |
+| Twin primes | 1849 | Infinitely many primes 2 apart? Proven and refereed: a gap ≤ 246; 2026 preprints claim down to 186. The obstacle is the parity problem of sieve methods |
+| Legendre | 1912 (Landau) | A prime between every two consecutive squares? |
+| n² + 1 | 1912 (Landau) | Infinitely many such primes? |
+| Mersenne | — | Infinitely many primes 2ᵖ − 1? We know 52 |
+| Odd perfect numbers | — | Does one exist? Every known perfect number is even and tied to a Mersenne prime |
 
----
+## 15. What did we really discover?
 
-## 15. ما الذي اكتشفناه فعلاً؟
+Honestly: **nothing new to mathematics**, and that's fine. We reached important results on our own:
 
-بصراحة: **لا شيء جديد على الرياضيات.** وهذا جيد، فقد وصلنا بأنفسنا إلى نتائج مهمة:
-
-| ما لاحظناه | اسمه | منذ |
+| What we noticed | Its name | Since |
 |---|---|---|
-| خطوط الأوليات في الحلزون | حلزون أولام / ساكس | 1963 / 1994 |
-| منحنى غني بالأوليات | معادلة أويلر | 1772 |
-| الأعمدة الحمراء = φ(m) | دالة أويلر | 1763 |
-| تخطي الأعمدة الفارغة | تحليل العجلة، غربال إراتوستينس | العصور القديمة |
-| الأعمدة متعادلة | مبرهنة ديريشليه | 1837 |
-| الأعمدة غير المربعة تكسب | سباق تشيبيشيف | 1853 |
-| عدد الأوليات حتى مليار | دالة عدّ الأوليات π(x) | محسوبة منذ أكثر من 100 سنة |
+| Lines of primes on the spiral | Ulam / Sacks spiral | 1963 / 1994 |
+| A prime-rich curve | Euler's polynomial | 1772 |
+| Red columns = φ(m) | Euler's totient | 1763 |
+| Skipping empty columns | Wheel factorisation, sieve of Eratosthenes | antiquity |
+| Columns even out | Dirichlet's theorem | 1837 |
+| Non-square columns lead | Chebyshev's bias | 1853 |
+| The count below a billion | The prime-counting function π(x) | computed over a century ago |
 
-**الدرس الحقيقي:** الرياضيات ليست حفظاً لنتائج، بل طريقة تفكير: **ارسم، لاحظ، اسأل لماذا، جرّب، ثم تحقق**. وكل خطوة في هذا المقال سارت بهذا الترتيب.
+The real lesson: mathematics is not memorising results but a way of thinking. **Draw, notice, ask why, experiment, then verify.** Every step of this article followed that order.
 
----
+## 16. Try it yourself
 
-## 16. جرّب بنفسك
-
-### الأدوات التفاعلية
-
-| الصفحة | ماذا فيها |
+| Page | What's in it |
 |---|---|
-| [`docs/kids.html`](docs/kids.html) | للأطفال: لعبة من 8 مراحل مع روبوت اسمه بريمو، فيها مكعبات وغربال وصيد فقاعات وألغاز وخزنة سرية ونجوم وشهادة، بالعربي والإنجليزي |
-| [`docs/index.html`](docs/index.html) | الرحلة كاملة بالعربي والإنجليزي: كل فصل فيه تجربة حية، واختبار الحدسيات، وعدّ الأوليات حتى مليار في المتصفح |
-| [`docs/spiral.html`](docs/spiral.html) | حلزون حتى مليون، ومخروط وأسطوانة وتضاريس ثلاثية الأبعاد، وتلوين المتتاليات، وخطوط بين الأوليات، وعدّ الأعمدة، ومقارنة اللفات 1–1000 |
-| [`docs/lesson.html`](docs/lesson.html) | درس من 13 جزءاً: المستطيلات، التحليل، الغربال، إقليدس، 6n ± 1، فيرما، جولدباخ، ريمان، اختبار قصير |
+| [`docs/kids.html`](docs/kids.html) | For children: an 8-level game with Primo the robot, with blocks, a sieve, bubble catching, puzzles, a secret safe, stars and a certificate, in Arabic and English |
+| [`docs/index.html`](docs/index.html) | The whole journey in Arabic and English, a live experiment in every chapter, every conjecture testable, and a count to a billion in the browser |
+| [`docs/spiral.html`](docs/spiral.html) | Spiral to one million; 3D cone, cylinder and landscape; sequence colouring; lines between primes; column counts; comparing turn lengths 1–1000 (Arabic interface) |
+| [`docs/lesson.html`](docs/lesson.html) | A 13-part lesson: rectangles, factorisation, sieve, Euclid, 6n ± 1, Fermat, Goldbach, Riemann, quiz (Arabic) |
 
-### الكود
-
-يعمل على Python 3.8 أو أحدث، دون مكتبات خارجية.
+Python 3.8 or later, no libraries needed:
 
 ```bash
-git clone https://github.com/mokhtarawwad/discover-primes
-cd discover-primes
-python prime_wheel.py        # أمثلة سريعة، وكل الأوليات حتى 20 مليون
-python verify.py             # كل تحققات المقال حتى مليار (حوالي 30 ثانية)
-python verify.py 1e7         # نسخة أسرع حتى 10 ملايين
-python conjectures.py        # الحدسيات الأربع وسباق تشيبيشيف (حوالي دقيقتين)
+python prime_wheel.py        # quick examples, and every prime up to 20 million
+python verify.py             # every check in this article, to a billion (about 30 s)
+python verify.py 1e7         # faster, to 10 million
+python conjectures.py        # the four conjectures and Chebyshev's race (about 2 min)
 ```
 
-### أسئلة للتفكير
+**Questions to think about**
 
-1. لفة 44 = 2² × 11. توقّع: كم عموداً فارغاً؟ أكثر من لفة 42 أم أقل؟
-2. لماذا لا يوجد أي عمود فارغ في لفة 31؟
-3. في لفة 6، كل الأوليات بعد 3 في عمودين فقط. ما هما؟ وما علاقتهما بـ 6n ± 1؟
-4. إذا كان اختبار ما يتخطى 73% من الأعداد، فكم يتخطى لو استخدمنا لفة 30030 = 2 × 3 × 5 × 7 × 11 × 13؟
+1. With 44 = 2² × 11 per turn, how many empty columns? More or fewer than with 42?
+2. Why does 31 per turn have no empty column?
+3. With 6 per turn, every prime after 3 is in two columns. Which, and how do they relate to 6n ± 1?
+4. If 30 per turn skips 73% of numbers, how much does 30030 = 2 × 3 × 5 × 7 × 11 × 13 skip?
 
----
-
-## 17. المراجع
+## 17. References
 
 - Ulam, S. et al. (1964). *A Visual Display of Some Properties of the Distribution of Primes*. American Mathematical Monthly.
 - Sacks, R. (1994). [Number Spiral](https://numberspiral.com/).
 - Rubinstein, M. & Sarnak, P. (1994). *Chebyshev's Bias*. Experimental Mathematics 3(3).
 - Granville, A. & Martin, G. (2006). *Prime Number Races*. American Mathematical Monthly 113(1).
 - Oliveira e Silva, T., Herzog, S. & Pardi, S. (2014). *Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸*. Mathematics of Computation 83.
-- [OEIS A006880](https://oeis.org/A006880): عدد الأوليات حتى 10ⁿ.
-- [GIMPS](https://www.mersenne.org/): مشروع البحث عن أوليات ميرسين.
 - Zhang, Y. (2014). *Bounded gaps between primes*. Annals of Mathematics 179.
 - Maynard, J. (2015). *Small gaps between primes*. Annals of Mathematics 181.
 - Green, B. & Sawhney, M. (2024). [*Primes of the form p² + nq²*](https://arxiv.org/abs/2410.04189). arXiv:2410.04189.
 - Guth, L. & Maynard, J. (2026). [*New large value estimates for Dirichlet polynomials*](https://annals.math.princeton.edu/2026/203-2/p06). Annals of Mathematics 203.
-- Stadlmann, J. (2026). [*Bounded gaps between primes*](https://arxiv.org/abs/2608.31126). arXiv:2608.31126 (مسودة).
-- OpenAI (2026). [*Improved Short Gaps Between Primes*](https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/short_gaps.pdf)، و[PrimeGaps186](https://github.com/openai/PrimeGaps186). مسودة.
-- Axiom Math (2026). [*A New Bound for Small Gaps Between Primes*](https://primegaps.axiommath.ai/bgp212.pdf). مسودة.
-- [The Prime Pages: Twin primes](https://t5k.org/top20/page.php?id=1)، سجل أكبر التوائم المعروفة.
-- Song, Z. & Yue, S. (2026). [*Bounded Gaps Between Primes: An Upper Bound of 236*](https://eprint.iacr.org/2026/1893). مسودة.
-- Alpöge, L. (2026). إعلان برهان فرضية ريمان مع أرشيف Lean، 20 نوفمبر 2026. وبيان Lean FRO و Mathlib، 21 نوفمبر 2026.
+- Stadlmann, J. (2026). [*Bounded gaps between primes*](https://arxiv.org/abs/2608.31126). arXiv:2608.31126 (preprint).
+- OpenAI (2026). [*Improved Short Gaps Between Primes*](https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/short_gaps.pdf) and [PrimeGaps186](https://github.com/openai/PrimeGaps186). Preprint.
+- Axiom Math (2026). [*A New Bound for Small Gaps Between Primes*](https://primegaps.axiommath.ai/bgp212.pdf). Preprint.
+- [The Prime Pages: Twin primes](https://t5k.org/top20/page.php?id=1), the record list of largest known twins.
+- Song, Z. & Yue, S. (2026). [*Bounded Gaps Between Primes: An Upper Bound of 236*](https://eprint.iacr.org/2026/1893). Preprint.
+- Alpöge, L. (2026). Announcement of a proof of the Riemann hypothesis with a Lean archive, 20 November 2026; Lean FRO and Mathlib joint statement, 21 November 2026.
+- [OEIS A006880](https://oeis.org/A006880): number of primes below 10ⁿ.
+- [GIMPS](https://www.mersenne.org/): the Great Internet Mersenne Prime Search.
 
 ---
 
-<sub>صُنع بمساعدة Claude من Anthropic. للاستخدام التعليمي. الكود والمقال برخصة MIT. شارك، عدّل، وعلّم.</sub>
-
-</div>
+<sub>Made with the help of Claude by Anthropic. For education. Code and article under the MIT licence. Share it, change it, teach with it.</sub>
