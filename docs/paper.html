@@ -174,9 +174,9 @@ a{color:#1668c7}
 </main>
 <script>
 {const $=i=>document.getElementById(i);
-function set(en){const h=document.documentElement;h.classList.toggle('en',en);h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';document.title=en?'The 30-column rule for primes: an educational report':'قاعدة الأعمدة الثلاثين للأعداد الأولية: تقرير علمي تعليمي';try{localStorage.setItem('lang',en?'en':'ar')}catch{}}
+function set(en){const h=document.documentElement;h.classList.toggle('en',en);h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';document.title=en?'The 30-column rule for primes: an educational report':'قاعدة الأعمدة الثلاثين للأعداد الأولية: تقرير علمي تعليمي';}
 $('lang').onclick=()=>set(!document.documentElement.classList.contains('en'));
-try{if(localStorage.getItem('lang')==='ar')set(false)}catch{}}
+if(new URLSearchParams(location.search).get('lang')==='ar')set(false)}
 </script>
 </body>
 </html>
