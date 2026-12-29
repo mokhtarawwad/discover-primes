@@ -71,7 +71,7 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 <div id="bar"></div>
 <header class="top"><button id="lang" aria-label="Switch language">English</button>
 <nav aria-label="Chapters">
-<a href="#c1"><span class="a">ما الأولي</span><span class="e">What is prime</span></a><a href="#c2"><span class="a">الغربال</span><span class="e">Sieve</span></a><a href="#c3"><span class="a">الحلزون</span><span class="e">Spiral</span></a><a href="#c4"><span class="a">الأسطوانة</span><span class="e">Cylinder</span></a><a href="#c5"><span class="a">المعادلة</span><span class="e">Formula</span></a><a href="#c6"><span class="a">حتى مليار</span><span class="e">To a billion</span></a><a href="#c7"><span class="a">السباق</span><span class="e">The race</span></a><a href="#c8"><span class="a">الحدسيات</span><span class="e">Conjectures</span></a><a href="#c9"><span class="a">معادلة سحرية؟</span><span class="e">Magic formula?</span></a><a href="#c10"><span class="a">لماذا تهم</span><span class="e">Why they matter</span></a><a href="#c11"><span class="a">الجديد</span><span class="e">What's new</span></a><a href="#c12"><span class="a">ما لم يُحل</span><span class="e">Unsolved</span></a><a href="#c13"><span class="a">الخلاصة</span><span class="e">Takeaway</span></a>
+<a href="#c1"><span class="a">ما الأولي</span><span class="e">What is prime</span></a><a href="#c2"><span class="a">الغربال</span><span class="e">Sieve</span></a><a href="#c3"><span class="a">الحلزون</span><span class="e">Spiral</span></a><a href="#c4"><span class="a">الأسطوانة</span><span class="e">Cylinder</span></a><a href="#c5"><span class="a">المعادلة</span><span class="e">Formula</span></a><a href="#c6"><span class="a">حتى مليار</span><span class="e">To a billion</span></a><a href="#c7"><span class="a">السباق</span><span class="e">The race</span></a><a href="#c7b"><span class="a">التوائم</span><span class="e">Twins</span></a><a href="#c8"><span class="a">الحدسيات</span><span class="e">Conjectures</span></a><a href="#c9"><span class="a">معادلة سحرية؟</span><span class="e">Magic formula?</span></a><a href="#c10"><span class="a">لماذا تهم</span><span class="e">Why they matter</span></a><a href="#c11"><span class="a">الجديد</span><span class="e">What's new</span></a><a href="#c12"><span class="a">ما لم يُحل</span><span class="e">Unsolved</span></a><a href="#c13"><span class="a">الخلاصة</span><span class="e">Takeaway</span></a>
 </nav></header>
 
 <section class="hero"><div class="in"><div>
@@ -179,6 +179,24 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 <canvas id="race" style="height:220px;margin-top:10px" aria-label="Chebyshev bias race"></canvas><p class="say" id="o7" aria-live="polite"></p></div></div></section>
 
 <style>.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#pairs{max-height:180px;overflow-y:auto;margin-top:8px}</style>
+<section id="c7b" class="band dark"><div class="in two"><div>
+<h2><span class="a">٧ب. التوائم على الأسطوانة: ثلاث عائلات فقط</span><span class="e">7b. Twins on the cylinder: only three families</span></h2>
+<p class="a">التوأمان عددان أوليان الفرق بينهما 2، مثل 11 و13. لفّ الأعداد على أسطوانة وارسم كل زوج كشرطة: بعد (3، 5) و(5، 7) يقع <b class="k">كل</b> زوج في واحدة من ثلاث عائلات فقط، حسب باقي القسمة على 30.</p>
+<p class="e">Twin primes are two primes 2 apart, like 11 and 13. Wrap the numbers on a cylinder and draw each pair as a dash: after (3, 5) and (5, 7), <b class="k">every</b> pair falls into one of only three families, by remainder mod 30.</p>
+<p class="a"><b class="k">لماذا؟</b> لكي يكون p و p + 2 كلاهما في عمود أحمر من الأعمدة الثمانية، لا يصلح إلا p = 11 أو 17 أو 29. أي موضع آخر يجعل أحدهما يقبل القسمة على 2 أو 3 أو 5.</p>
+<p class="e"><b class="k">Why?</b> For both p and p + 2 to sit in red columns among the eight, p must end in 11, 17 or 29 mod 30. Any other place makes one of them divisible by 2, 3 or 5.</p>
+<div class="scroll"><table><tr><th><span class="a">العائلة</span><span class="e">Family</span></th><th><span class="a">مثال</span><span class="e">Example</span></th><th><span class="a">حتى مليون</span><span class="e">To one million</span></th></tr>
+<tr><td><span class="chip">30k + 11</span></td><td class="n">11, 13</td><td class="n">2,736</td></tr>
+<tr><td><span class="chip" style="background:#1668c7">30k + 17</span></td><td class="n">17, 19</td><td class="n">2,734</td></tr>
+<tr><td><span class="chip" style="background:#2b9a5c">30k + 29</span></td><td class="n">29, 31</td><td class="n">2,697</td></tr>
+<tr><td><span class="chip c"><bdi>3, 5 · 5, 7</bdi></span></td><td></td><td class="n">2</td></tr>
+<tr><td><b><span class="a">المجموع</span><span class="e">Total</span></b></td><td></td><td class="n"><b>8,169</b></td></tr></table></div>
+<p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">التوائم تقل كلما كبرنا: 35 زوجاً حتى ألف، و8,169 حتى مليون، أي من 3.5 إلى 0.8 لكل 100 عدد. لكنها لا تختفي. هل تستمر بلا نهاية؟ هذا سؤال مفتوح منذ 1849.</span><span class="e">Twins thin out as numbers grow: 35 pairs below a thousand, 8,169 below a million, from 3.5 to 0.8 per 100 numbers. Yet they never vanish. Do they go on forever? Open since 1849.</span></p>
+</div><div class="lab">
+<div class="row"><label for="tw" class="a">حتى</label><label for="tw" class="e">Up to</label><input id="tw" type="range" min="3" max="6" step="0.05" value="6" aria-label="limit"><output id="twO" class="n"></output></div>
+<div class="row"><label for="twm" class="a">أرقام اللفة</label><label for="twm" class="e">Per turn</label><input id="twm" type="number" min="6" max="3000" value="990"><button data-tm="30">30</button><button data-tm="210">210</button><button data-tm="990">990</button></div>
+<canvas id="twc" style="height:420px;margin-top:10px;background:#fbf5e6;border-radius:10px;cursor:crosshair" aria-label="Twin primes wrapped on a cylinder"></canvas>
+<p class="say" id="o7b" aria-live="polite"></p></div></div></section>
 <section class="stage s4" id="st4"><div class="in"><div class="num"><span class="a">٤</span><span class="e">4</span></div><div><h2><span class="a">المحطة ٤ · حدود المعرفة</span><span class="e">Stop 4 · The frontier</span></h2><p><span class="a">الحدود · أسئلة بسيطة لم يحلها أحد، وأحدث الاكتشافات، ولماذا يهم كل هذا.</span><span class="e">The edge · Simple questions nobody has solved, the latest discoveries, and why it matters.</span></p></div></div></section>
 <section id="c8" class="band dark"><div class="in">
 <div><h2><span class="a">٨. اختبر الحدسيات الكبرى بنفسك</span><span class="e">8. Test the great conjectures yourself</span></h2>
@@ -222,7 +240,7 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 <div><h2><span class="a">١١. الجديد في عالم الأوليات</span><span class="e">11. What's new in the world of primes</span></h2>
 <p class="a">الأوليات ليست موضوعاً منتهياً. هذه بعض أهم النتائج في العقدين الأخيرين.</p><p class="e">Primes are not a finished subject. Some of the biggest results of the last two decades:</p></div>
 <div class="cards" id="news"></div>
-<p class="note"><span class="a">نتيجة 2026 منشورة كمسودة على arXiv ولم تمر بالتحكيم بعد.</span><span class="e">The 2026 result is an arXiv preprint and has not yet been refereed.</span></p>
+<p class="note"><span class="a">نتائج 2026 حديثة: مسودات الفجوات لم تُحكَّم بعد، وبرهان ريمان تحقق منه الحاسوب وينتظر المراجعة المنشورة.</span><span class="e">The 2026 results are recent: the gap preprints are unrefereed, and the Riemann proof is machine-checked and awaiting published review.</span></p>
 </div></section>
 
 <section id="c12" class="band dark"><div class="in">
@@ -348,6 +366,17 @@ function c7(){const[g,w,h]=sized($('race')),a=RM===4?3:2,b=1,N=2000000,pts=[];le
 draws.push(c7);ro.observe($('race'));
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{RM=+b.dataset.r;document.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));c7()});
 
+// 7b twins on the cylinder, each column = remainder mod m, each row = one turn
+const TW=[];for(const p of P)if(p+2<=MAX&&S[p+2])TW.push(p);
+const tcol=p=>p<7?'#a9b4b0':p%30===11?'#e02745':p%30===17?'#1668c7':'#2b9a5c';
+function c7b(){const N=Math.round(10**+$('tw').value),m=Math.max(6,Math.min(3000,Math.floor(+$('twm').value)||990));$('twm').value=m;$('twO').textContent=F(N);
+  const c=$('twc'),[g,w,h]=sized(c),rows=Math.ceil(N/m),cw=w/m,rh=h/rows,list=TW.filter(p=>p+2<=N),fam={11:0,17:0,29:0};
+  for(const p of list){const x=((p-1)%m)*cw,y=Math.floor((p-1)/m)*rh;g.fillStyle=tcol(p);g.fillRect(x,y,Math.max(1.2,cw*3),Math.max(1,rh));if(p>5)fam[p%30]++}
+  c.hit=(x,y)=>{const n=Math.floor(y/rh)*m+Math.floor(x/cw)+1;let b=null,bd=1e9;for(const p of list){const d=Math.abs(p-n);if(d<bd){bd=d;b=p}}return bd<=m?b:null};
+  $('o7b').innerHTML=t(`حتى ${F(N)}: <b>${F(list.length)}</b> زوج توائم. <span class="chip">11: ${F(fam[11])}</span><span class="chip" style="background:#1668c7">17: ${F(fam[17])}</span><span class="chip" style="background:#2b9a5c">29: ${F(fam[29])}</span> المس شرطة لتعرف رقميها.`,`Up to ${F(N)}: <b>${F(list.length)}</b> twin pairs. <span class="chip">11: ${F(fam[11])}</span><span class="chip" style="background:#1668c7">17: ${F(fam[17])}</span><span class="chip" style="background:#2b9a5c">29: ${F(fam[29])}</span> Tap a dash to see its pair.`)}
+draws.push(c7b);ro.observe($('twc'));$('tw').oninput=c7b;$('twm').onchange=c7b;document.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{$('twm').value=b.dataset.tm;c7b()});
+$('twc').onclick=e=>{const r=$('twc').getBoundingClientRect(),p=$('twc').hit(e.clientX-r.left,e.clientY-r.top);if(p)$('o7b').innerHTML=t(`الزوج <b>${B(F(p)+' , '+F(p+2))}</b>، عائلة ${p<7?'البداية':p%30}.`,`Pair <b>${B(F(p)+' , '+F(p+2))}</b>, family ${p<7?'start':p%30}.`)};
+
 // 8 conjectures
 const TABS=[['gold','جولدباخ','Goldbach'],['leg','ليجاندر','Legendre'],['sq1','n² + 1','n² + 1'],['twin','التوائم','Twin primes'],['mer','ميرسين','Mersenne'],['rie','ريمان','Riemann']];let T8='gold';
 const box=(a,e,ctl)=>`<p>${t(a,e)}</p>${ctl}<div class="say" id="r8" aria-live="polite"></div><div id="pairs"></div>`;
@@ -357,7 +386,7 @@ const V={
  sq1:()=>box('هل هناك عدد لا نهائي من الأوليات على صورة n² + 1؟ (من مسائل لانداو، 1912)','Are there infinitely many primes of the form n² + 1? (one of Landau\'s problems, 1912)',`<div class="row"><input id="x8" type="number" min="1" max="1000000" value="100"></div>`),
  twin:()=>box('هل هناك عدد لا نهائي من التوائم، أوليان الفرق بينهما 2؟','Are there infinitely many twin primes, two primes 2 apart?',`<div class="row"><input id="x8" type="number" min="10" max="2000000" value="1000"></div>`),
  mer:()=>box('هل أوليات ميرسين 2ᵖ − 1 لا نهائية؟ نختبر بخوارزمية لوكاس-ليمر. المعروف 52 فقط، أكبرها 2¹³⁶²⁷⁹⁸⁴¹ − 1 (2024).','Are Mersenne primes 2ᵖ − 1 infinite? We test with the Lucas–Lehmer algorithm. Only 52 are known; the largest is 2¹³⁶²⁷⁹⁸⁴¹ − 1 (2024).',`<div class="row"><label for="x8">p</label><input id="x8" type="number" min="2" max="4500" value="127"><button class="go" id="all8">${t('ابحث عن كل p حتى 2300','Scan every p up to 2300')}</button></div>`),
- rie:()=>box('فرضية ريمان تقول إن التوقّع Li(x) لعدد الأوليات قريب جداً من الحقيقة دائماً. جائزتها مليون دولار.','The Riemann hypothesis says the estimate Li(x) for the number of primes is always very close to the truth. Prize: one million dollars.',`<div class="row"><input id="x8" type="number" min="100" max="2000000" value="1000000"></div><canvas id="rc" style="height:200px;margin-top:8px"></canvas>`)};
+ rie:()=>box('فرضية ريمان تقول إن التوقّع Li(x) لعدد الأوليات يبقى قريباً من الحقيقة دائماً، والخطأ في حدود √x تقريباً. أُعلن برهانها في نوفمبر 2026 ويجري تدقيقه.','The Riemann hypothesis says the estimate Li(x) for the number of primes stays close to the truth, with an error around √x. A proof was announced in November 2026 and is being examined.',`<div class="row"><input id="x8" type="number" min="100" max="2000000" value="1000000"></div><canvas id="rc" style="height:200px;margin-top:8px"></canvas>`)};
 const LL=p=>{if(p===2)return true;const M=(1n<<BigInt(p))-1n;let s=4n;for(let i=0;i<p-2;i++)s=(s*s-2n)%M;return s===0n};
 const LI=x=>{let s=0,n=200,a=2,h=(x-a)/n;for(let i=0;i<=n;i++){const u=a+i*h,f=1/Math.log(u);s+=(i===0||i===n?1:i%2?4:2)*f}return s*h/3};
 function q8(){const x=Math.floor(+($('x8')?.value||0)),o=$('r8'),pl=$('pairs');pl.innerHTML='';
@@ -365,7 +394,7 @@ function q8(){const x=Math.floor(+($('x8')?.value||0)),o=$('r8'),pl=$('pairs');p
     o.innerHTML=t(`<b>${F(x)}</b> له ${F(a.length)} طريقة.`,`<b>${F(x)}</b> has ${F(a.length)} way(s).`);pl.innerHTML=a.slice(0,80).map(p=>`<span class="chip">${B(F(p)+' + '+F(x-p))}</span>`).join('')}
   if(T8==='leg'){const lo=x*x,hi=(x+1)**2,a=[];for(let n=lo+1;n<hi;n++)if(isP(n))a.push(n);o.innerHTML=t(`بين ${F(lo)} و ${F(hi)}: <b>${a.length}</b> عدد أولي.`,`Between ${F(lo)} and ${F(hi)}: <b>${a.length}</b> primes.`);pl.innerHTML=a.slice(0,80).map(p=>`<span class="chip">${F(p)}</span>`).join('')}
   if(T8==='sq1'){let c=0;const a=[];for(let n=1;n<=x;n++){const v=n*n+1;if(isP(v)){c++;if(a.length<40)a.push(v)}}o.innerHTML=t(`n حتى ${F(x)}: <b>${F(c)}</b> عدد أولي (${(c/x*100).toFixed(1)}%). العدد يزيد ولا يتوقف، لكن هذا ليس إثباتاً.`,`n up to ${F(x)}: <b>${F(c)}</b> primes (${(c/x*100).toFixed(1)}%). The count keeps growing, which is not a proof.`);pl.innerHTML=a.map(p=>`<span class="chip">${F(p)}</span>`).join('')}
-  if(T8==='twin'){const lim=Math.min(x,MAX);let c=0,lp=0;for(let n=5;n<=lim;n++)if(S[n]&&S[n-2]){c++;lp=n}o.innerHTML=t(`حتى ${F(lim)}: <b>${F(c)}</b> زوج توائم. آخرها ${B(F(lp-2)+' , '+F(lp))}. أقرب نتيجة مثبتة: فجوات لا تزيد عن 246 تتكرر بلا نهاية.`,`Up to ${F(lim)}: <b>${F(c)}</b> twin pairs. The last: ${B(F(lp-2)+' , '+F(lp))}. Closest proven result: gaps of at most 246 recur forever.`)}
+  if(T8==='twin'){const lim=Math.min(x,MAX);let c=0,lp=0;for(let n=5;n<=lim;n++)if(S[n]&&S[n-2]){c++;lp=n}o.innerHTML=t(`حتى ${F(lim)}: <b>${F(c)}</b> زوج توائم. آخرها ${B(F(lp-2)+' , '+F(lp))}. المثبت والمحكَّم: فجوة لا تزيد عن 246 تتكرر بلا نهاية، ومسودات 2026 أعلنت أرقاماً أقل.`,`Up to ${F(lim)}: <b>${F(c)}</b> twin pairs. The last: ${B(F(lp-2)+' , '+F(lp))}. Proven and refereed: a gap of at most 246 recurs forever; 2026 preprints announce lower numbers.`)}
   if(T8==='mer'){if(x<2||x>4500)return;if(!isP(x)){o.innerHTML=t(`${x} ليس أولياً، فـ 2^${x} − 1 مركّب تلقائياً.`,`${x} is not prime, so 2^${x} − 1 is automatically composite.`);return}const d=Math.floor(x*Math.log10(2))+1,ok=LL(x);
     o.innerHTML=t(`2^${x} − 1 (${F(d)} رقم): ${ok?'<b>أولي</b> ✅':'مركّب'}.`,`2^${x} − 1 (${F(d)} digits): ${ok?'<b>prime</b> ✅':'composite'}.`)}
   if(T8==='rie'){const c=$('rc'),[g,w,h]=sized(c),N=Math.min(Math.max(x,100),MAX),pts=[];let k=0;for(let i=1;i<=120;i++){const v=N*i/120;while(k<P.length&&P[k]<=v)k++;pts.push([v,k,LI(v),v/Math.log(v)])}
@@ -404,10 +433,11 @@ const NEWS=[['2004','Green–Tao','الأوليات تحوي متتاليات ح
 ['2024','Green–Sawhney','أوليات لا نهائية على صورة p² + 4q² حيث p و q أوليان، كما توقع Friedlander و Iwaniec.','Infinitely many primes p² + 4q² with p and q prime, as Friedlander and Iwaniec predicted.'],
 ['2024','GIMPS · Luke Durant','أكبر عدد أولي معروف: 2¹³⁶²⁷⁹⁸⁴¹ − 1، فيه 41,024,320 رقماً، وُجد بمعالجات رسومية.','The largest known prime, 2¹³⁶²⁷⁹⁸⁴¹ − 1, with 41,024,320 digits, found with GPUs.'],
 ['2024–25','Craig · van Ittersum · Ono','طرق جديدة لاكتشاف الأوليات عبر «تجزئات الأعداد» بدل القسمة.','New ways to detect primes through integer partitions instead of division.'],
-['2026','Julia Stadlmann','مسودة تخفّض الفجوة المتكررة من 246 إلى 240.','A preprint lowering the recurring gap from 246 to 240.']];
-const OPEN=[['فرضية ريمان','Riemann hypothesis','1859','الأصفار غير البديهية لدالة زيتا على خط واحد. تحدد مدى انتظام الأوليات. جائزة مليون دولار.','The non-trivial zeros of zeta lie on one line; it governs how regular the primes are. $1M prize.'],
+['2026','Julia Stadlmann +','مسودة تخفّض الفجوة المتكررة من 246 إلى 240، وتبعتها مسودات أخرى بأرقام أقل (236، 212، ...). لم تُحكَّم بعد.','A preprint lowering the recurring gap from 246 to 240, followed by others claiming less (236, 212, ...). Not yet refereed.'],
+['نوفمبر 2026','Levent Alpöge · Claude','برهان لفرضية ريمان ونسختها المعممة لدوال ديريشليه، منشور ككود Lean من 17 مليون سطر. أكدته جهتا Lean FRO و Mathlib، وينتظر شرحاً بشرياً كاملاً منشوراً.','A proof of the Riemann hypothesis and its generalisation to Dirichlet L-functions, released as 17 million lines of Lean. Endorsed by the Lean FRO and Mathlib; a full human-written account is still awaited.']];
+const OPEN=[['فرضية ريمان','Riemann hypothesis','1859','هل كل أصفار دالة زيتا غير البديهية على خط واحد؟ أُعلن برهان بلغة Lean في نوفمبر 2026 وتحققت منه الحواسيب، وما زال الشرح البشري الكامل والمراجعة المنشورة قيد الانتظار.','Do all non-trivial zeros of zeta lie on one line? A Lean proof was announced in November 2026 and verified by computer; a full human account and peer-reviewed publication are still pending.'],
 ['حدسية جولدباخ','Goldbach conjecture','1742','كل زوجي > 2 مجموع أوليين. صحيحة حتى 4 × 10¹⁸.','Every even number > 2 is a sum of two primes. True to 4 × 10¹⁸.'],
-['التوائم','Twin primes','1849','أوليان الفرق بينهما 2 بلا نهاية؟ المثبت: فجوة ≤ 246.','Infinitely many primes 2 apart? Proven: a gap ≤ 246.'],
+['التوائم','Twin primes','1849','أوليان الفرق بينهما 2 بلا نهاية؟ المثبت المحكَّم: فجوة ≤ 246. العائق: «مشكلة الزوجية» في طرق الغربال.','Infinitely many primes 2 apart? Proven and refereed: a gap ≤ 246. The obstacle: the parity problem of sieve methods.'],
 ['ليجاندر','Legendre','1912','أولي بين كل مربعين متتاليين؟','A prime between every two consecutive squares?'],
 ['n² + 1','n² + 1','1912','أوليات لا نهائية على هذه الصورة؟','Infinitely many primes of this form?'],
 ['ميرسين','Mersenne primes','—','هل هي لا نهائية؟ نعرف 52 فقط.','Are there infinitely many? We know only 52.'],
@@ -418,7 +448,7 @@ function texts(){
   $('open').innerHTML=`<tr><th>${t('المسألة','Problem')}</th><th>${t('منذ','Since')}</th><th>${t('السؤال','Question')}</th></tr>`+OPEN.map(([a,e,y,qa,qe])=>`<tr><td style="font-weight:600">${t(a,e)}</td><td class="n">${y}</td><td>${t(qa,qe)}</td></tr>`).join('');
   $('known').innerHTML=`<tr><th>${t('ما لاحظناه','What we noticed')}</th><th>${t('اسمه','Its name')}</th><th>${t('منذ','Since')}</th></tr>`+KNOWN_T.map(r=>`<tr><td>${t(r[0],r[1])}</td><td>${t(r[2],r[3])}</td><td class="n">${r[5]?t(r[4],r[5]):r[4]}</td></tr>`).join('')}
 
-function all(){c1(+$('n1').value);c2();c3();c4();c5();c7();c8();c9();c10();texts();if(!$('o6').textContent)$('o6').innerHTML=t('اختر حداً.','Pick a limit.')}
+function all(){c1(+$('n1').value);c2();c3();c4();c5();c7();c7b();c8();c9();c10();texts();if(!$('o6').textContent)$('o6').innerHTML=t('اختر حداً.','Pick a limit.')}
 addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 try{if(localStorage.getItem('lang')==='en')$('lang').click();else all()}catch{all()}
 }

@@ -165,6 +165,20 @@ The columns are nearly level but not exactly, and the small gap has a pattern:
 
 Each time, **the column whose number is not a square** mod m leads. Across 998 turn lengths (3 to 1000), non-square columns won in **921 (92%)**. This is **Chebyshev's bias** (1853), explained by Rubinstein and Sarnak in 1994.
 
+## 9b. Twins on the cylinder: only three families
+
+Twin primes are two primes 2 apart, like 11 and 13. On the cylinder, after (3, 5) and (5, 7), **every** pair falls into one of three families mod 30, because p and p + 2 must both sit in red columns:
+
+| Family | Example | To one million |
+|---|---|---:|
+| 30k + 11 | 11, 13 | 2,736 |
+| 30k + 17 | 17, 19 | 2,734 |
+| 30k + 29 | 29, 31 | 2,697 |
+| Start | (3, 5), (5, 7) | 2 |
+| **Total** | | **8,169** |
+
+The last pair below a million: 999,959 and 999,961. Twins thin out (35 below a thousand, 205 below ten thousand, 1,224 below a hundred thousand) but never vanish. **In the interactive journey** you can draw them on the cylinder and tap any dash to see its pair.
+
 ## 10. Four open conjectures, tested to one million
 
 | Conjecture | Question | What we tried | Result |
@@ -209,15 +223,16 @@ The wheel formula is **practical** but needs a condition; Wilson's is **exact** 
 | 2024 | Ben Green and Mehtaab Sawhney | Infinitely many primes p² + 4q² with p and q prime |
 | 2024 | GIMPS · Luke Durant | Largest known prime: 2¹³⁶²⁷⁹⁸⁴¹ − 1, with 41,024,320 digits |
 | 2024–2025 | Craig, van Ittersum and Ono | New ways to detect primes through integer partitions instead of division |
-| 2026 | Julia Stadlmann | arXiv preprint lowering the recurring gap from 246 to 240 (not yet refereed) |
+| 2026 | Julia Stadlmann and others | arXiv preprint lowering the recurring gap from 246 to 240, followed by preprints claiming less (236, 212, ...). Not yet refereed |
+| Nov 2026 | Levent Alpöge, with Claude | A proof of the Riemann hypothesis and its generalisation to Dirichlet L-functions, released as about 17 million lines of Lean. The Lean FRO and Mathlib stated full confidence in it; a complete human-written account is still awaited |
 
 ## 14. Still unsolved
 
 | Problem | Since | Question |
 |---|---|---|
-| Riemann hypothesis | 1859 | Do all non-trivial zeros of zeta lie on one line? It governs how regular the primes are. $1M prize |
+| Riemann hypothesis | 1859 | Do all non-trivial zeros of zeta lie on one line? A Lean proof was announced in November 2026 and verified by computer; a full human account, peer-reviewed publication and the Clay Institute's prize decision are pending |
 | Goldbach | 1742 | Is every even number above 2 a sum of two primes? True to 4 × 10¹⁸ |
-| Twin primes | 1849 | Infinitely many primes 2 apart? Proven: a gap ≤ 246 |
+| Twin primes | 1849 | Infinitely many primes 2 apart? Proven and refereed: a gap ≤ 246. The obstacle is the parity problem of sieve methods |
 | Legendre | 1912 (Landau) | A prime between every two consecutive squares? |
 | n² + 1 | 1912 (Landau) | Infinitely many such primes? |
 | Mersenne | — | Infinitely many primes 2ᵖ − 1? We know 52 |
@@ -275,6 +290,8 @@ python conjectures.py        # the four conjectures and Chebyshev's race (about 
 - Green, B. & Sawhney, M. (2024). [*Primes of the form p² + nq²*](https://arxiv.org/abs/2410.04189). arXiv:2410.04189.
 - Guth, L. & Maynard, J. (2026). [*New large value estimates for Dirichlet polynomials*](https://annals.math.princeton.edu/2026/203-2/p06). Annals of Mathematics 203.
 - Stadlmann, J. (2026). [*Bounded gaps between primes*](https://arxiv.org/abs/2608.31126). arXiv:2608.31126 (preprint).
+- Song, Z. & Yue, S. (2026). [*Bounded Gaps Between Primes: An Upper Bound of 236*](https://eprint.iacr.org/2026/1893). Preprint.
+- Alpöge, L. (2026). Announcement of a proof of the Riemann hypothesis with a Lean archive, 20 November 2026; Lean FRO and Mathlib joint statement, 21 November 2026.
 - [OEIS A006880](https://oeis.org/A006880): number of primes below 10ⁿ.
 - [GIMPS](https://www.mersenne.org/): the Great Internet Mersenne Prime Search.
 
