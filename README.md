@@ -131,6 +131,30 @@ count_upto(1_000_000_000)          # how many up to a billion, per column
 last_primes(10, 1_000_000_000)     # the last 10 primes below a billion
 ```
 
+### 7b. The rule, version 2
+
+Testing the primes after $10^k$ (12,848 primes, $10^6$ to $10^{24}$) gave three facts, and each one improves the rule:
+
+| Fact | What it adds to the rule |
+|---|---|
+| $10^k$ leaves remainder 10 on division by 30, so the distances $d$ to the primes after it fall in 8 classes only: 1, 3, 7, 9, 13, 19, 21, 27 | **Shifted columns:** from any start $N$, test only $N + d$ with $d \equiv r - N \pmod m$. No need to start from zero |
+| Adding 7 and 11 to 2, 3, 5 removes more columns | **A bigger wheel:** test 26.7% of numbers with 30, 22.9% with 210, 20.8% with 2310 |
+| Near $N$ about 1 number in $\ln N$ is prime | **An estimate:** expect about $w / \ln N$ primes in $w$ numbers |
+
+$$p = N + d,\quad d \equiv r - N \pmod m,\quad \gcd(r, m) = 1,\quad \text{then test } p$$
+
+The rule still gives **every** prime exactly, because every number in the red columns is tested. It cannot skip the test: each bigger wheel saves less than the one before, and which distance is prime next still looks random (the distances themselves are prime about as often as any small numbers, 20% against 21%).
+
+```python
+from prime_wheel import shifted_columns, primes_v2, expected_count
+
+shifted_columns(10**12, 30)             # [1, 3, 7, 9, 13, 19, 21, 27]
+primes_v2(10**12, 100_000, m=2310)      # (3,614 primes, 20,800 numbers tested)
+expected_count(10**12, 100_000)         # about 3,619
+```
+
+Checked in `verify.py` against the segmented sieve: identical lists for all three wheels after $10^{12}$, after 2,500,000 and from 1. The article's range tool uses the same rule.
+
 ## 8. Verification to one billion
 
 | Up to | Our count | Published | Match |

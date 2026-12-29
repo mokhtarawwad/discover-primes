@@ -9,7 +9,7 @@ import sys
 import time
 from math import gcd, isqrt
 
-from prime_wheel import count_fast, count_upto, is_prime, last_primes, primes, primes_between, primes_upto, red_columns
+from prime_wheel import expected_count, primes_v2, shifted_columns, count_fast, count_upto, is_prime, last_primes, primes, primes_between, primes_upto, red_columns
 
 LIMIT = int(float(sys.argv[1])) if len(sys.argv) > 1 else 1_000_000_000
 
@@ -84,6 +84,20 @@ def main():
         total = count_fast(x)
         last = primes_between(x - 1000, x - 1)[-1]
         say(f"| {x:,} | {total:,} | {known:,} | {'✅' if total == known else '❌'} | {time.time() - t:.1f} ث | {last:,} |")
+    say()
+
+    # 2ج) القاعدة، الإصدار 2: أعمدة متحركة + عجلة أكبر، مقابل الغربال المقطعي
+    say("## 2ج. القاعدة، الإصدار 2")
+    say()
+    say(f"الأعمدة المتحركة بعد 10^k مع لفة 30: {shifted_columns(10**12, 30)} (نفسها لكل k)")
+    say()
+    say("| البداية | العرض | العجلة | الأوليات | مطابق للغربال | نسبة المختبَر | المتوقع من القانون |")
+    say("|---:|---:|---:|---:|:-:|---:|---:|")
+    for st, w in ((10**12, 100_000), (2_500_000, 10_000), (1, 10_000)):
+        truth = primes_between(st, st + w - 1)
+        for m in (30, 210, 2310):
+            got, tested = primes_v2(st, w, m)
+            say(f"| {st:,} | {w:,} | {m} | {len(got):,} | {'✅' if got == truth else '❌'} | {tested / w * 100:.1f}% | {expected_count(max(st, 2), w):,.0f} |")
     say()
 
     # 3) الأعمدة الحمرا الثمانية حتى الحد

@@ -222,3 +222,70 @@ def count_fast(n):
             v = idx[p2:]
             sm[p2:] -= sm[v // p] - sp
     return int(lg[1])
+
+
+# ---------- القاعدة، الإصدار 2 ----------
+
+def is_prime_mr(n):
+    """اختبار ميلر–رابين حتمي لكل n < 3.3 × 10^24 (بأول 13 عدد أولي كأساسات)."""
+    if n < 2:
+        return False
+    B = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41)
+    for p in B:
+        if n % p == 0:
+            return n == p
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    for a in B:
+        x = pow(a, d, n)
+        if x in (1, n - 1):
+            continue
+        for _ in range(s - 1):
+            x = x * x % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+
+
+def shifted_columns(start, m=210):
+    """الأعمدة المتحركة: المسافات d اللي ممكن start + d يكون عندها أولي.
+
+    d ≡ r − start (mod m) لكل عمود أحمر r. مثلاً بعد 10^k مع m = 30:
+    1، 3، 7، 9، 13، 19، 21، 27.
+    """
+    return sorted({(r - start) % m for r in red_columns(m)})
+
+
+def primes_v2(start, width, m=210, limit=None):
+    """الإصدار 2: الأوليات في [start, start + width) بالأعمدة المتحركة واختبار ميلر–رابين.
+
+    يبدأ من أي عدد مباشرة، ويختبر φ(m)/m فقط من الأعداد
+    (26.7% مع 30، و22.9% مع 210، و20.8% مع 2310). يرجع (القائمة، عدد المختبَر).
+    """
+    end = start + width
+    out = [p for p in small_primes(m) if start <= p < end]
+    D = shifted_columns(start, m)
+    tested = 0
+    for base in range(start, end, m):
+        for d in D:
+            n = base + d
+            if n >= end:
+                break
+            if n < 2:
+                continue
+            tested += 1
+            if is_prime_mr(n):
+                out.append(n)
+                if limit and len(out) >= limit:
+                    return sorted(out), tested
+    return sorted(out), tested
+
+
+def expected_count(start, width):
+    """قانون الأعداد الأولية: حوالي width / ln N عدد أولي قرب N."""
+    from math import log
+    return width / log(start + width / 2)
