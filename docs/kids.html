@@ -29,7 +29,7 @@ button.go{background:var(--sun);color:#3b2a00}
 .lvl{display:inline-block;background:var(--ink);color:#fff;border-radius:30px;padding:2px 16px;font-size:16px;margin-bottom:8px}
 .fact{background:#fff3c4;border-radius:18px;padding:12px 16px;margin-top:12px;font-size:17px;border:3px dashed #f0c419}
 .n{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .pop{animation:pop .35s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -71,7 +71,7 @@ button.go{background:var(--sun);color:#3b2a00}
 <rect x="18" y="160" width="32" height="14" rx="7" fill="#ffd23f" stroke="#1d2a44" stroke-width="4" transform="rotate(-30 34 167)"/><rect x="170" y="160" width="32" height="14" rx="7" fill="#ffd23f" stroke="#1d2a44" stroke-width="4" transform="rotate(30 186 167)"/>
 </svg></div></section>
 
-<style>#blocks{display:grid;gap:4px;direction:ltr;margin:12px auto;width:max-content;max-width:100%}#blocks i{width:26px;height:26px;border-radius:6px;background:var(--sky);box-shadow:inset 0 -4px 0 #0002}#blocks i.x{background:#ffb3bf}</style>
+<style>#blocks{display:grid;gap:4px;direction:ltr;margin:12px auto;width:max-content;max-width:100%}#blocks i{width:var(--b,26px);height:var(--b,26px);border-radius:6px;background:var(--sky);box-shadow:inset 0 -4px 0 #0002}#blocks i.x{background:#ffb3bf}</style>
 <section id="L1" class="band"><div class="in two"><div>
 <span class="lvl"><span class="a">المرحلة 1</span><span class="e">Level 1</span></span>
 <h2><span class="a">مكعبات بريمو</span><span class="e">Primo's blocks</span></h2>
@@ -195,7 +195,7 @@ const say=(id,a,e,good)=>{const m=$(id);m.innerHTML=t(a,e);m.style.color=good===
 // L1 blocks
 let b1=12,r1=1,tries1=0,ok1=0;const pool1=[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,29,31];
 function L1(){$('b1n').textContent=b1;$('rows').innerHTML=[1,2,3,4,5,6].filter(r=>r<=b1).map(r=>`<button data-r="${r}" style="min-width:44px;${r===r1?'background:var(--sky);color:#fff':''}">${r}</button>`).join('');
-  const cols=Math.ceil(b1/r1),fit=b1%r1===0;$('blocks').style.gridTemplateColumns=`repeat(${cols},26px)`;$('blocks').innerHTML=Array.from({length:r1*cols},(_,i)=>i<b1?'<i></i>':'<i class="x" style="opacity:.35"></i>').join('');
+  const cols=Math.ceil(b1/r1),fit=b1%r1===0;const room=$('blocks').parentNode.clientWidth-8,bs=Math.max(8,Math.min(26,Math.floor((room-(cols-1)*4)/cols)));$('blocks').style.setProperty('--b',bs+'px');$('blocks').style.gap=(bs<14?2:4)+'px';$('blocks').style.gridTemplateColumns=`repeat(${cols},${bs}px)`;$('blocks').innerHTML=Array.from({length:r1*cols},(_,i)=>i<b1?'<i></i>':'<i class="x" style="opacity:.35"></i>').join('');
   if(tries1)return;say('m1',r1===1?'اختر عدد الصفوف وجرّب!':fit?`نجح! ${r1} صفوف × ${b1/r1}. إذن ${b1} ليس أولياً.`:`لم ينجح، بقيت فجوات. جرّب عدداً آخر من الصفوف.`,r1===1?'Pick a number of rows and try!':fit?`It works! ${r1} rows × ${b1/r1}. So ${b1} is not prime.`:`Doesn't fit, there are gaps. Try another number of rows.`,r1>1&&fit?null:undefined)}
 $('rows').onclick=e=>{const b=e.target.closest('[data-r]');if(b){r1=+b.dataset.r;tries1=0;L1()}};
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const right=(b.dataset.a==='p')===isP(b1);tries1=1;if(right){ok1++;star('L1',Math.floor(ok1/2)+1)}
@@ -266,7 +266,8 @@ function draw8(N){const c=$('spk'),d=devicePixelRatio||1,w=c.clientWidth;c.width
 $('p8').onclick=()=>{cancelAnimationFrame(raf8);const t0=performance.now();const step=now=>{const u=Math.min(1,(now-t0)/6000),N=Math.floor(2+u*u*MAX);draw8(N);if(u<1)raf8=requestAnimationFrame(step);else say('m8','انظر جيداً… ماذا ترى؟','Look closely… what do you see?')};raf8=requestAnimationFrame(step)};
 document.querySelectorAll('[data-s8]').forEach(b=>b.onclick=()=>{const l=b.dataset.s8==='l';if(l)star('L8',3);else star('L8',1);
   say('m8',l?'صح! الأعداد الأولية تصطف على منحنيات. اكتشفها العالم أولام سنة 1963 وهو يخربش في اجتماع ممل! ⭐⭐⭐':'انظر مرة أخرى… ألا ترى أقواساً مضيئة تخرج من المركز؟',l?'Yes! Primes line up along curves. Stanisław Ulam discovered this in 1963 while doodling in a boring meeting! ⭐⭐⭐':'Look again… can you see glowing arcs coming out of the centre?',l)});
-const ro=new ResizeObserver(()=>draw8(MAX));ro.observe($('spk'));
+const ro=new ResizeObserver(()=>draw8(MAX));new ResizeObserver(()=>L1()).observe($('L1'));
+ro.observe($('spk'));
 
 // certificate
 function cert(){const s=Object.values(ST).reduce((a,b)=>a+b,0),nm=$('nm').value.trim();$('cn').textContent=nm;
