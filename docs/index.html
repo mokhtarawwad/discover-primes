@@ -219,8 +219,13 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 <p class="say" id="o6" aria-live="polite"></p>
 <div class="scroll"><table id="cols6"></table></div>
 <h3 style="margin:18px 0 6px"><span class="a">اكتب الأعداد الأولية في أي مدى</span><span class="e">List the primes in any range</span></h3>
-<p class="note" style="margin:0 0 8px"><span class="a">بقاعدتنا: نختبر الأعمدة الثمانية <bdi class="m">30k + r</bdi> فقط. حتى <bdi class="m">10<sup>24</sup></bdi>، وأقصى عدد يُكتب 1000.</span><span class="e">With our rule: only the eight columns <bdi class="m">30k + r</bdi> are tested. Up to <bdi class="m">10<sup>24</sup></bdi>, at most 1000 primes listed.</span></p>
-<div class="row"><label><span class="a">من</span><span class="e">From</span> <input id="lsA" type="text" value="1000000000000" inputmode="numeric" style="width:12em;direction:ltr"></label><label><span class="a">إلى</span><span class="e">To</span> <input id="lsB" type="text" value="1000000001000" inputmode="numeric" style="width:12em;direction:ltr"></label><button class="go" id="lsGo"><span class="a">اكتب الأوليات</span><span class="e">List primes</span></button></div>
+<p class="note" style="margin:0 0 8px"><span class="a">بقاعدتنا: نختبر الأعمدة الثمانية <bdi class="m">30k + r</bdi> فقط. اختر البداية كعدد × قوة للعشرة بدل كتابة الأصفار، حتى <bdi class="m">10<sup>24</sup></bdi>، وأقصى عدد يُكتب 1000.</span><span class="e">With our rule: only the eight columns <bdi class="m">30k + r</bdi> are tested. Pick the start as a number × a power of ten instead of typing zeros, up to <bdi class="m">10<sup>24</sup></bdi>, at most 1000 primes listed.</span></p>
+<div class="row" style="align-items:center;gap:8px"><span><span class="a">ابدأ من</span><span class="e">Start at</span></span>
+<span dir="ltr" style="display:inline-flex;align-items:flex-start;gap:6px"><input id="lsM" type="text" value="1" inputmode="decimal" style="width:4.5em;direction:ltr" aria-label="number"><bdi class="m" style="align-self:center;font-size:1.3em">× 10</bdi><select id="lsK" aria-label="power of ten" style="height:36px;margin-top:-10px;border-radius:8px;color:var(--ink);background:#fff;font-weight:700;font-size:14px;direction:ltr"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12" selected>12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option></select></span></div>
+<p class="note" id="lsP" style="margin:6px 0 10px"></p>
+<div class="row" style="align-items:center;gap:8px"><span><span class="a">وابحث في الـ</span><span class="e">Search the next</span></span><select id="lsW" style="height:44px;border-radius:10px;color:var(--ink);background:#fff;font-weight:600;direction:ltr"><option value="100">100</option><option value="1000" selected>1,000</option><option value="10000">10,000</option><option value="100000">100,000</option><option value="1000000">10⁶</option><option value="1000000000">10⁹</option><option value="1000000000000">10¹²</option></select><span><span class="a">عدد بعده</span><span class="e">numbers</span></span></div>
+<div class="row" style="margin-top:10px"><button class="go" id="lsGo"><span class="a">اكتب الأوليات</span><span class="e">List primes</span></button><button id="lsF" aria-pressed="false"><span class="a">أرقام كاملة</span><span class="e">Full numbers</span></button></div>
+<div class="row" style="margin-top:8px;gap:6px" id="lsQ"></div>
 <p class="say" id="lsO" aria-live="polite"></p>
 <div id="lsL" class="n" style="max-height:220px;overflow:auto;direction:ltr;font-size:14px;line-height:1.7;word-spacing:6px;background:#ffffff12;border-radius:10px;padding:8px 10px;display:none"></div>
 </div></div></section>
@@ -436,21 +441,30 @@ function show6(){if(!R6){$('o6').innerHTML=t('اختر حداً.','Pick a limit.
 function inline(){const w={onmessage:null,terminate(){w.dead=1},postMessage(N){const self={postMessage:m=>setTimeout(()=>!w.dead&&w.onmessage&&w.onmessage({data:m}))};if(N&&N.N)new Function('self','D',fbody)(self,N);else new Function('self','N',wbody)(self,N)}};return w}
 function stop6(){if(W){W.terminate();W=null;R6=null;$('o6').innerHTML=t('توقف.','Stopped.')}$('prog').style.width='0'}
 document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>run6(+b.dataset.to));document.querySelectorAll('[data-fast]').forEach(b=>b.onclick=()=>run6(+b.dataset.fast,1));document.querySelectorAll('[data-big]').forEach(b=>b.onclick=()=>big6(+b.dataset.big));
-// list primes in a range with the 30k + r rule
-let LS=null,lsRun=0;
-const pB=v=>{v=String(v).replace(/[,\s_]/g,'');const m=v.match(/^(\d+)(?:e(\d+))?$/i);if(!m)return null;return BigInt(m[1])*10n**BigInt(m[2]||0)};
-function showLS(){const o=$('lsO'),L=$('lsL');if(!LS){o.innerHTML='';L.style.display='none';return}if(LS.err){o.innerHTML=t(LS.err[0],LS.err[1]);L.style.display='none';return}
-  const{a,b,list,tested,span,full,busy}=LS;o.innerHTML=busy?t(`يبحث... وجدنا ${list.length} حتى الآن.`,`Searching... ${list.length} found so far.`):t(`${full?'أول 1000 عدد أولي':`<b>${list.length}</b> عدداً أولياً`} من ${F2(a)} إلى ${F2(b)}. اختبرنا ${F(tested)} عدداً فقط من ${F2(span)}، أي ${(tested/Number(span)*100).toFixed(1)}%: القاعدة تتخطى الباقي.`,`${full?'The first 1000 primes':`<b>${list.length}</b> primes`} from ${F2(a)} to ${F2(b)}. We tested only ${F(tested)} of ${F2(span)} numbers, ${(tested/Number(span)*100).toFixed(1)}%: the rule skips the rest.`);
-  L.style.display=list.length?'block':'none';L.textContent=list.map(x=>x.toLocaleString('en-US')).join('  ')}
-async function listRange(){const a=pB($('lsA').value),b=pB($('lsB').value),run=++lsRun;
-  if(a==null||b==null){LS={err:['اكتب عددين صحيحين، مثل 1000 أو 1e12.','Type two whole numbers, like 1000 or 1e12.']};return showLS()}
-  if(b<a||b>10n**24n){LS={err:['تأكد أن «من» أصغر من «إلى» أو يساويه، وأن «إلى» لا يزيد على <bdi class="m">10<sup>24</sup></bdi>.','Check that From is at most To, and To is at most <bdi class="m">10<sup>24</sup></bdi>.']};return showLS()}
+// list primes in a range with the 30k + r rule: start = m × 10^k, no long strings of zeros
+let LS=null,lsRun=0,lsFull=false;
+const SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹',supn=k=>String(k).split('').map(c=>SUPD[c]).join('');
+const NAMES=[[3,'ألف','thousand'],[6,'مليون','million'],[9,'مليار','billion'],[12,'تريليون','trillion'],[15,'كوادريليون','quadrillion'],[18,'كوينتليون','quintillion'],[21,'سكستليون','sextillion'],[24,'سبتليون','septillion']];
+function startOf(){const m=String($('lsM').value).trim().replace(/[,\s]/g,''),k=+$('lsK').value;if(!/^\d+(\.\d+)?$/.test(m))return null;const[ip,fp='']=m.split('.');if(fp.length>k)return null;return{v:BigInt(ip+fp)*10n**BigInt(k-fp.length),m:m.replace(/^0+(?=\d)/,''),k}}
+function words(m,k){let best=null;for(const n of NAMES)if(k>=n[0])best=n;if(!best||k<3)return '';const x=Number(m)*10**(k-best[0]);return x<1000?`${x.toLocaleString('en-US',{maximumFractionDigits:3})} ${t(best[1],best[2])}`:''}
+function shortStart(st){return st.m==='1'?`10${supn(st.k)}`:`${st.m} × 10${supn(st.k)}`}
+function preview(){const st=startOf();$('lsP').innerHTML=st?`${t('يعني','That is')} <bdi dir="ltr"><b>${F2(st.v)}</b></bdi>${words(st.m,st.k)?` (${words(st.m,st.k)})`:''}`:t('اكتب عدداً مثل 1 أو 2.5','Type a number like 1 or 2.5')}
+function showLS(){preview();const o=$('lsO'),L=$('lsL');$('lsF').setAttribute('aria-pressed',lsFull);
+  if(!LS){o.innerHTML='';L.style.display='none';return}if(LS.err){o.innerHTML=t(LS.err[0],LS.err[1]);L.style.display='none';return}
+  const{st,w,list,tested,span,full,busy}=LS,S=shortStart(st),short=!lsFull&&st.k>=6,fmt=x=>short?`${S} + ${(x-st.v).toLocaleString('en-US')}`:x.toLocaleString('en-US');
+  o.innerHTML=busy?t(`يبحث... وجدنا ${list.length} حتى الآن.`,`Searching... ${list.length} found so far.`):t(`${full?'أول 1000 عدد أولي':`<b>${list.length}</b> عدداً أولياً`} بين <bdi class="m">${S}</bdi> و <bdi class="m">${S} + ${F2(span-1n)}</bdi>. اختبرنا ${F(tested)} عدداً فقط من ${F2(span)}، أي ${(tested/Number(span)*100).toFixed(1)}%: القاعدة تتخطى الباقي.`,`${full?'The first 1000 primes':`<b>${list.length}</b> primes`} between <bdi class="m">${S}</bdi> and <bdi class="m">${S} + ${F2(span-1n)}</bdi>. We tested only ${F(tested)} of ${F2(span)} numbers, ${(tested/Number(span)*100).toFixed(1)}%: the rule skips the rest.`);
+  L.style.display=list.length?'block':'none';L.innerHTML=list.map(x=>`<span style="display:inline-block;margin:0 14px 2px 0;white-space:nowrap">${fmt(x)}</span>`).join('')}
+async function listRange(){const st=startOf(),run=++lsRun;
+  if(!st){LS={err:['اكتب عدداً صحيحاً أو عشرياً قصيراً، مثل 1 أو 2.5.','Type a whole number or a short decimal, like 1 or 2.5.']};return showLS()}
+  const w=BigInt($('lsW').value),a=st.v,b=a+w-1n;if(a>10n**24n){LS={err:['البداية كبيرة جداً: أقصى بداية <bdi class="m">10<sup>24</sup></bdi>.','The start is too big: the largest start is <bdi class="m">10<sup>24</sup></bdi>.']};return showLS()}
   const list=[],R=[1n,7n,11n,13n,17n,19n,23n,29n];let tested=0,full=false;for(const p of[2n,3n,5n])if(p>=a&&p<=b)list.push(p);
-  let k=(a<7n?0n:a)/30n*30n;LS={a,b,list,tested,span:b-a+1n,busy:1};showLS();
+  let k=a/30n*30n;LS={st,w,list,tested,span:w,busy:1};showLS();
   outer:for(;k<=b;k+=30n){for(const r of R){const n=k+r;if(n<a||n>b||n<7n)continue;tested++;if(isPB(n)){list.push(n);if(list.length>=1000){full=true;break outer}}}
     if(tested%400<8){LS.tested=tested;showLS();await new Promise(z=>setTimeout(z));if(run!==lsRun)return}}
-  LS={a,b:full?list[list.length-1]:b,list,tested,span:(full?list[list.length-1]:b)-a+1n,full};showLS()}
-$('lsGo').onclick=listRange;$('stopB').onclick=stop6;
+  const span=full?list[list.length-1]-a+1n:w;LS={st,w,list,tested,span,full};showLS()}
+$('lsGo').onclick=listRange;$('lsM').oninput=preview;$('lsK').onchange=preview;$('lsF').onclick=()=>{lsFull=!lsFull;showLS()};
+$('lsQ').innerHTML=[[1,3],[1,6],[1,9],[1,12],[1,18],[1,24]].map(([m,k])=>`<button data-q="${k}" style="min-height:36px;padding:0 10px">10<sup>${k}</sup></button>`).join('');
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('lsM').value='1';$('lsK').value=b.dataset.q;$('lsW').value='1000';listRange()});$('stopB').onclick=stop6;
 
 // 7 race
 let RM=4;
