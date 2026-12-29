@@ -179,6 +179,27 @@ Twin primes are two primes 2 apart, like 11 and 13. On the cylinder, after (3, 5
 
 The last pair below a million: 999,959 and 999,961. Twins thin out (35 below a thousand, 205 below ten thousand, 1,224 below a hundred thousand) but never vanish. **In the interactive journey** you can draw them on the cylinder and tap any dash to see its pair.
 
+### Latest research on twins
+
+The question, whether infinitely many primes are 2 apart, is still open. What has been proved is weaker: **some fixed gap recurs forever**, and that gap keeps shrinking:
+
+| Year | Who | Gap that recurs forever | Status |
+|---|---|---:|---|
+| 2013 | Yitang Zhang | 70,000,000 | refereed |
+| 2013 | Polymath | 4,680 | refereed |
+| 2013 | James Maynard | 600 | refereed |
+| 2014 | Polymath 8b | **246** | **refereed, smallest confirmed** |
+| 30 Aug 2026 | OpenAI (GPT-6 Astra model) | 186 | preprint, Lean check resting on stated assumptions |
+| 31 Aug 2026 | Julia Stadlmann | 240 | arXiv preprint |
+| 2 Sep 2026 | Zhao Song and Song Yue | 236 | preprint |
+| 3 Sep 2026 | Axiom Math | 212 | preprint, checked with AxiomProver |
+
+**What it means:** in roughly one week at the end of summer 2026, four groups announced numbers below 246, two of them with AI help; the smallest is 186. None is refereed yet, so the confirmed figure is still 246. Getting to 2 needs a new idea, because sieve methods hit the **parity problem**: they cannot tell numbers with an odd number of prime factors from those with an even number.
+
+**Records:** the largest known twin primes are **2996863034895 × 2¹²⁹⁰⁰⁰⁰ ± 1**, each with 388,342 digits (2016). Below 10¹⁸ there are 808,675,888,577,436 twin pairs.
+
+**In the spiral:** the **Twins** button colours the twins by their three families on any shape: flat, cone, cylinder or landscape. Try the cylinder with 30 per turn: only three pairs of columns light up.
+
 ## 10. Four open conjectures, tested to one million
 
 | Conjecture | Question | What we tried | Result |
@@ -223,7 +244,7 @@ The wheel formula is **practical** but needs a condition; Wilson's is **exact** 
 | 2024 | Ben Green and Mehtaab Sawhney | Infinitely many primes p² + 4q² with p and q prime |
 | 2024 | GIMPS · Luke Durant | Largest known prime: 2¹³⁶²⁷⁹⁸⁴¹ − 1, with 41,024,320 digits |
 | 2024–2025 | Craig, van Ittersum and Ono | New ways to detect primes through integer partitions instead of division |
-| 2026 | Julia Stadlmann and others | arXiv preprint lowering the recurring gap from 246 to 240, followed by preprints claiming less (236, 212, ...). Not yet refereed |
+| Aug–Sep 2026 | OpenAI, Stadlmann, Song–Yue, Axiom | Four preprints lowering the recurring gap from 246 to 186, 240, 236 and 212. Not yet refereed (details in the twins section) |
 | Nov 2026 | Levent Alpöge, with Claude | A proof of the Riemann hypothesis and its generalisation to Dirichlet L-functions, released as about 17 million lines of Lean. The Lean FRO and Mathlib stated full confidence in it; a complete human-written account is still awaited |
 
 ## 14. Still unsolved
@@ -232,7 +253,7 @@ The wheel formula is **practical** but needs a condition; Wilson's is **exact** 
 |---|---|---|
 | Riemann hypothesis | 1859 | Do all non-trivial zeros of zeta lie on one line? A Lean proof was announced in November 2026 and verified by computer; a full human account, peer-reviewed publication and the Clay Institute's prize decision are pending |
 | Goldbach | 1742 | Is every even number above 2 a sum of two primes? True to 4 × 10¹⁸ |
-| Twin primes | 1849 | Infinitely many primes 2 apart? Proven and refereed: a gap ≤ 246. The obstacle is the parity problem of sieve methods |
+| Twin primes | 1849 | Infinitely many primes 2 apart? Proven and refereed: a gap ≤ 246; 2026 preprints claim down to 186. The obstacle is the parity problem of sieve methods |
 | Legendre | 1912 (Landau) | A prime between every two consecutive squares? |
 | n² + 1 | 1912 (Landau) | Infinitely many such primes? |
 | Mersenne | — | Infinitely many primes 2ᵖ − 1? We know 52 |
@@ -290,6 +311,9 @@ python conjectures.py        # the four conjectures and Chebyshev's race (about 
 - Green, B. & Sawhney, M. (2024). [*Primes of the form p² + nq²*](https://arxiv.org/abs/2410.04189). arXiv:2410.04189.
 - Guth, L. & Maynard, J. (2026). [*New large value estimates for Dirichlet polynomials*](https://annals.math.princeton.edu/2026/203-2/p06). Annals of Mathematics 203.
 - Stadlmann, J. (2026). [*Bounded gaps between primes*](https://arxiv.org/abs/2608.31126). arXiv:2608.31126 (preprint).
+- OpenAI (2026). [*Improved Short Gaps Between Primes*](https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/short_gaps.pdf) and [PrimeGaps186](https://github.com/openai/PrimeGaps186). Preprint.
+- Axiom Math (2026). [*A New Bound for Small Gaps Between Primes*](https://primegaps.axiommath.ai/bgp212.pdf). Preprint.
+- [The Prime Pages: Twin primes](https://t5k.org/top20/page.php?id=1), the record list of largest known twins.
 - Song, Z. & Yue, S. (2026). [*Bounded Gaps Between Primes: An Upper Bound of 236*](https://eprint.iacr.org/2026/1893). Preprint.
 - Alpöge, L. (2026). Announcement of a proof of the Riemann hypothesis with a Lean archive, 20 November 2026; Lean FRO and Mathlib joint statement, 21 November 2026.
 - [OEIS A006880](https://oeis.org/A006880): number of primes below 10ⁿ.
