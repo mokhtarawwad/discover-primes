@@ -150,7 +150,7 @@ Rows above a billion use a second method, `count_fast` (Lucy Hedgehog's version 
 - **Every turn length from 1 to 1000:** the generator returns the same 78,498 primes in the same order.
 - **Up to 100 million:** number-for-number match with an independent sieve.
 - **Up to one billion:** the count matches the published value, and the last prime below a billion is **999,999,937**.
-- **Up to one trillion:** 37,607,912,018 primes, matching the published value (OEIS A006880). The last prime below a trillion is **999,999,999,989**. You can run the same count in your browser in the article.
+- **Up to one trillion:** 37,607,912,018 primes, matching the published value (OEIS A006880). The last prime below a trillion is **999,999,999,989**. You can run the same count in your browser in the article: it counts live up to 10^14 (346,065,536,839 at 10^13 and 3,204,941,750,802 at 10^14, both checked against OEIS), and for 10^15 to 10^20 it shows the published count, Gauss's estimate li(x), and the last prime below each power, tested in the browser with Miller–Rabin. A second tool lists up to 1000 primes in any range up to 10^24 using only the 8 columns 30k + r, so it tests about 27% of the numbers.
 - **The last 1000 primes below a billion:** [`results/last_1000_primes_below_1e9.txt`](results/last_1000_primes_below_1e9.txt), from 999,979,129 to 999,999,937, each checked by sympy.
 
 **The eight columns up to a billion:**
