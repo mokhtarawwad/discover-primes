@@ -86,7 +86,7 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 <p class="note" style="margin-top:16px"><span class="a">مقال تعليمي. لا يقدّم نتائج جديدة على الرياضيات، لكنه يريك كيف تصل إليها بنفسك. الكود والنتائج في <a href="https://github.com/mokhtarawwad/discover-primes">المستودع</a>.</span><span class="e">An educational article. It claims nothing new to mathematics; it shows how you can reach known results on your own. Code and results live in the <a href="https://github.com/mokhtarawwad/discover-primes">repository</a>.</span></p>
 </div><canvas id="hero" aria-label="Sacks spiral of the primes up to 20,000"></canvas></div></section>
 
-<section class="stage " id="st1"><div class="in"><div class="num"><span class="a">١</span><span class="e">1</span></div><div><h2><span class="a">المحطة ١ · البداية</span><span class="e">Stop 1 · The start</span></h2><p><span class="a">سهل · ما العدد الأولي؟ وكيف نصطاده من بين الأعداد؟</span><span class="e">Easy · What is a prime, and how do we catch one?</span></p></div></div></section>
+<section class="stage " id="st1"><div class="in"><div class="num">1</div><div><h2><span class="a">المحطة ١ · البداية</span><span class="e">Stop 1 · The start</span></h2><p><span class="a">سهل · ما العدد الأولي؟ وكيف نصطاده من بين الأعداد؟</span><span class="e">Easy · What is a prime, and how do we catch one?</span></p></div></div></section>
 <section id="c1" class="band"><div class="in two"><div>
 <h2><span class="a">١. العدد الأولي لا يُرصّ في مستطيل</span><span class="e">1. A prime can't be arranged in a rectangle</span></h2>
 <p class="a">العدد الأولي أكبر من 1 ولا يقبل القسمة إلا على 1 وعلى نفسه. رصّ النقاط: إذا لم ينجح إلا صف واحد طويل، فالعدد <b>أولي</b>. وإن نجح مستطيل آخر، فهو <b>مركّب</b>.</p>
@@ -106,7 +106,7 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 <p class="e"><b class="k">The key rule:</b> to test n, try divisors only up to √n. If n = a × b, one of them must be ≤ √n.</p>
 <p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">لا تحتاج أن تختبر كل القواسم. يكفي أن تصل إلى الجذر التربيعي.</span><span class="e">You never need to test every divisor. The square root is enough.</span></p></div><div class="lab"><div class="row" id="sb"></div><div class="g" id="sieve" style="grid-template-columns:repeat(12,1fr);margin-top:10px"></div><p class="say" id="o2" aria-live="polite"></p></div></div></section>
 
-<section class="stage s2" id="st2"><div class="in"><div class="num"><span class="a">٢</span><span class="e">2</span></div><div><h2><span class="a">المحطة ٢ · الأنماط</span><span class="e">Stop 2 · Patterns</span></h2><p><span class="a">متوسط · نرسم الأعداد فتظهر خطوط وأعمدة لم نتوقعها.</span><span class="e">Medium · Draw the numbers and unexpected lines and columns appear.</span></p></div></div></section>
+<section class="stage s2" id="st2"><div class="in"><div class="num">2</div><div><h2><span class="a">المحطة ٢ · الأنماط</span><span class="e">Stop 2 · Patterns</span></h2><p><span class="a">متوسط · نرسم الأعداد فتظهر خطوط وأعمدة لم نتوقعها.</span><span class="e">Medium · Draw the numbers and unexpected lines and columns appear.</span></p></div></div></section>
 <section id="c3" class="band"><div class="in two"><div>
 <h2><span class="a">٣. على الحلزون، الأوليات تصطف في خطوط</span><span class="e">3. On a spiral, the primes line up</span></h2>
 <p class="a">ضع العدد n على بعد √n من المركز وبزاوية دورة كاملة لكل √n. هذا حلزون ساكس (1994)، ابن عمّ حلزون أولام (1963). لوّن الأوليات، وستراها تتجمع على منحنيات.</p>
@@ -138,7 +138,7 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 <canvas id="cmp" style="height:190px;cursor:pointer" aria-label="Share of empty columns for m = 1 to 1000"></canvas>
 </div></div></section>
 
-<section class="stage s3" id="st3"><div class="in"><div class="num"><span class="a">٣</span><span class="e">3</span></div><div><h2><span class="a">المحطة ٣ · المعادلة</span><span class="e">Stop 3 · The formula</span></h2><p><span class="a">أعمق · نحوّل النمط إلى معادلة، ونختبرها حتى مليار.</span><span class="e">Deeper · Turn the pattern into a formula and test it to a billion.</span></p></div></div></section>
+<section class="stage s3" id="st3"><div class="in"><div class="num">3</div><div><h2><span class="a">المحطة ٣ · المعادلة</span><span class="e">Stop 3 · The formula</span></h2><p><span class="a">أعمق · نحوّل النمط إلى معادلة، ونختبرها حتى مليار.</span><span class="e">Deeper · Turn the pattern into a formula and test it to a billion.</span></p></div></div></section>
 <section id="c5" class="band"><div class="in two"><div>
 <h2><span class="a">٥. المعادلة: <bdi>p = 30k + r</bdi></span><span class="e">5. The formula: <bdi>p = 30k + r</bdi></span></h2>
 <p class="a">في لفة 30 = 2 × 3 × 5، الأعمدة الحمراء ثمانية فقط: <b class="k">1، 7، 11، 13، 17، 19، 23، 29</b>. إذن كل عدد أولي بعد 5 على الصورة 30k + r.</p>
@@ -197,7 +197,7 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 <div class="row"><label for="twm" class="a">أرقام اللفة</label><label for="twm" class="e">Per turn</label><input id="twm" type="number" min="6" max="3000" value="990"><button data-tm="30">30</button><button data-tm="210">210</button><button data-tm="990">990</button></div>
 <canvas id="twc" style="height:420px;margin-top:10px;background:#fbf5e6;border-radius:10px;cursor:crosshair" aria-label="Twin primes wrapped on a cylinder"></canvas>
 <p class="say" id="o7b" aria-live="polite"></p></div></div></section>
-<section class="stage s4" id="st4"><div class="in"><div class="num"><span class="a">٤</span><span class="e">4</span></div><div><h2><span class="a">المحطة ٤ · حدود المعرفة</span><span class="e">Stop 4 · The frontier</span></h2><p><span class="a">الحدود · أسئلة بسيطة لم يحلها أحد، وأحدث الاكتشافات، ولماذا يهم كل هذا.</span><span class="e">The edge · Simple questions nobody has solved, the latest discoveries, and why it matters.</span></p></div></div></section>
+<section class="stage s4" id="st4"><div class="in"><div class="num">4</div><div><h2><span class="a">المحطة ٤ · حدود المعرفة</span><span class="e">Stop 4 · The frontier</span></h2><p><span class="a">الحدود · أسئلة بسيطة لم يحلها أحد، وأحدث الاكتشافات، ولماذا يهم كل هذا.</span><span class="e">The edge · Simple questions nobody has solved, the latest discoveries, and why it matters.</span></p></div></div></section>
 <section id="c8" class="band dark"><div class="in">
 <div><h2><span class="a">٨. اختبر الحدسيات الكبرى بنفسك</span><span class="e">8. Test the great conjectures yourself</span></h2>
 <p class="a">كل واحدة منها سؤال بسيط لم يثبته أحد بعد. جرّب أي رقم، وحاول أن تجد مثالاً يكسرها. تذكّر: لا استثناء حتى مليون <b>ليس إثباتاً</b>.</p>
