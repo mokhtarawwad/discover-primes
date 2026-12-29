@@ -12,6 +12,8 @@ This is an educational article. It presents nothing new to mathematics: everythi
 
 > Live pages: **https://mokhtarawwad.github.io/discover-primes/** · [spiral](https://mokhtarawwad.github.io/discover-primes/spiral.html) · [lesson](https://mokhtarawwad.github.io/discover-primes/lesson.html)
 
+> 📄 **Scientific report:** the same work written as a paper (abstract, method, results, verification, limitations), with a plain-language note under each section: [REPORT.md](REPORT.md) · [interactive version](https://mokhtarawwad.github.io/discover-primes/paper.html)
+
 ## What this article explains, proves and gives you
 
 | | |

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="en">
+<head>
+<meta charset="utf-8">
+<title>The 30-column rule for primes: an educational report</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="A bilingual English and Arabic scientific report, written in the structure of a research paper with a plain-language summary under every section. It reports an educational investigation of prime numbers: the cylinder column law (red columns equal Euler's phi of m), the wheel rule p = 30k + r with a test, a version 2 with shifted columns and larger wheels, counts of primes up to 10^14 checked against published values, conjecture tests to one million, and the prime number theorem. It states clearly that no new theorem is claimed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<style>
+:root{color-scheme:light;--teal:#0d474d;--iv:#fbf5e6;--ink:#14262a;--red:#e02745;--gold:#ffc94a;--soft:#5b6f72}
+*{box-sizing:border-box;min-width:0}
+html:not(.en) .e,html.en .a{display:none!important}
+body{margin:0;background:var(--iv);color:var(--ink);font:16.5px/1.7 Alexandria,Tahoma,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--teal);color:#fff;display:flex;gap:10px;align-items:center;padding:8px 14px;flex-wrap:wrap}
+header a{color:var(--gold);font-weight:600}header .sp{flex:1}
+button{font:inherit;border:0;border-radius:10px;min-height:38px;padding:0 14px;background:var(--gold);color:#2a2000;font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.2;margin:10px 0 6px}
+h2{font-size:22px;margin:34px 0 8px;padding-top:8px;border-top:2px solid #14262a22}
+h3{font-size:17px;margin:18px 0 4px}
+.meta{color:var(--soft);font-size:14.5px}
+.abs{background:#fff;border-radius:14px;padding:14px 18px;margin:14px 0;border:1px solid #e7dfc9}
+.plain{background:#fff6dc;border-inline-start:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15.5px}
+.plain b:first-child{color:#8a5a00}
+.status{background:#e9f4f3;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px}
+bdi.m,.m{font-family:'STIX Two Text','Cambria Math','Times New Roman',serif;font-style:italic;font-weight:500;font-size:1.12em;background:#0d474d10;padding:0 .3em;border-radius:6px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.eq{display:block;text-align:center;font-size:1.25em;margin:10px 0;direction:ltr;overflow-x:auto;white-space:normal}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px;background:#fff}
+th,td{border:1px solid #e3dcc8;padding:6px 9px;text-align:start;vertical-align:top}
+th{background:#0d474d0d}
+td.n{direction:ltr;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ol.refs{direction:ltr;text-align:left;font-size:14.5px;line-height:1.55}
+a{color:#1668c7}
+.try{font-weight:600}
+</style>
+</head>
+<body>
+<header><button id="lang" aria-label="Switch language">العربية</button><b><span class="a">تقرير علمي</span><span class="e">Scientific report</span></b><span class="sp"></span><a href="index.html"><span class="a">← المقال التفاعلي</span><span class="e">← Interactive article</span></a></header>
+<main>
+
+<p class="meta"><span class="a">تقرير علمي تعليمي · 29 ديسمبر 2026</span><span class="e">Educational scientific report · 29 December 2026</span></p>
+<h1><span class="a">قاعدة الأعمدة الثلاثين للأعداد الأولية: من الحلزون إلى قانون الأعداد الأولية</span><span class="e">The 30-column rule for primes: from a spiral to the prime number theorem</span></h1>
+<p class="meta">Mokhtar Awwad, <span class="a">بمساعدة Claude من Anthropic</span><span class="e">with the help of Claude by Anthropic</span> · <a href="https://github.com/mokhtarawwad/discover-primes">github.com/mokhtarawwad/discover-primes</a></p>
+
+<div class="status"><b class="a">حالة هذا العمل:</b><b class="e">Status of this work:</b> <span class="a">هذا تقرير تعليمي وليس ورقة بحثية جديدة. كل النتائج الرياضية هنا معروفة ومنشورة. ما يقدّمه التقرير هو طريق اكتشافها، وأدوات تفاعلية، وتحقق قابل لإعادة التشغيل.</span><span class="e">This is an educational report, not a new research paper. Every mathematical result here is known and published. What the report adds is a path to discovering them, interactive tools, and checks anyone can re-run.</span></div>
+
+<div class="abs"><h3 style="margin-top:0"><span class="a">الملخص</span><span class="e">Abstract</span></h3>
+<p class="a">بدأنا من صورة حلزون ساكس للأعداد الأولية، وسألنا: هل في توزيع الأعداد الأولية بنية يمكن تحويلها إلى قاعدة؟ لففنا الأعداد على أسطوانة بطول <bdi class="m">m</bdi> للفة، وقسّمنا أعمدتها إلى حمراء وصفراء وفارغة، ووجدنا أن عدد الأعمدة الحمراء يساوي <bdi class="m">φ(m)</bdi>، وتحققنا من ذلك لكل <bdi class="m">m</bdi> من 1 إلى 1000. من هنا صغنا القاعدة <bdi class="m">p = 30k + r</bdi> مع اختبار، ثم إصداراً ثانياً بأعمدة متحركة وعجلات أكبر. أعطت القاعدة أعداد الأوليات المنشورة بالضبط حتى <bdi class="m">10<sup>14</sup></bdi>، واختبرنا بها أربع حدسيات حتى مليون. أخيراً قارنّاها بقانون الأعداد الأولية: القاعدة تعطي كل عدد أولي بالضبط، والقانون يعطي عددها تقريباً وفوراً. النتائج كلها معروفة: تحليل العجلة، ومبرهنة ديريشليه، وانحياز تشيبيشيف.</p>
+<p class="e">We started from a picture of the Sacks spiral and asked: does the distribution of primes have a structure that can be turned into a rule? We wrapped the numbers on a cylinder with <bdi class="m">m</bdi> numbers per turn, sorted its columns into red, yellow and empty, and found that the number of red columns equals <bdi class="m">φ(m)</bdi>, which we checked for every <bdi class="m">m</bdi> from 1 to 1000. From this we wrote the rule <bdi class="m">p = 30k + r</bdi> with a test, then a version 2 with shifted columns and bigger wheels. The rule reproduced the published prime counts exactly up to <bdi class="m">10<sup>14</sup></bdi>, and we used it to test four conjectures up to one million. Finally we compared it with the prime number theorem: the rule gives every prime exactly; the theorem gives their number approximately and at once. All results are known: wheel factorisation, Dirichlet's theorem and Chebyshev's bias.</p></div>
+<div class="plain"><b class="a">ببساطة:</b><b class="e">In plain words:</b> <span class="a">رتّبنا الأعداد في صفوف من 30، فوجدنا أن الأعداد الأولية لا تسكن إلا في 8 أعمدة. هذا يجعل البحث عنها أسرع 4 مرات تقريباً، لكنه لا يغني عن اختبار كل عدد في تلك الأعمدة.</span><span class="e">We lined the numbers up in rows of 30 and found that primes only live in 8 of the columns. That makes searching for them about 4 times faster, but it does not remove the need to test each number in those columns.</span></div>
+
+<h2><span class="a">1. السؤال</span><span class="e">1. The question</span></h2>
+<p class="a">العدد الأولي عدد أكبر من 1 لا يقبل القسمة إلا على 1 وعلى نفسه. سؤالان قديمان: هل توجد قاعدة تعطي كل الأوليات؟ وكم عدداً أولياً يوجد حتى عدد <bdi class="m">x</bdi>؟ نرمز للعدد الثاني بـ <bdi class="m">π(x)</bdi>، مثلاً <bdi class="m">π(100) = 25</bdi>.</p>
+<p class="e">A prime is a number above 1 divisible only by 1 and itself. Two old questions: is there a rule that gives every prime? And how many primes are there up to a number <bdi class="m">x</bdi>? We write the second as <bdi class="m">π(x)</bdi>; for example <bdi class="m">π(100) = 25</bdi>.</p>
+<div class="plain"><b class="a">ببساطة:</b><b class="e">In plain words:</b> <span class="a">نريد أن نعرف أين تقع الأعداد الأولية، وكم منها يوجد.</span><span class="e">We want to know where the primes are, and how many there are.</span></div>
+
+<h2><span class="a">2. ما كان معروفاً قبلنا</span><span class="e">2. What was already known</span></h2>
+<div class="scroll"><table>
+<tr><th><span class="a">النتيجة</span><span class="e">Result</span></th><th><span class="a">ماذا تقول</span><span class="e">What it says</span></th><th><span class="a">من ومتى</span><span class="e">Who and when</span></th></tr>
+<tr><td><span class="a">لا نهاية للأوليات</span><span class="e">Infinitely many primes</span></td><td><span class="a">القائمة لا تنتهي</span><span class="e">The list never ends</span></td><td><span class="a">إقليدس، حوالي 300 ق.م</span><span class="e">Euclid, about 300 BC</span></td></tr>
+<tr><td><span class="a">الغربال والعجلة</span><span class="e">Sieve and wheel</span></td><td><span class="a">نشطب المضاعفات، ونتخطى مضاعفات 2 و3 و5</span><span class="e">Cross out multiples; skip multiples of 2, 3 and 5</span></td><td><span class="a">إراتوستينس، حوالي 240 ق.م</span><span class="e">Eratosthenes, about 240 BC</span></td></tr>
+<tr><td><bdi class="m">φ(m)</bdi></td><td><span class="a">عدد الأعداد حتى <bdi class="m">m</bdi> التي ليس بينها وبين <bdi class="m">m</bdi> قاسم مشترك</span><span class="e">How many numbers up to <bdi class="m">m</bdi> share no factor with <bdi class="m">m</bdi></span></td><td><span class="a">أويلر، 1763</span><span class="e">Euler, 1763</span></td></tr>
+<tr><td><span class="a">الأعمدة تتعادل</span><span class="e">Columns even out</span></td><td><span class="a">كل عمود أحمر يأخذ حصة متساوية من الأوليات</span><span class="e">Each red column gets an equal share of primes</span></td><td><span class="a">ديريشليه 1837، ودي لا فاليه بوسان 1896</span><span class="e">Dirichlet 1837; de la Vallée Poussin 1896</span></td></tr>
+<tr><td><span class="a">انحياز تشيبيشيف</span><span class="e">Chebyshev's bias</span></td><td><span class="a">الأعمدة غير المربعة تتقدم غالباً</span><span class="e">Non-square columns usually lead</span></td><td><span class="a">تشيبيشيف 1853، وRubinstein وSarnak 1994</span><span class="e">Chebyshev 1853; Rubinstein and Sarnak 1994</span></td></tr>
+<tr><td><span class="a">قانون الأعداد الأولية</span><span class="e">Prime number theorem</span></td><td><bdi class="m">π(x) ≈ x / ln x ≈ li(x)</bdi></td><td><span class="a">غاوس وليجندر خمّناه، وأُثبت 1896</span><span class="e">Guessed by Gauss and Legendre; proved 1896</span></td></tr>
+<tr><td><span class="a">عدّ بدون سرد</span><span class="e">Counting without listing</span></td><td><span class="a">حساب <bdi class="m">π(x)</bdi> دون إيجاد كل أولي</span><span class="e">Computing <bdi class="m">π(x)</bdi> without finding every prime</span></td><td><span class="a">ليجندر 1808، مايسل، ليمر، LMO 1985، Deléglise–Rivat 1996</span><span class="e">Legendre 1808, Meissel, Lehmer, LMO 1985, Deléglise–Rivat 1996</span></td></tr>
+</table></div>
+<div class="plain"><b class="a">ببساطة:</b><b class="e">In plain words:</b> <span class="a">كل ما وجدناه سبق أن وجده علماء كبار. قيمة عملنا أننا وصلنا إليه بأنفسنا خطوة خطوة، ويمكن لأي شخص أن يكرره.</span><span class="e">Everything we found was found before by great mathematicians. The value of our work is that we reached it step by step ourselves, and anyone can repeat it.</span></div>
+
+<h2><span class="a">3. الطريقة</span><span class="e">3. Method</span></h2>
+<h3><span class="a">3.1 الأسطوانة وقانون الأعمدة</span><span class="e">3.1 The cylinder and the column law</span></h3>
+<p class="a">نضع الأعداد 1، 2، 3، … على أسطوانة فيها <bdi class="m">m</bdi> عمود، فيقع العدد <bdi class="m">n</bdi> في العمود <bdi class="m">n mod m</bdi>. نسمي العمود <b>أحمر</b> إذا لم يكن بين رقمه و<bdi class="m">m</bdi> قاسم مشترك، و<b>أصفر</b> إذا كان فيه عدد أولي واحد فقط يقسم <bdi class="m">m</bdi>، و<b>فارغاً</b> إذا لم يكن فيه أي أولي.</p>
+<p class="e">Place 1, 2, 3, … on a cylinder with <bdi class="m">m</bdi> columns, so <bdi class="m">n</bdi> falls in column <bdi class="m">n mod m</bdi>. A column is <b>red</b> if its number shares no factor with <bdi class="m">m</bdi>, <b>yellow</b> if it holds exactly one prime, a prime dividing <bdi class="m">m</bdi>, and <b>empty</b> if it holds no prime.</p>
+<span class="eq">red = φ(m),&nbsp;&nbsp; yellow = ω(m),&nbsp;&nbsp; empty = m − φ(m) − ω(m)</span>
+<p class="a">حيث <bdi class="m">ω(m)</bdi> عدد الأوليات المختلفة التي تقسم <bdi class="m">m</bdi>. <b>السبب:</b> إذا شارك رقم العمود <bdi class="m">m</bdi> في قاسم <bdi class="m">d &gt; 1</bdi>، فكل عدد في العمود يقبل القسمة على <bdi class="m">d</bdi>، فلا يكون أولياً إلا إذا كان هو <bdi class="m">d</bdi> نفسه وكان <bdi class="m">d</bdi> أولياً. مثال: <bdi class="m">m = 42</bdi> فيها 12 عموداً أحمر، و3 صفراء (للأعداد 2 و3 و7)، و27 فارغاً.</p>
+<p class="e">where <bdi class="m">ω(m)</bdi> counts the distinct primes dividing <bdi class="m">m</bdi>. <b>Why:</b> if a column's number shares a factor <bdi class="m">d &gt; 1</bdi> with <bdi class="m">m</bdi>, every number in that column is divisible by <bdi class="m">d</bdi>, so it can be prime only if it is <bdi class="m">d</bdi> itself and <bdi class="m">d</bdi> is prime. Example: <bdi class="m">m = 42</bdi> has 12 red columns, 3 yellow (for 2, 3 and 7) and 27 empty.</p>
+<div class="plain"><b class="a">ببساطة:</b><b class="e">In plain words:</b> <span class="a">لو كان رقم العمود زوجياً واللفة زوجية، فكل الأعداد في العمود زوجية، فلا يسكنه أولي إلا 2. نفس الفكرة مع 3 و5 وغيرهما.</span><span class="e">If the column number is even and the turn length is even, every number in that column is even, so no prime lives there except 2. The same goes for 3, 5 and the rest.</span> <a class="try" href="index.html#c4"><span class="a">جرّبها ←</span><span class="e">Try it →</span></a></div>
+
+<h3><span class="a">3.2 القاعدة</span><span class="e">3.2 The rule</span></h3>
+<p class="a">مع <bdi class="m">m = 30 = 2 × 3 × 5</bdi> تبقى 8 أعمدة حمراء فقط:</p><p class="e">With <bdi class="m">m = 30 = 2 × 3 × 5</bdi> only 8 red columns remain:</p>
+<span class="eq">p = 30k + r,&nbsp;&nbsp; r ∈ {1, 7, 11, 13, 17, 19, 23, 29}</span>
+<p class="a">ليس كل ناتج أولياً (<bdi class="m">49 = 7 × 7</bdi>)، فنضيف اختباراً: نقسم على الأوليات من 7 حتى <bdi class="m">√p</bdi>، أو نستخدم اختبار ميلر–رابين، وهو حتمي لكل <bdi class="m">n &lt; 3.3 × 10<sup>24</sup></bdi> بأول 13 عدداً أولياً كأساسات.</p>
+<p class="e">Not every value is prime (<bdi class="m">49 = 7 × 7</bdi>), so we add a test: divide by the primes from 7 up to <bdi class="m">√p</bdi>, or use the Miller–Rabin test, which is deterministic for every <bdi class="m">n &lt; 3.3 × 10<sup>24</sup></bdi> with the first 13 primes as bases.</p>
+
+<h3><span class="a">3.3 الإصدار 2: أعمدة متحركة وعجلات أكبر</span><span class="e">3.3 Version 2: shifted columns and bigger wheels</span></h3>
+<p class="a">للبدء من أي عدد <bdi class="m">N</bdi> بدل الصفر، نختبر فقط <bdi class="m">N + d</bdi> حيث:</p><p class="e">To start from any number <bdi class="m">N</bdi> instead of zero, we test only <bdi class="m">N + d</bdi> where:</p>
+<span class="eq">d ≡ r − N (mod m),&nbsp;&nbsp; gcd(r, m) = 1</span>
+<p class="a">وبإضافة 7 ثم 11 تصبح العجلة 210 (48 عموداً) ثم 2310 (480 عموداً).</p><p class="e">Adding 7, then 11, gives the wheel 210 (48 columns), then 2310 (480 columns).</p>
+
+<h3><span class="a">3.4 العدّ بدون سرد</span><span class="e">3.4 Counting without listing</span></h3>
+<p class="a">الغربال يسرد كل أولي، فيتوقف عملياً عند مليار في المتصفح. لما بعده استخدمنا خوارزمية Lucy Hedgehog، وهي صورة من فكرة ليجندر: نعدّ الأعداد التي تبقى بعد طرح المضاعفات، في حوالي <bdi class="m">n<sup>3/4</sup></bdi> خطوة.</p>
+<p class="e">The sieve lists every prime, so in the browser it stops around a billion. Beyond that we used the Lucy Hedgehog algorithm, a form of Legendre's idea: count what remains after removing multiples, in about <bdi class="m">n<sup>3/4</sup></bdi> steps.</p>
+<div class="plain"><b class="a">ببساطة:</b><b class="e">In plain words:</b> <span class="a">القاعدة تقول «ابحث هنا فقط»، والاختبار يقول «هذا أولي أم لا». وللعدّ البعيد نستخدم حيلة تعدّ دون أن تكتب كل عدد.</span><span class="e">The rule says "only look here", and the test says "prime or not". For counting far out we use a trick that counts without writing every number down.</span></div>
+
+<h2><span class="a">4. النتائج</span><span class="e">4. Results</span></h2>
+<h3><span class="a">4.1 قانون الأعمدة</span><span class="e">4.1 The column law</span></h3>
+<p class="a">صحيح لكل <bdi class="m">m</bdi> من 1 إلى 1000 بالأوليات حتى مليون (1000 من 1000). أكثر لفة فراغاً <bdi class="m">m = 840</bdi>: ‏76.7% من أعمدتها فارغة. و169 لفة ليس فيها عمود فارغ: اللفة 1 والأوليات الـ 168 حتى 1000.</p>
+<p class="e">True for every <bdi class="m">m</bdi> from 1 to 1000 with the primes up to one million (1000 of 1000). The emptiest turn is <bdi class="m">m = 840</bdi>: 76.7% of its columns are empty. 169 turn lengths have no empty column: length 1 and the 168 primes up to 1000.</p>
+<h3><span class="a">4.2 عدد الأوليات</span><span class="e">4.2 Prime counts</span></h3>
+<div class="scroll"><table>
+<tr><th><span class="a">حتى</span><span class="e">Up to</span></th><th><span class="a">عددنا</span><span class="e">Our count</span></th><th><span class="a">الطريقة</span><span class="e">Method</span></th><th><span class="a">المنشور</span><span class="e">Published</span></th></tr>
+<tr><td class="n">10<sup>6</sup></td><td class="n">78,498</td><td><span class="a">القاعدة + غربال</span><span class="e">rule + sieve</span></td><td>✅</td></tr>
+<tr><td class="n">10<sup>9</sup></td><td class="n">50,847,534</td><td><span class="a">القاعدة + غربال مقطعي</span><span class="e">rule + segmented sieve</span></td><td>✅</td></tr>
+<tr><td class="n">10<sup>12</sup></td><td class="n">37,607,912,018</td><td><span class="a">عدّ بدون سرد</span><span class="e">counting without listing</span></td><td>✅</td></tr>
+<tr><td class="n">10<sup>13</sup></td><td class="n">346,065,536,839</td><td><span class="a">عدّ بدون سرد</span><span class="e">counting without listing</span></td><td>✅</td></tr>
+<tr><td class="n">10<sup>14</sup></td><td class="n">3,204,941,750,802</td><td><span class="a">عدّ بدون سرد</span><span class="e">counting without listing</span></td><td>✅</td></tr>
+</table></div>
+<p class="a">آخر أولي قبل مليار 999,999,937، وقبل تريليون 999,999,999,989. وحتى مليار تأخذ الأعمدة الثمانية حصصاً بينها فرق 0.02% فقط.</p>
+<p class="e">The last prime below a billion is 999,999,937, and below a trillion 999,999,999,989. Up to a billion the eight columns' shares differ by only 0.02%.</p>
+<h3><span class="a">4.3 السباق والتوائم</span><span class="e">4.3 The race and the twins</span></h3>
+<p class="a">في 998 لفة (3 إلى 1000) كسبت الأعمدة غير المربعة في 921 لفة (92%) حتى مليون. والتوائم بعد (3، 5) و(5، 7) تقع كلها في ثلاث عائلات بباقي 11 و17 و29 على 30: ‏2,736 و2,734 و2,697 زوجاً، والمجموع 8,169 حتى مليون.</p>
+<p class="e">Across 998 turn lengths (3 to 1000), non-square columns won in 921 (92%) up to one million. After (3, 5) and (5, 7), every twin pair falls into three families, with remainder 11, 17 or 29 mod 30: 2,736, 2,734 and 2,697 pairs, 8,169 in all up to one million.</p>
+<h3><span class="a">4.4 الحدسيات حتى مليون</span><span class="e">4.4 Conjectures up to one million</span></h3>
+<div class="scroll"><table>
+<tr><th><span class="a">الحدسية</span><span class="e">Conjecture</span></th><th><span class="a">النتيجة</span><span class="e">Result</span></th></tr>
+<tr><td><span class="a">جولدباخ</span><span class="e">Goldbach</span></td><td><span class="a">صفر فشل. أصعب حالة 503,222 = 523 + 502,699</span><span class="e">0 failures. Hardest case 503,222 = 523 + 502,699</span></td></tr>
+<tr><td><span class="a">ليجندر</span><span class="e">Legendre</span></td><td><span class="a">صفر فشل لكل n حتى 1000</span><span class="e">0 failures for every n up to 1000</span></td></tr>
+<tr><td><bdi class="m">n² + 1</bdi></td><td><span class="a">54,110 عدداً أولياً لـ n حتى مليون، ولا نهاية لها حتى الآن</span><span class="e">54,110 primes for n up to one million, and no end in sight</span></td></tr>
+<tr><td><span class="a">ميرسين</span><span class="e">Mersenne</span></td><td><span class="a">20 عدداً أولياً بأس حتى 5000</span><span class="e">20 primes with exponent up to 5000</span></td></tr>
+</table></div>
+<h3><span class="a">4.5 المسافات بعد قوى 10، والإصدار 2</span><span class="e">4.5 Distances after powers of 10, and version 2</span></h3>
+<p class="a">في 12,848 عدداً أولياً بعد <bdi class="m">10<sup>k</sup></bdi> (من <bdi class="m">10<sup>6</sup></bdi> إلى <bdi class="m">10<sup>24</sup></bdi>) وقعت المسافات في 8 احتمالات على 30 بنسبة 12.5% تقريباً لكل منها، كما تتوقع الأعمدة المتحركة. والمسافات نفسها أولية بنسبة 20%، مقابل 21% لأعداد صغيرة من نفس النوع، فلا نمط فيها. وأعطى الإصدار 2 نفس الأوليات الـ 36,249 في المليون عدد بعد <bdi class="m">10<sup>12</sup></bdi> مثل sympy، باختبار 26.7% ثم 22.9% ثم 20.8% من الأعداد مع العجلات 30 و210 و2310.</p>
+<p class="e">Across 12,848 primes after <bdi class="m">10<sup>k</sup></bdi> (<bdi class="m">10<sup>6</sup></bdi> to <bdi class="m">10<sup>24</sup></bdi>), the distances fell into 8 classes mod 30, about 12.5% each, as the shifted columns predict. The distances themselves are prime 20% of the time, against 21% for small numbers of the same kind, so there is no pattern there. Version 2 gave the same 36,249 primes as sympy in the million numbers after <bdi class="m">10<sup>12</sup></bdi>, testing 26.7%, 22.9% and 20.8% of the numbers with the wheels 30, 210 and 2310.</p>
+<div class="plain"><b class="a">ببساطة:</b><b class="e">In plain words:</b> <span class="a">القاعدة لم تخطئ في أي عدد اختبرناه، من 1 حتى 100 تريليون. ولم نجد أي حدسية تفشل حتى مليون.</span><span class="e">The rule never got a number wrong, from 1 to 100 trillion. And no conjecture failed up to one million.</span> <a class="try" href="index.html#c6"><span class="a">جرّبها ←</span><span class="e">Try it →</span></a></div>
+
+<h2><span class="a">5. التحقق</span><span class="e">5. Verification</span></h2>
+<p class="a">كل رقم فُحص بطريقتين مستقلتين على الأقل: (1) كل عدد حتى مليون مقابل القسمة البسيطة ومكتبة sympy؛ (2) مطابقة رقماً برقم لغربال مستقل حتى 100 مليون؛ (3) الأعداد حتى <bdi class="m">10<sup>14</sup></bdi> مقابل القيم المنشورة في OEIS A006880؛ (4) آخر 1000 أولي قبل مليار مقابل sympy؛ (5) الطريقتان (الغربال والعدّ بدون سرد) متطابقتان عند مليار. لإعادة التشغيل: <code>python3 verify.py</code> و<code>python3 conjectures.py</code>.</p>
+<p class="e">Every number was checked in at least two independent ways: (1) every number up to one million against plain trial division and the sympy library; (2) a number-for-number match with an independent sieve up to 100 million; (3) the counts up to <bdi class="m">10<sup>14</sup></bdi> against the published values in OEIS A006880; (4) the last 1000 primes below a billion against sympy; (5) the two methods (sieve and counting without listing) agree at one billion. To re-run: <code>python3 verify.py</code> and <code>python3 conjectures.py</code>.</p>
+<div class="plain"><b class="a">ببساطة:</b><b class="e">In plain words:</b> <span class="a">لم نثق بأي رقم حتى طابق مصدراً آخر. في 1972 نُشرت قيمة <bdi class="m">π(10<sup>13</sup>)</bdi> وتبيّن لاحقاً أنها ناقصة 941، ولهذا نتحقق مرتين.</span><span class="e">We trusted no number until it matched another source. In 1972 a published value of <bdi class="m">π(10<sup>13</sup>)</bdi> later turned out 941 too small; that is why we check twice.</span></div>
+
+<h2><span class="a">6. المقارنة بقانون الأعداد الأولية</span><span class="e">6. Comparison with the prime number theorem</span></h2>
+<div class="scroll"><table>
+<tr><th></th><th><span class="a">قاعدتنا</span><span class="e">Our rule</span></th><th><span class="a">قانون الأعداد الأولية</span><span class="e">Prime number theorem</span></th></tr>
+<tr><td><span class="a">تعطي</span><span class="e">Gives</span></td><td><span class="a">كل الأوليات والعدد بالضبط</span><span class="e">every prime and the exact count</span></td><td><span class="a">العدد تقريباً</span><span class="e">the count, approximately</span></td></tr>
+<tr><td><span class="a">عند مليار</span><span class="e">At a billion</span></td><td class="n">50,847,534</td><td><span class="a"><bdi class="m">x / ln x</bdi> = 48,254,942 (أقل 5.1%)؛ <bdi class="m">li(x)</bdi> = 50,849,235 (أكبر 1,701)</span><span class="e"><bdi class="m">x / ln x</bdi> = 48,254,942 (5.1% low); <bdi class="m">li(x)</bdi> = 50,849,235 (1,701 high)</span></td></tr>
+<tr><td><span class="a">عند تريليون</span><span class="e">At a trillion</span></td><td class="n">37,607,912,018</td><td><span class="a"><bdi class="m">li(x)</bdi> = 37,607,950,281 (أكبر 0.0001%)</span><span class="e"><bdi class="m">li(x)</bdi> = 37,607,950,281 (0.0001% high)</span></td></tr>
+<tr><td><span class="a">السرعة</span><span class="e">Speed</span></td><td><span class="a">تزيد مع x</span><span class="e">grows with x</span></td><td><span class="a">فورية</span><span class="e">instant</span></td></tr>
+</table></div>
+<p class="a">وبصيغة سيلبرغ حسبنا <bdi class="m">(Σ ln²p + Σ<sub>pq≤x</sub> ln p ln q − 2x ln x) / x</bdi> فبقيت قرب −4.67 حتى مليونين: محصورة كما تقول الصيغة.</p>
+<p class="e">With Selberg's formula we computed <bdi class="m">(Σ ln²p + Σ<sub>pq≤x</sub> ln p ln q − 2x ln x) / x</bdi>: it stayed near −4.67 up to two million, bounded as the formula says.</p>
+<div class="plain"><b class="a">ببساطة:</b><b class="e">In plain words:</b> <span class="a">قاعدتنا تعدّ الشجر واحدة واحدة، والقانون يصف الغابة من بعيد. واتفاقهما دليل على صحة الاثنين.</span><span class="e">Our rule counts the trees one by one; the theorem describes the forest from afar. Their agreement is evidence that both are right.</span> <a class="try" href="index.html#c6b"><span class="a">جرّبها ←</span><span class="e">Try it →</span></a></div>
+
+<h2><span class="a">7. حدود العمل</span><span class="e">7. Limitations</span></h2>
+<ul class="a"><li>القاعدة لا تستغني عن الاختبار: كل عجلة أكبر توفّر أقل من التي قبلها (من 26.7% إلى 22.9% إلى 20.8%).</li><li>لا تتنبأ بالأولي التالي؛ فقط تحصر المرشحين.</li><li>العدّ بدون سرد يحتاج ذاكرة تزيد مع <bdi class="m">√x</bdi>، فتوقف المتصفح عند <bdi class="m">10<sup>14</sup></bdi>. القيم من <bdi class="m">10<sup>15</sup></bdi> إلى <bdi class="m">10<sup>20</sup></bdi> منقولة من المنشور.</li><li>اختبار الحدسيات حتى مليون لا يثبتها.</li></ul>
+<ul class="e"><li>The rule cannot drop the test: each bigger wheel saves less than the last (26.7% to 22.9% to 20.8%).</li><li>It does not predict the next prime; it only narrows the candidates.</li><li>Counting without listing needs memory that grows with <bdi class="m">√x</bdi>, so the browser stops at <bdi class="m">10<sup>14</sup></bdi>. Values from <bdi class="m">10<sup>15</sup></bdi> to <bdi class="m">10<sup>20</sup></bdi> are quoted from published work.</li><li>Testing conjectures up to one million does not prove them.</li></ul>
+
+<h2><span class="a">8. الخلاصة</span><span class="e">8. Conclusion</span></h2>
+<p class="a">من صورة حلزون وصلنا إلى قاعدة تعطي كل الأوليات بالضبط وتختبر ربع الأعداد تقريباً، وإلى قانون الأعمدة <bdi class="m">red = φ(m)</bdi>، وإلى عدد الأوليات حتى <bdi class="m">10<sup>14</sup></bdi>. كل ذلك معروف، لكن الطريق إليه يصلح للتعليم: كل خطوة يمكن رؤيتها، وتجربتها، والتحقق منها.</p>
+<p class="e">From a picture of a spiral we reached a rule that gives every prime exactly while testing about a quarter of the numbers, the column law <bdi class="m">red = φ(m)</bdi>, and the prime counts up to <bdi class="m">10<sup>14</sup></bdi>. All of it is known, but the path is good for teaching: every step can be seen, tried and checked.</p>
+
+<h2><span class="a">المراجع</span><span class="e">References</span></h2>
+<ol class="refs">
+<li>Euler, L. (1763). Theoremata arithmetica nova methodo demonstrata (the totient φ).</li>
+<li>Dirichlet, P. G. L. (1837). Beweis des Satzes, dass jede unbegrenzte arithmetische Progression… unendlich viele Primzahlen enthält.</li>
+<li>Legendre, A.-M. (1798; 2nd ed. 1808). Essai sur la théorie des nombres.</li>
+<li>Chebyshev, P. L. (1852). Mémoire sur les nombres premiers. Journal de Mathématiques Pures et Appliquées 17.</li>
+<li>Riemann, B. (1859). Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse.</li>
+<li>Hadamard, J. (1896). Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques. Bulletin de la SMF 24.</li>
+<li>de la Vallée Poussin, C.-J. (1896). Recherches analytiques sur la théorie des nombres premiers. Annales de la Société scientifique de Bruxelles 20.</li>
+<li>Selberg, A. (1949). An elementary proof of the prime-number theorem. Annals of Mathematics 50(2), 305–313. <a href="https://www.jstor.org/stable/1969455">↗</a></li>
+<li>Erdős, P. (1949). On a new method in elementary number theory which leads to an elementary proof of the prime number theorem. PNAS 35(7), 374–384. <a href="https://static.renyi.hu/~p_erdos/1949-02.pdf">↗</a></li>
+<li>Lagarias, J. C., Miller, V. S. & Odlyzko, A. M. (1985). Computing π(x): the Meissel–Lehmer method. Mathematics of Computation 44, 537–560. <a href="https://www.ams.org/mcom/1985-44-170/S0025-5718-1985-0777285-5/">↗</a></li>
+<li>Deléglise, M. & Rivat, J. (1996). Computing π(x): the Meissel, Lehmer, Lagarias, Miller, Odlyzko method. Mathematics of Computation 65, 235–245. <a href="https://www.ams.org/journals/mcom/1996-65-213/S0025-5718-96-00674-6">↗</a></li>
+<li>Rubinstein, M. & Sarnak, P. (1994). Chebyshev's bias. Experimental Mathematics 3(3).</li>
+<li>Sorenson, J. & Webster, J. (2017). Strong pseudoprimes to twelve prime bases. Mathematics of Computation 86, 985–1003.</li>
+<li>Oliveira e Silva, T., Herzog, S. & Pardi, S. (2014). Empirical verification of the even Goldbach conjecture… up to 4·10¹⁸. Mathematics of Computation 83.</li>
+<li>Sacks, R. (1994). Number Spiral. <a href="https://numberspiral.com/">↗</a></li>
+<li>OEIS A006880: number of primes below 10ⁿ. <a href="https://oeis.org/A006880">↗</a></li>
+<li><span class="a">القائمة الكاملة في</span><span class="e">Full list in the</span> <a href="https://github.com/mokhtarawwad/discover-primes#17-references">README</a>.</li>
+</ol>
+<p class="meta"><span class="a">صُنع بمساعدة Claude من Anthropic. برخصة MIT.</span><span class="e">Made with the help of Claude by Anthropic. MIT licence.</span></p>
+</main>
+<script>
+{const $=i=>document.getElementById(i);
+function set(en){const h=document.documentElement;h.classList.toggle('en',en);h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';document.title=en?'The 30-column rule for primes: an educational report':'قاعدة الأعمدة الثلاثين للأعداد الأولية: تقرير علمي تعليمي';try{localStorage.setItem('lang',en?'en':'ar')}catch{}}
+$('lang').onclick=()=>set(!document.documentElement.classList.contains('en'));
+try{if(localStorage.getItem('lang')==='ar')set(false)}catch{}}
+</script>
+</body>
+</html>
