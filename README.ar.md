@@ -491,6 +491,16 @@ python conjectures.py        # الحدسيات الأربع وسباق تشيب
 - Walisch, K. [*primecount*](https://github.com/kimwalisch/primecount)، برنامج مفتوح المصدر يطبّق خوارزميتي Deléglise–Rivat وGourdon.
 - Weisstein, E. W. [*Prime Counting Function*](https://mathworld.wolfram.com/PrimeCountingFunction.html). MathWorld.
 - [GIMPS](https://www.mersenne.org/): مشروع البحث عن أوليات ميرسين.
+- Gauss, C. F. (1849). Letter to J. F. Encke, 24 December 1849, on the density of primes (estimate from 1792–93).
+- Legendre, A.-M. (1798). *Essai sur la théorie des nombres*: the estimate x / (ln x − 1.08366).
+- Chebyshev, P. L. (1852). *Mémoire sur les nombres premiers*. Journal de Mathématiques Pures et Appliquées 17.
+- Riemann, B. (1859). *Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse*. Monatsberichte der Berliner Akademie.
+- Hadamard, J. (1896). *Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques*. Bulletin de la SMF 24.
+- de la Vallée Poussin, C.-J. (1896). *Recherches analytiques sur la théorie des nombres premiers*. Annales de la Société scientifique de Bruxelles 20.
+- Littlewood, J. E. (1914). *Sur la distribution des nombres premiers*. Comptes Rendus 158.
+- Selberg, A. (1949). [*An elementary proof of the prime-number theorem*](https://www.jstor.org/stable/1969455). Annals of Mathematics 50(2), 305–313.
+- Erdős, P. (1949). [*On a new method in elementary number theory which leads to an elementary proof of the prime number theorem*](https://static.renyi.hu/~p_erdos/1949-02.pdf). PNAS 35(7), 374–384.
+- Goldfeld, D. (2004). [*The elementary proof of the prime number theorem: an historical perspective*](https://www.math.columbia.edu/~goldfeld/ErdosSelbergDispute.pdf).
 - Zhang, Y. (2014). *Bounded gaps between primes*. Annals of Mathematics 179.
 - Maynard, J. (2015). *Small gaps between primes*. Annals of Mathematics 181.
 - Green, B. & Sawhney, M. (2024). [*Primes of the form p² + nq²*](https://arxiv.org/abs/2410.04189). arXiv:2410.04189.
