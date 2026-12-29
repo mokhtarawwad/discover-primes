@@ -2,42 +2,49 @@
 <html lang="en" dir="ltr" class="en">
 <head>
 <meta charset="utf-8">
-<title>Prime Island explorer</title>
-<meta name="claude:search" content="A bilingual English and Arabic top-down 2D exploration game for children. Primo the robot walks around an island with grass, trees, a river and a beach, collecting gems with prime numbers, avoiding composite traps, opening treasure chests with facts, and zapping wandering composite monsters by choosing their smallest prime factor. Ten prime gems open the gate to the ship. Arrow keys or an on-screen pad.">
+<title>Prime Worlds explorer</title>
+<meta name="claude:search" content="A bilingual English and Arabic top-down 2D exploration game for children with six worlds: Prime Island, a village of houses, under the sea with fish, a bug garden, outer space with ships, and the North Pole. Primo the robot collects prime-numbered gems, avoids composite traps, opens chests with facts, solves a prime puzzle in each world, zaps composite monsters by their smallest prime factor, and earns up to three stars per world. Each world has its own challenge: oxygen under water, gliding in space, slippery ice, fast bugs, flying crows. Progress and position are saved automatically.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light;--ink:#1d2a44;--sun:#ffd23f;--coral:#ff5d73;--sea:#1b6fd6;--grass:#2fbf71}
+:root{color-scheme:light;--ink:#1d2a44;--sun:#ffd23f;--coral:#ff5d73}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;background:#123047;color:#fff;font:17px/1.45 "Baloo Bhaijaan 2",Tahoma,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
-html:not(.en) .e,html.en .a{display:none!important}
 button{font:inherit;color:var(--ink);border:0;border-radius:14px;min-height:46px;min-width:46px;padding:0 14px;font-weight:700;background:#fff;box-shadow:0 4px 0 #0003;cursor:pointer}
-button:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #app{display:flex;flex-direction:column;height:100%}
-.hud{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#0b2233;flex-wrap:wrap}
+.hud{display:flex;align-items:center;gap:6px;padding:6px 8px;background:linear-gradient(#0b2233,#0f2c42);flex-wrap:wrap;box-shadow:0 3px 10px #0006;z-index:2}
 .hud b{font-size:16px}.hud .sp{flex:1}
-.chip{background:#ffffff1a;border-radius:20px;padding:2px 12px;font-weight:700;white-space:nowrap;direction:ltr}
+.chip{background:#ffffff1a;border-radius:20px;padding:2px 10px;font-weight:700;white-space:nowrap;direction:ltr}
+.chip[hidden]{display:none}
 #stage{flex:1;position:relative;min-height:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pad{direction:ltr;position:absolute;bottom:14px;inset-inline-start:14px;display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:4px;opacity:.9}
 .pad button{min-width:0;padding:0;font-size:24px;border-radius:16px;background:#ffffffd9}
 .pad .u{grid-column:2}.pad .l{grid-row:2;grid-column:1}.pad .r{grid-row:2;grid-column:3}.pad .d{grid-row:3;grid-column:2}
-#tip{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#0b2233e6;border-radius:14px;padding:6px 14px;max-width:min(560px,92%);text-align:center;font-weight:700}
-.modal{position:absolute;inset:0;background:#0009;display:grid;place-items:center;padding:16px}.modal[hidden]{display:none}
-.card{background:#fff;color:var(--ink);border-radius:24px;padding:20px;max-width:440px;width:100%;text-align:center;box-shadow:0 10px 0 #0003}
-.card h2{margin:0 0 6px;font-size:28px;line-height:1.15}.card p{margin:0 0 12px}
-.big{font-size:52px;font-weight:800;color:#8a5cff;direction:ltr}
-.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.opts button{min-width:76px;font-size:24px;background:#e9f6ff}
+#tip{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#0b2233e6;border-radius:14px;padding:6px 14px;max-width:min(560px,92%);text-align:center;font-weight:700;transition:opacity .4s;pointer-events:none}
+.modal{position:absolute;inset:0;background:#0009;display:grid;place-items:center;padding:12px;overflow:auto}.modal[hidden]{display:none}
+.card{background:#fff;color:var(--ink);border-radius:24px;padding:18px;max-width:460px;width:100%;text-align:center;box-shadow:0 10px 0 #0003}
+.card h2{margin:0 0 6px;font-size:26px;line-height:1.15}.card p{margin:0 0 12px}.card ul{text-align:start;margin:0 0 12px;padding-inline-start:22px}
+.big{font-size:48px;font-weight:800;color:#8a5cff;direction:ltr}
+.opts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}.opts button{min-width:76px;font-size:21px;background:#e9f6ff;direction:ltr}
+.opts button.on{background:#5ef0a6}.opts button.no{background:#ffd0d6}
+.hint{color:#c2410c;font-weight:700;min-height:1.4em}
+.wm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.wc{display:flex;flex-direction:column;align-items:center;padding:10px 6px;min-height:118px;border-radius:18px;background:linear-gradient(#f2f9ff,#dcefff);font-size:15px;line-height:1.25}
+.wc .wi{font-size:36px}.wc .st{color:#f59e0b;font-size:20px;letter-spacing:2px;direction:ltr}
+.go{background:var(--sun)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.shake{animation:shake .3s}
 </style>
 </head>
 <body>
 <div id="app">
-<div class="hud"><b><span class="a">جزيرة الأعداد</span><span class="e">Prime Island</span></b>
-<span class="chip" id="hp">❤️❤️❤️</span><span class="chip" id="gm">💎 0/10</span><span class="chip" id="ds">📜 0/5</span><span class="chip" id="zp">⚡ 0</span>
-<span class="sp"></span><a href="kids.html" style="color:#ffd23f;font-weight:700"><span class="a">← المحطات</span><span class="e">← Stations</span></a><button id="lang" style="min-height:38px">العربية</button></div>
-<div id="stage"><canvas id="c" aria-label="Island map"></canvas>
+<div class="hud"><b id="wt">Prime Island</b>
+<span class="chip" id="hp">❤️❤️❤️</span><span class="chip" id="gm">💎 0/10</span><span class="chip" id="ds">📜 0/3</span><span class="chip" id="pz" hidden>🧩 ?</span><span class="chip" id="ox" hidden>🫧 100%</span>
+<span class="sp"></span><button id="mapB" style="min-height:38px" aria-label="World map">🗺️</button><a href="kids.html" style="color:#ffd23f;font-weight:700" id="back">← Stations</a><button id="lang" style="min-height:38px">العربية</button></div>
+<div id="stage"><canvas id="c" aria-label="Game map"></canvas>
 <div id="tip" aria-live="polite"></div>
 <div class="pad" aria-label="Move"><button class="u" data-k="u" aria-label="up">▲</button><button class="l" data-k="l" aria-label="left">◀</button><button class="r" data-k="r" aria-label="right">▶</button><button class="d" data-k="d" aria-label="down">▼</button></div>
 <div class="modal" id="mod" hidden><div class="card" id="card"></div></div>
@@ -49,122 +56,237 @@ const $=i=>document.getElementById(i),L=()=>document.documentElement.classList.c
 const isP=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
 const fa=n=>{const a=[];for(let p=2;p*p<=n;p++)while(n%p===0){a.push(p);n/=p}if(n>1)a.push(n);return a};
 const PR=[];for(let n=2;n<100;n++)if(isP(n))PR.push(n);const CO=[];for(let n=4;n<100;n++)if(!isP(n))CO.push(n);
-const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const rnd=a=>a[Math.floor(Math.random()*a.length)],ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-// the island: W water, S sand, G grass, T tree, F flowers, R river, B bridge, X fence (gate), D dock, A apple tree
-const MAP=[
-'WWWWWWWWWWWWWWWWWWWWWWWWWW',
-'WWSSSSSSSSWWWWWWSSSSSSSSWW',
-'WSSGGGGGGSSSSSSSSGGGGGGSSW',
-'WSGGTTGGGGGFGGGGGGTGGGGGSW',
-'WSGGTGGGFGGGGTTGGGGGGAGGSW',
-'WSGGGGGGGGGGGTGGGGFGGGGGSW',
-'WSGFGGRRRRRRBRRRRRRGGGTGSW',
-'WSGGGGRGGGGGGGGGGGRGGGGGSW',
-'WSGTGGRGGTGGFGGTGGRGGFGGSW',
-'WSGTGGBGGGGGGGGGGGBGGGGGSW',
-'WSGGGGRGGGAGGGGGFGRGGTTGSW',
-'WSGGFGRGGGGGTGGGGGRGGGGGSW',
-'WSGGGGRRRRRRBRRRRRRGGXXXSW',
-'WSGTGGGGGGGGGGGFGGGGGXDDSW',
-'WSGGGGFGGTGGGGGGGGGGGXDDSW',
-'WSSGGGGGGGGGTGGGGAGGGXDDSW',
-'WWSSSSSSSSSSSSSSSSSSSSSSWW',
-'WWWWWWWWWWWWWWWWWWWWWWWWWW'];
-const MW=MAP[0].length,MH=MAP.length,T=44;
-const tile=(x,y)=>MAP[y]&&MAP[y][x]||'W';
-let gateOpen=false;
-const solid=(x,y)=>{const c=tile(x,y);return c==='W'||c==='T'||c==='A'||c==='R'||(c==='X'&&!gateOpen)};
-const FACTS=[['2 هو العدد الأولي الزوجي الوحيد في الكون كله!','2 is the only even prime in the whole universe!'],
-['الأعداد الأولية لا تنتهي أبداً. أثبت ذلك إقليدس قبل أكثر من 2000 سنة.','Primes never run out. Euclid proved it over 2,000 years ago.'],
-['حشرات السيكادا تخرج كل 13 أو 17 سنة، وكلاهما عدد أولي.','Cicadas come out every 13 or 17 years, and both are prime.'],
-['أكبر عدد أولي معروف فيه 41,024,320 رقماً!','The biggest known prime has 41,024,320 digits!'],
-['كل عدد أولي بعد 3 يجلس بجوار مضاعف للرقم 6.','Every prime after 3 sits right next to a multiple of 6.']];
-let S;
-function free(){for(;;){const x=1+Math.floor(Math.random()*(MW-2)),y=1+Math.floor(Math.random()*(MH-2));const c=tile(x,y);if((c==='G'||c==='F'||c==='S')&&!(x>18&&y>10))return{x,y}}}
-function newGame(){gateOpen=false;S={p:{x:3.5,y:3.5,f:1},hp:3,gems:0,disc:0,zap:0,inv:0,items:[],mon:[],over:false,won:false};
-  const used=new Set(),put=(o)=>{let q;do q=free();while(used.has(q.x+','+q.y)||(Math.abs(q.x-3)+Math.abs(q.y-3)<4));used.add(q.x+','+q.y);o.x=q.x+.5;o.y=q.y+.5;S.items.push(o)};
-  for(let i=0;i<16;i++)put({k:'gem',n:rnd(PR)});for(let i=0;i<9;i++)put({k:'gem',n:rnd(CO.filter(n=>n%2))});
-  FACTS.forEach((f,i)=>put({k:'chest',i}));for(let i=0;i<3;i++)put({k:'apple'});
-  for(let i=0;i<6;i++){let q;do q=free();while(Math.abs(q.x-3)+Math.abs(q.y-3)<7);S.mon.push({x:q.x+.5,y:q.y+.5,n:rnd(CO.filter(n=>n>9)),vx:0,vy:0,tm:0,hit:0})}
-  tip(t('اجمع 10 جواهر عليها أعداد أولية لتفتح بوابة السفينة. احذر الجواهر المزيفة والوحوش المركّبة!','Collect 10 gems with prime numbers to open the ship gate. Watch out for fake gems and composite monsters!'));hud()}
-function hud(){$('hp').textContent='❤️'.repeat(Math.max(0,S.hp))+'🤍'.repeat(Math.max(0,3-S.hp));$('gm').textContent=`💎 ${S.gems}/10`;$('ds').textContent=`📜 ${S.disc}/5`;$('zp').textContent=`⚡ ${S.zap}`}
-let tipT=0;function tip(s){$('tip').innerHTML=s;$('tip').style.opacity=1;clearTimeout(tipT);tipT=setTimeout(()=>$('tip').style.opacity=.0,4200)}
-const keys={};let paused=false;
-function modal(html){paused=true;$('card').innerHTML=html;$('mod').hidden=false;const b=$('card').querySelector('button');b&&b.focus()}
-function close(){$('mod').hidden=true;paused=false}
-function hurt(why){if(S.inv>0)return;S.hp--;S.inv=1.6;hud();tip(why);if(S.hp<=0){S.over=true;modal(`<h2>${t('أوه! نفدت القلوب','Oh no! Out of hearts')}</h2><p>${t('لا بأس، العلماء يخطئون كثيراً قبل أن يكتشفوا. حاول مرة أخرى!','That\'s okay: scientists get it wrong many times before they discover. Try again!')}</p><button id="again" class="go" style="background:var(--sun)">${t('العب من جديد','Play again')}</button>`);$('again').onclick=()=>{close();newGame()}}}
+// ---------- worlds ----------
+const WORLDS=[
+{id:'island',a:'جزيرة الأعداد',e:'Prime Island',ic:'🏝️',edge:'water',fl:['#7ccf6b','#74c763'],alt:'#f3dc9a',sand:1,river:1,obs:'tree',en:'blob',gem:'gem',gn:['جواهر','gems'],need:10,mon:6,ms:1.6,
+ intro:['تحطمت مركبة بريمو على جزيرة غريبة. اجمع الجواهر الأولية لتفتح البوابة.','Primo crash-landed on a strange island. Collect prime gems to open the portal.'],
+ facts:[['2 هو العدد الأولي الزوجي الوحيد في الكون كله!','2 is the only even prime in the whole universe!'],['الأعداد الأولية لا تنتهي أبداً. أثبت ذلك إقليدس قبل أكثر من 2000 سنة.','Primes never run out. Euclid proved it over 2,000 years ago.'],['كل عدد أولي بعد 3 يجلس بجوار مضاعف للرقم 6.','Every prime after 3 sits right next to a multiple of 6.']]},
+{id:'village',a:'قرية البيوت',e:'House Village',ic:'🏘️',edge:'water',fl:['#8fd47a','#88cd72'],alt:'#d9c7a3',paths:1,obs:'house',en:'crow',fly:1,gem:'coin',gn:['عملات','coins'],need:8,mon:5,ms:1.5,puz:'houses',
+ intro:['أهل القرية فقدوا عملاتهم الأولية. الغربان المركّبة تطير فوق البيوت!','The villagers lost their prime coins. Composite crows fly right over the houses!'],
+ tip:['🐦 الغربان تطير فوق البيوت والأشجار.','🐦 Crows fly over houses and trees.'],
+ facts:[['كل عدد أكبر من 1 يُبنى من أعداد أولية بطريقة واحدة فقط، مثل بيت من طوب.','Every number above 1 is built from primes in exactly one way, like a house from bricks.'],['العدد 1 ليس أولياً: الأولي له قاسمان بالضبط.','1 is not prime: a prime has exactly two divisors.'],['غربال إراتوستينس يجد الأعداد الأولية بشطب المضاعفات، وعمره أكثر من 2000 سنة.','The Sieve of Eratosthenes finds primes by crossing out multiples. It is over 2,000 years old.']]},
+{id:'sea',a:'تحت الماء',e:'Under the Sea',ic:'🐠',edge:'deep',fl:['#d9c99a','#d1c08f'],obs:'coral',en:'puffer',gem:'pearl',gn:['لآلئ','pearls'],need:8,mon:6,ms:1.3,puz:'seq',ox:1,drag:6,spd:3.6,
+ intro:['غاص بريمو إلى قاع البحر. سمك الأعداد المركّبة المنفوخ يسبح هنا!','Primo dives to the sea floor. Puffy composite fish swim here!'],
+ tip:['🫧 الأكسجين ينقص: التقط الفقاعات!','🫧 Your oxygen runs down: grab the bubbles!'],
+ facts:[['الأعداد الأولية التوأم بينها 2، مثل 11 و13. لا أحد يعرف هل تنتهي.','Twin primes are 2 apart, like 11 and 13. Nobody knows if they ever end.'],['تحت 100 يوجد 25 عدداً أولياً بالضبط.','Below 100 there are exactly 25 primes.'],['حدسية جولدباخ: كل عدد زوجي أكبر من 2 مجموع عددين أوليين. جُرّبت حتى 4×10¹⁸ ولم تُثبت بعد.','Goldbach: every even number above 2 seems to be a sum of two primes. Checked up to 4×10¹⁸, never proven.']]},
+{id:'bugs',a:'حديقة الحشرات',e:'Bug Garden',ic:'🐞',edge:'water',fl:['#5fbf4f','#58b848'],obs:'mushroom',en:'beetle',gem:'flower',gn:['أزهار','flowers'],need:8,mon:8,ms:2.1,zig:1,puz:'rect',
+ intro:['صغُر بريمو بحجم نملة! الخنافس المركّبة سريعة وتمشي متعرجة.','Primo shrank to the size of an ant! Composite beetles are fast and zigzag.'],
+ tip:['🐞 الخنافس سريعة: لا تقترب كثيراً.','🐞 Beetles are fast: keep your distance.'],
+ facts:[['حشرات السيكادا تخرج كل 13 أو 17 سنة، وكلاهما عدد أولي.','Cicadas come out every 13 or 17 years, and both are prime.'],['يظن بعض العلماء أن الدورة الأولية تساعد السيكادا على تفادي أعدائها.','Some scientists think a prime cycle helps cicadas avoid their predators.'],['خلية النحل لها 6 أضلاع، و 6 = 2 × 3.','A honeycomb cell has 6 sides, and 6 = 2 × 3.']]},
+{id:'space',a:'الفضاء',e:'Outer Space',ic:'🚀',edge:'void',fl:['#241c52','#201949'],obs:'rock',en:'ufo',gem:'star',gn:['نجوم','stars'],need:8,mon:6,ms:1.4,puz:'code',glide:2.2,
+ intro:['انطلق بريمو بين الكويكبات. سفن الأعداد المركّبة تطارده!','Primo flies among the asteroids. Composite ships chase him!'],
+ tip:['🚀 لا احتكاك في الفضاء: ستنزلق، ففكر قبل أن تتحرك.','🚀 No friction in space: you glide, so plan your moves.'],
+ facts:[['رسالة أريسيبو للفضاء (1974) فيها 1679 = 23 × 73 بتاً، فلا تُرتب إلا في شبكة 23 × 73.','The 1974 Arecibo message has 1679 = 23 × 73 bits, so it fits only a 23 × 73 grid.'],['في قصة «اتصال» لكارل ساجان، يرسل الفضائيون قائمة أعداد أولية ليثبتوا أنهم أذكياء.','In Carl Sagan\'s story Contact, aliens send a list of primes to show they are intelligent.'],['المواقع تحمي كلمات المرور بأعداد أولية عملاقة.','Websites protect passwords using giant prime numbers.']]},
+{id:'north',a:'القطب الشمالي',e:'North Pole',ic:'❄️',edge:'ice',fl:['#eef6fb','#e5eff7'],obs:'pine',en:'snowman',gem:'crystal',gn:['بلورات','crystals'],need:8,mon:6,ms:1.4,puz:'gold',ice:1,
+ intro:['آخر محطة قبل البيت! رجال الثلج المركّبون يحرسون البوابة.','Last stop before home! Composite snowmen guard the portal.'],
+ tip:['🧊 الجليد الأزرق زلق!','🧊 The blue ice is slippery!'],
+ facts:[['ندفة الثلج لها 6 أذرع، و 6 = 2 × 3.','A snowflake has 6 arms, and 6 = 2 × 3.'],['أكبر عدد أولي معروف فيه 41,024,320 رقماً، ويملأ آلاف الصفحات لو طُبع.','The biggest known prime has 41,024,320 digits and would fill thousands of printed pages.'],['أعداد ميرسين الأولية على شكل 2ⁿ − 1، مثل 3 و7 و31 و127.','Mersenne primes look like 2ⁿ − 1, such as 3, 7, 31 and 127.']]}];
+
+// ---------- puzzles ----------
+const PUZ={
+ houses(){const ns=shuf([...shuf(PR.filter(p=>p<60&&p>2)).slice(0,3),...shuf(CO.filter(n=>n<60&&n>8)).slice(0,5)]);
+  return{title:t('لغز البيوت','House puzzle'),q:t('على أي بيوت أرقام أولية؟ اختر كلها ثم اضغط «تحقق».','Which houses have prime numbers? Pick them all, then press Check.'),multi:1,opts:ns.map(n=>({l:'🏠 '+n,ok:isP(n)})),hint:t('الأولي لا يقبل القسمة إلا على 1 وعلى نفسه. جرّب القسمة على 2 و3 و5 و7.','A prime divides only by 1 and itself. Try dividing by 2, 3, 5 and 7.')}},
+ seq(){const i=ri(3,12),s=PR.slice(i,i+5),nx=PR[i+5],c=[];for(let n=s[4]+1;n<nx+9;n++)if(n!==nx&&!isP(n))c.push(n);
+  return{title:t('عقد اللؤلؤ','Pearl necklace'),q:t(`لآلئ أولية بالترتيب: ${s.join('، ')} ... ما اللؤلؤة التالية؟`,`Prime pearls in order: ${s.join(', ')} ... which pearl comes next?`),opts:shuf([nx,...shuf(c).slice(0,2)]).map(n=>({l:'⚪ '+n,ok:n===nx})),hint:t(`جرّب الأعداد بعد ${s[4]} واحداً واحداً: أيها لا يقبل القسمة؟`,`Try each number after ${s[4]}: which one can't be divided?`)}},
+ rect(){const p=rnd(PR.filter(x=>x>10&&x<48)),c=shuf(CO.filter(x=>x>10&&x<48)).slice(0,2);
+  return{title:t('طابور الخنافس','Beetle parade'),q:t('الخنافس تريد الوقوف في مستطيل من أكثر من صف. بأي عدد يستحيل ذلك؟','The beetles want to stand in a rectangle with more than one row. Which number makes that impossible?'),opts:shuf([p,...c]).map(n=>({l:'🐞 '+n,ok:n===p})),hint:t('12 خنفساء تقف 3 × 4. العدد الأولي لا يُرتب إلا في صف واحد.','12 beetles can stand 3 × 4. A prime number only fits in one row.')}},
+ code(){const a=rnd([2,3,5,7]),b=rnd(PR.filter(q=>q>a&&a*q<100)),N=a*b,nb=PR[PR.indexOf(b)+1];
+  return{title:t('رمز الصاروخ','Rocket code'),q:t(`رمز الإطلاق: عددان أوليان حاصل ضربهما ${N}. أيهما؟`,`Launch code: two primes that multiply to ${N}. Which pair?`),opts:shuf([[a,b,1],[1,N,0],[a,nb,0]]).map(([x,y,k])=>({l:`${x} × ${y}`,ok:!!k})),hint:t(`اقسم ${N} على 2 ثم 3 ثم 5 ثم 7. وتذكّر: 1 ليس أولياً.`,`Divide ${N} by 2, then 3, 5, 7. And remember: 1 is not prime.`)}},
+ gold(){const N=2*ri(6,20),gd=PR.filter(p=>p<=N/2&&isP(N-p)),p=rnd(gd),bad=[];for(let x=1;x<N/2;x++)if(!(isP(x)&&isP(N-x)))bad.push(x);
+  return{title:t('كوخ جولدباخ','Goldbach igloo'),q:t(`ابنِ الكوخ: اختر عددين أوليين مجموعهما ${N}.`,`Build the igloo: pick two primes that add up to ${N}.`),opts:shuf([p,...shuf(bad).slice(0,2)]).map(x=>({l:`${x} + ${N-x}`,ok:x===p})),hint:t('1 ليس أولياً، و 9 = 3 × 3 ليس أولياً.','1 is not prime, and 9 = 3 × 3 is not prime.')}}};
+
+// ---------- map ----------
+const MW=28,MH=20,T=44;let M=[],gateOpen=false,WD=WORLDS[0],WI=0,S;
+const tile=(x,y)=>(M[y]&&M[y][x])||'E';
+const solid=(x,y)=>{const c=tile(x,y);return c==='E'||c==='O'||c==='R'||(c==='X'&&!gateOpen)};
+const hs=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
+function flood(m,gate){const ok=(x,y)=>{const c=m[y]&&m[y][x];return c&&c!=='E'&&c!=='O'&&c!=='R'&&(gate||c!=='X')};const seen=new Set(['3,3']),q=[[3,3]];while(q.length){const[x,y]=q.pop();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b,k=X+','+Y;if(!seen.has(k)&&ok(X,Y)){seen.add(k);q.push([X,Y])}}}return seen}
+function gen(w){for(let tr=0;tr<200;tr++){const m=[];
+  for(let y=0;y<MH;y++){const r=[];for(let x=0;x<MW;x++){const d=Math.min(x,y,MW-1-x,MH-1-y);r.push(d<1||(d<2&&hs(x+tr*7,y)<.5)?'E':'F')}m.push(r)}
+  for(let i=0;i<24;i++){const cx=ri(2,MW-3),cy=ri(2,MH-3),n=ri(1,4);for(let k=0;k<n;k++){const x=cx+ri(-1,1),y=cy+ri(-1,1);if(m[y][x]==='F')m[y][x]='O'}}
+  if(w.river){const ry=ri(7,10);for(let x=1;x<MW-1;x++)if(m[ry][x]!=='E')m[ry][x]='R';m[ry][ri(3,9)]='B';m[ry][ri(13,19)]='B'}
+  if(w.paths){const py=ri(6,11),px=ri(8,16);for(let x=1;x<MW-1;x++)if(m[py][x]==='F')m[py][x]='S';for(let y=1;y<MH-1;y++)if(m[y][px]==='F')m[y][px]='S'}
+  if(w.ice)for(let i=0;i<8;i++){const cx=ri(3,MW-6),cy=ri(3,MH-5);for(let y=cy-1;y<=cy+1;y++)for(let x=cx-2;x<=cx+2;x++)if(m[y][x]==='F')m[y][x]='I'}
+  for(let y=2;y<=4;y++)for(let x=2;x<=4;x++)m[y][x]='F';
+  const gx=MW-8,gy=MH-8;for(let y=gy;y<MH;y++)for(let x=gx;x<MW;x++)m[y][x]=(x>=MW-2||y>=MH-2)?'E':'F';
+  for(let y=gy;y<MH-2;y++)m[y][gx]='X';for(let x=gx;x<MW-2;x++)m[gy][x]='X';
+  for(let y=MH-5;y<=MH-4;y++)for(let x=MW-5;x<=MW-4;x++)m[y][x]='P';
+  const open=flood(m,1),closed=flood(m,0);
+  if(!open.has((MW-5)+','+(MH-5))||closed.size<170)continue;
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if((m[y][x]==='F'||m[y][x]==='I')&&!open.has(x+','+y))m[y][x]='O';
+  if(w.sand)for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++)if(m[y][x]==='F'&&[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]].some(([a,b])=>m[y+b][x+a]==='E'))m[y][x]='S';
+  return{m,closed}}
+  throw new Error('map')}
+
+// ---------- save ----------
+const SK='primeWorldsSave';
+function save(){if(!S||!S.started||S.won||S.over)return;try{localStorage.setItem(SK,JSON.stringify({wi:WI,M:M.map(r=>r.join('')),gate:gateOpen,S}))}catch{}}
+function clearSave(){try{localStorage.removeItem(SK)}catch{}}
+function resume(){let d;try{d=JSON.parse(localStorage.getItem(SK))}catch{}if(!d||!WORLDS[d.wi]||!d.S||!Array.isArray(d.M))return false;
+  WI=d.wi;WD=WORLDS[WI];M=d.M.map(r=>r.split(''));gateOpen=!!d.gate;S=d.S;S.vx=S.vy=0;S.inv=1.5;setChips();
+  modal(`<h2>👋 ${t('أهلاً بعودتك!','Welcome back!')}</h2><p>${t(`أنت في ${WD.a}: ${S.gems}/${WD.need} ${WD.gn[0]}.`,`You're in ${WD.e}: ${S.gems}/${WD.need} ${WD.gn[1]}.`)}</p><button id="goB" class="go">${t('أكمل من حيث توقفت','Continue where I stopped')}</button> <button id="wmB">🗺️</button>`);$('goB').onclick=close;$('wmB').onclick=worldMap;return true}
+setInterval(save,1500);addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+
+// ---------- game state ----------
+let tipT=0;function tip(s){$('tip').innerHTML=s;$('tip').style.opacity=1;clearTimeout(tipT);tipT=setTimeout(()=>$('tip').style.opacity=0,4200)}
+const keys={};let paused=true,last=performance.now();
+function modal(h){paused=true;$('card').innerHTML=h;$('mod').hidden=false;const b=$('card').querySelector('button:not([disabled])');b&&b.focus()}
+function close(){$('mod').hidden=true;paused=false;last=performance.now()}
+const prog=()=>{try{return JSON.parse(localStorage.getItem('primeWorlds'))||{}}catch{return{}}};
+function setChips(){amb.length=0;$('wt').textContent=t(WD.a,WD.e);$('pz').hidden=!WD.puz;$('ox').hidden=!WD.ox;hud()}
+function start(i){$('tip').style.opacity=0;WI=i;WD=WORLDS[i];gateOpen=false;const gm=gen(WD);M=gm.m;
+  S={p:{x:3.5,y:3.5,f:1},vx:0,vy:0,hp:3,hits:0,gems:0,disc:0,zap:0,inv:0,ox:100,puz:!WD.puz,items:[],mon:[],won:false,over:false,walk:0};
+  const cells=shuf([...gm.closed].map(k=>k.split(',').map(Number)).filter(([x,y])=>Math.abs(x-3)+Math.abs(y-3)>4&&'FSI'.includes(M[y][x]))),used=new Set();
+  const put=o=>{let c;do c=cells.pop();while(c&&used.has(c+''));if(!c)return;used.add(c+'');o.x=c[0]+.5;o.y=c[1]+.5;S.items.push(o)};
+  if(WD.puz)put({k:'puz',cd:0});
+  for(let i=0;i<WD.need+6;i++)put({k:'gem',n:rnd(PR)});for(let i=0;i<8;i++)put({k:'gem',n:rnd(CO.filter(n=>n%2||n<30))});
+  WD.facts.forEach((f,i)=>put({k:'chest',i}));for(let i=0;i<3;i++)put({k:'heart'});if(WD.ox)for(let i=0;i<9;i++)put({k:'air'});
+  for(let i=0;i<WD.mon;i++){const c=cells.find(([x,y])=>!used.has([x,y]+'')&&Math.abs(x-3)+Math.abs(y-3)>8);if(!c)break;used.add(c+'');S.mon.push({x:c[0]+.5,y:c[1]+.5,n:rnd(CO.filter(n=>n>9)),vx:0,vy:0,tm:0,ph:Math.random()*6})}
+  setChips();
+  const P=prog();modal(`<h2>${WD.ic} ${t(WD.a,WD.e)}</h2><p>${t(...WD.intro)}</p><ul><li>💎 ${t(`اجمع ${WD.need} ${WD.gn[0]} أولية`,`Collect ${WD.need} prime ${WD.gn[1]}`)}</li>${WD.puz?`<li>🧩 ${t('حل اللغز المتوهج','Solve the glowing puzzle stone')}</li>`:''}<li>🌀 ${t('ادخل البوابة في الركن','Enter the portal in the corner')}</li>${WD.tip?`<li>${t(...WD.tip)}</li>`:''}</ul><p><b>${t('النجوم','Stars')}:</b> ★ ${t('الوصول','finish')} · ★ ${t('افتح الصناديق الثلاثة','open all 3 chests')} · ★ ${t('بدون خسارة قلب','lose no heart')}${P[WD.id]?`<br>${t('أفضل نتيجة','Best')}: ${'★'.repeat(P[WD.id])}`:''}</p><button id="goB" class="go">${t('انطلق!','Go!')}</button>`);$('goB').onclick=()=>{S.started=1;close();save()}}
+function hud(){$('hp').textContent='❤️'.repeat(Math.max(0,S.hp))+'🤍'.repeat(Math.max(0,3-S.hp));$('gm').textContent=`${{gem:'💎',coin:'🪙',pearl:'⚪',flower:'🌸',star:'⭐',crystal:'💠'}[WD.gem]} ${S.gems}/${WD.need}`;$('ds').textContent=`📜 ${S.disc}/3`;$('pz').textContent='🧩 '+(S.puz?'✓':'?');$('ox').textContent=`🫧 ${Math.round(S.ox)}%`}
+function checkGate(){if(!gateOpen&&S.gems>=WD.need&&S.puz){gateOpen=true;burst(MW-7,MH-7,'#ffd23f');tip(t('🔓 انفتحت البوابة! اذهب إلى الدوامة في الركن.','🔓 The gate is open! Head to the portal in the corner.'))}
+  else if(!gateOpen&&S.gems>=WD.need)tip(t('💎 اكتمل العدد! بقي حل اللغز 🧩','💎 Enough! Now solve the puzzle 🧩'))}
+function hurt(why){if(S.inv>0)return;S.hp--;S.hits++;S.inv=1.6;hud();tip(why);if(S.hp<=0){S.over=true;clearSave();modal(`<h2>${t('أوه! نفدت القلوب','Oh no! Out of hearts')}</h2><p>${t('لا بأس، العلماء يخطئون كثيراً قبل أن يكتشفوا. حاول مرة أخرى!','That\'s okay: scientists get it wrong many times before they discover. Try again!')}</p><button id="again" class="go">${t('العب من جديد','Play again')}</button> <button id="wmB">🗺️</button>`);$('again').onclick=()=>start(WI);$('wmB').onclick=worldMap}}
 function zapQuiz(m){const sp=fa(m.n)[0],opts=new Set([sp]);while(opts.size<3)opts.add(rnd(PR.filter(p=>p<20)));const list=[...opts].sort((a,b)=>a-b);
-  modal(`<h2>${t('وحش مركّب!','A composite monster!')}</h2><div class="big">${m.n}</div><p>${t('اهزمه: اختر <b>أصغر عدد أولي</b> يقسمه.','Defeat it: pick the <b>smallest prime</b> that divides it.')}</p><div class="opts">${list.map(p=>`<button data-z="${p}">${p}</button>`).join('')}</div>`);
+  modal(`<h2>${t('مركّب يقترب!','A composite is coming!')}</h2><div class="big">${m.n}</div><p>${t('اهزمه: اختر <b>أصغر عدد أولي</b> يقسمه.','Defeat it: pick the <b>smallest prime</b> that divides it.')}</p><div class="opts">${list.map(p=>`<button data-z="${p}">${p}</button>`).join('')}</div>`);
   $('card').querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const p=+b.dataset.z;close();
-    if(p===sp){S.mon.splice(S.mon.indexOf(m),1);S.zap++;burst(m.x,m.y,'#ffd23f');hud();tip(t(`⚡ صح! ${m.n} = ${fa(m.n).join(' × ')}. اختفى الوحش!`,`⚡ Right! ${m.n} = ${fa(m.n).join(' × ')}. The monster vanished!`))}
-    else{m.x+=Math.sign(m.x-S.p.x)*1.5;m.y+=Math.sign(m.y-S.p.y)*1.5;hurt(t(`${p} لا يقسم ${m.n}${m.n%p?'':' أو ليس الأصغر'}. أصغر قاسم أولي هو ${sp}.`,`${p} isn't the smallest prime factor of ${m.n}. It's ${sp}.`))}})}
-const parts=[];function burst(x,y,c){for(let i=0;i<18;i++)parts.push({x,y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,l:.8,c})}
-function touch(){for(const it of [...S.items]){if(Math.hypot(it.x-S.p.x,it.y-S.p.y)>.6)continue;S.items.splice(S.items.indexOf(it),1);
-    if(it.k==='gem'){if(isP(it.n)){S.gems++;burst(it.x,it.y,'#5ef0a6');tip(t(`💎 ${it.n} أولي! (${S.gems}/10)`,`💎 ${it.n} is prime! (${S.gems}/10)`));if(S.gems===10){gateOpen=true;tip(t('🔓 انفتحت البوابة! اذهب إلى السفينة في الزاوية.','🔓 The gate is open! Head to the ship in the corner.'))}}
+    if(p===sp){S.mon.splice(S.mon.indexOf(m),1);S.zap++;burst(m.x,m.y,'#ffd23f');hud();tip(t(`⚡ صح! ${m.n} = ${fa(m.n).join(' × ')}. اختفى!`,`⚡ Right! ${m.n} = ${fa(m.n).join(' × ')}. Gone!`))}
+    else{const ox=m.x,oy=m.y;m.x+=Math.sign(m.x-S.p.x)*1.5;m.y+=Math.sign(m.y-S.p.y)*1.5;if(!WD.fly&&solid(Math.floor(m.x),Math.floor(m.y))){m.x=ox;m.y=oy}S.inv=0;hurt(t(`${p} ليس أصغر قاسم أولي للعدد ${m.n}. الجواب ${sp}.`,`${p} isn't the smallest prime factor of ${m.n}. It's ${sp}.`))}})}
+function puzzle(it){const P=PUZ[WD.puz]();const sel=new Set();
+  modal(`<h2>🧩 ${P.title}</h2><p>${P.q}</p><div class="opts">${P.opts.map((o,i)=>`<button data-i="${i}">${o.l}</button>`).join('')}</div><p class="hint" id="hn"></p>${P.multi?`<button id="chk" class="go">${t('تحقق','Check')}</button> `:''}<button id="later">${t('لاحقاً','Later')}</button>`);
+  const win=()=>{close();S.puz=true;S.items.splice(S.items.indexOf(it),1);burst(it.x,it.y,'#5ef0a6');burst(it.x,it.y,'#ffd23f');hud();tip(t('🧩 أحسنت! حللت اللغز.','🧩 Well done! Puzzle solved.'));checkGate();save()};
+  const miss=()=>{$('hn').textContent='💡 '+P.hint;$('card').classList.remove('shake');void $('card').offsetWidth;$('card').classList.add('shake')};
+  $('card').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const o=P.opts[+b.dataset.i];if(P.multi){b.classList.toggle('on');sel.has(o)?sel.delete(o):sel.add(o)}else if(o.ok)win();else{b.classList.add('no');b.disabled=true;miss()}});
+  if(P.multi)$('chk').onclick=()=>{if(P.opts.every(o=>o.ok===sel.has(o)))win();else miss()};
+  $('later').onclick=()=>{it.cd=2;close()}}
+const parts=[],amb=[];function burst(x,y,c){for(let i=0;i<18;i++)parts.push({x,y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,l:.8,c})}
+function touch(){for(const it of [...S.items]){if(Math.hypot(it.x-S.p.x,it.y-S.p.y)>.6)continue;
+    if(it.k==='puz'){if(it.cd<=0)return puzzle(it);continue}
+    S.items.splice(S.items.indexOf(it),1);
+    if(it.k==='gem'){if(isP(it.n)){S.gems++;burst(it.x,it.y,'#5ef0a6');tip(t(`✨ ${it.n} أولي! (${S.gems}/${WD.need})`,`✨ ${it.n} is prime! (${S.gems}/${WD.need})`));checkGate()}
       else hurt(t(`💥 فخ! ${it.n} = ${fa(it.n).join(' × ')}، ليس أولياً.`,`💥 A trap! ${it.n} = ${fa(it.n).join(' × ')}, not prime.`))}
-    else if(it.k==='chest'){S.disc++;const f=FACTS[it.i];modal(`<h2>📜 ${t('اكتشاف!','Discovery!')}</h2><p style="font-size:20px">${t(f[0],f[1])}</p><button id="ok" style="background:var(--sun)">${t('رائع!','Cool!')}</button>`);$('ok').onclick=close}
-    else if(it.k==='apple'){S.hp=Math.min(3,S.hp+1);tip(t('🍎 تفاحة! استعدت قلباً.','🍎 An apple! You got a heart back.'))}hud()}
-  if(tile(Math.floor(S.p.x),Math.floor(S.p.y))==='D'&&!S.won){S.won=true;win()}}
-function win(){paused=true;let BD={};try{BD=JSON.parse(localStorage.getItem('kidbadges'))||{};BD.island=1;localStorage.setItem('kidbadges',JSON.stringify(BD))}catch{}
-  for(let i=0;i<6;i++)setTimeout(()=>burst(S.p.x+(Math.random()-.5)*3,S.p.y+(Math.random()-.5)*3,['#ffd23f','#ff5d73','#5ef0a6','#7fd4ff'][i%4]),i*150);
-  modal(`<h2>🚀 ${t('بريمو عاد إلى بيته!','Primo is going home!')}</h2><p>${t(`جمعت 10 جواهر أولية، واكتشفت ${S.disc} من 5 أسرار، وهزمت ${S.zap} وحوش. ربحت وسام «مستكشف الجزيرة» 🗺️`,`You collected 10 prime gems, found ${S.disc} of 5 secrets and zapped ${S.zap} monsters. You earned the "Island explorer" badge 🗺️`)}</p><button id="again" style="background:var(--sun)">${t('جزيرة جديدة','New island')}</button>`);$('again').onclick=()=>{close();newGame()}}
+    else if(it.k==='chest'){S.disc++;const f=WD.facts[it.i];modal(`<h2>📜 ${t('اكتشاف!','Discovery!')}</h2><p style="font-size:20px">${t(...f)}</p><button id="ok" class="go">${t('رائع!','Cool!')}</button>`);$('ok').onclick=close}
+    else if(it.k==='heart'){S.hp=Math.min(3,S.hp+1);tip(t('💗 استعدت قلباً.','💗 You got a heart back.'))}
+    else if(it.k==='air'){S.ox=Math.min(100,S.ox+45);burst(it.x,it.y,'#bdf3ff')}hud();save()}
+  if(tile(Math.floor(S.p.x),Math.floor(S.p.y))==='P'&&gateOpen&&!S.won){S.won=true;win()}}
+function win(){paused=true;clearSave();const st=1+(S.disc===3?1:0)+(S.hits===0?1:0),P=prog();P[WD.id]=Math.max(P[WD.id]||0,st);
+  let BD={};try{localStorage.setItem('primeWorlds',JSON.stringify(P));BD=JSON.parse(localStorage.getItem('kidbadges'))||{};BD.island=1;if(WORLDS.every(w=>P[w.id]))BD.worlds=1;localStorage.setItem('kidbadges',JSON.stringify(BD))}catch{}
+  for(let i=0;i<8;i++)setTimeout(()=>burst(S.p.x+(Math.random()-.5)*3,S.p.y+(Math.random()-.5)*3,['#ffd23f','#ff5d73','#5ef0a6','#7fd4ff'][i%4]),i*120);
+  const nx=WORLDS[WI+1],all=WORLDS.every(w=>P[w.id]);
+  modal(`<h2>🌀 ${t('وصلت!','You made it!')}</h2><div class="big" style="color:#f59e0b">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><p>${t(`${WD.gn[0]}: ${S.gems} · أسرار: ${S.disc}/3 · وحوش: ${S.zap} · قلوب مفقودة: ${S.hits}`,`${WD.gn[1]}: ${S.gems} · secrets: ${S.disc}/3 · zapped: ${S.zap} · hearts lost: ${S.hits}`)}</p>${st<3?`<p>${t('العب مرة أخرى لتجمع كل النجوم!','Play again to collect every star!')}</p>`:''}${all?`<p>🌍 ${t('زرت كل العوالم! ربحت وسام «مستكشف العوالم».','You visited every world! You earned the "World explorer" badge.')}</p>`:''}${nx?`<button id="nxB" class="go">${t('العالم التالي','Next world')} ${nx.ic}</button> `:''}<button id="wmB">🗺️ ${t('الخريطة','Map')}</button>`);
+  if(nx)$('nxB').onclick=()=>start(WI+1);$('wmB').onclick=worldMap}
+function worldMap(){const P=prog();
+  modal(`<h2>🗺️ ${t('عوالم الأعداد الأولية','Prime Worlds')}</h2><p>${t('كل عالم له تحدٍّ ولغز. افتح العالم التالي بالوصول إلى البوابة. اللعبة تحفظ مكانك تلقائياً.','Each world has its own challenge and puzzle. Reach the portal to unlock the next one. The game saves your spot automatically.')}</p><div class="wm">${WORLDS.map((w,i)=>{const st=P[w.id]||0,lk=i>0&&!P[WORLDS[i-1].id];return`<button class="wc" data-w="${i}"${lk?' disabled':''}><span class="wi">${lk?'🔒':w.ic}</span><b>${t(w.a,w.e)}</b><span class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></button>`}).join('')}</div>${S&&!S.won&&!S.over?`<button id="bk" class="go">${t('رجوع للعبة','Back to game')} ${WD.ic}</button>`:''}`);
+  $('card').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>start(+b.dataset.w));const bk=$('bk');if(bk)bk.onclick=close}
 
-// loop
-const cv=$('c'),g=cv.getContext('2d');let W=0,H=0,last=performance.now();
+// ---------- loop ----------
+const cv=$('c'),g=cv.getContext('2d');let W=0,H=0;
 function size(){const d=devicePixelRatio||1,r=$('stage').getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
 new ResizeObserver(size).observe($('stage'));
-function step(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(S&&!paused&&!S.over){
-    let dx=(keys.r?1:0)-(keys.l?1:0),dy=(keys.d?1:0)-(keys.u?1:0);if(dx&&dy){dx*=.7071;dy*=.7071}const sp=4.2*dt;
-    if(dx){const nx=S.p.x+dx*sp,ex=nx+Math.sign(dx)*.32;if(!solid(Math.floor(ex),Math.floor(S.p.y-.25))&&!solid(Math.floor(ex),Math.floor(S.p.y+.25)))S.p.x=nx;S.p.f=dx>0?1:-1}
-    if(dy){const ny=S.p.y+dy*sp,ey=ny+Math.sign(dy)*.32;if(!solid(Math.floor(S.p.x-.25),Math.floor(ey))&&!solid(Math.floor(S.p.x+.25),Math.floor(ey)))S.p.y=ny}
-    S.inv=Math.max(0,S.inv-dt);touch();
-    for(const m of S.mon){const d=Math.hypot(S.p.x-m.x,S.p.y-m.y);m.tm-=dt;
-      if(d<4.5){const s=1.6;m.vx=(S.p.x-m.x)/d*s;m.vy=(S.p.y-m.y)/d*s}else if(m.tm<=0){const a=Math.random()*6.28;m.vx=Math.cos(a)*.9;m.vy=Math.sin(a)*.9;m.tm=1+Math.random()*2}
-      const nx=m.x+m.vx*dt,ny=m.y+m.vy*dt;if(!solid(Math.floor(nx),Math.floor(m.y)))m.x=nx;else m.tm=0;if(!solid(Math.floor(m.x),Math.floor(ny)))m.y=ny;else m.tm=0;
-      if(d<.7&&S.inv<=0&&!paused){zapQuiz(m);break}}}
+function step(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(S&&!paused&&!S.over&&!S.won){
+    let ix=(keys.r?1:0)-(keys.l?1:0),iy=(keys.d?1:0)-(keys.u?1:0);if(ix&&iy){ix*=.7071;iy*=.7071}
+    const onIce=WD.ice&&tile(Math.floor(S.p.x),Math.floor(S.p.y))==='I',k=WD.glide||(onIce?1.1:WD.drag||18),sp=WD.spd||4.2;
+    S.vx+=(ix*sp-S.vx)*Math.min(1,k*dt);S.vy+=(iy*sp-S.vy)*Math.min(1,k*dt);if(ix)S.p.f=ix>0?1:-1;
+    const P=S.p;if(S.vx){const nx=P.x+S.vx*dt,ex=nx+Math.sign(S.vx)*.32;if(!solid(Math.floor(ex),Math.floor(P.y-.25))&&!solid(Math.floor(ex),Math.floor(P.y+.25)))P.x=nx;else S.vx=0}
+    if(S.vy){const ny=P.y+S.vy*dt,ey=ny+Math.sign(S.vy)*.32;if(!solid(Math.floor(P.x-.25),Math.floor(ey))&&!solid(Math.floor(P.x+.25),Math.floor(ey)))P.y=ny;else S.vy=0}
+    S.walk+=Math.hypot(S.vx,S.vy)*dt;S.inv=Math.max(0,S.inv-dt);for(const it of S.items)if(it.cd>0&&Math.hypot(it.x-P.x,it.y-P.y)>.9)it.cd-=dt;
+    if(WD.ox){const o=Math.floor(S.ox);S.ox-=4*dt;if(S.ox<=0){S.ox=60;S.inv=0;hurt(t('🫧 نفد الأكسجين! التقط الفقاعات.','🫧 Out of oxygen! Grab the bubbles.'))}if(Math.floor(S.ox)!==o)hud()}
+    touch();
+    for(const m of S.mon){if(paused)break;const d=Math.hypot(P.x-m.x,P.y-m.y);m.tm-=dt;
+      if(d<4.5){m.vx=(P.x-m.x)/d*WD.ms;m.vy=(P.y-m.y)/d*WD.ms}else if(m.tm<=0){const a=Math.random()*6.28;m.vx=Math.cos(a)*.9;m.vy=Math.sin(a)*.9;m.tm=1+Math.random()*2}
+      let zx=0,zy=0;if(WD.zig){const s=Math.sin(now/180+m.ph)*1.6;zx=-m.vy*s*.5;zy=m.vx*s*.5}
+      const nx=m.x+(m.vx+zx)*dt,ny=m.y+(m.vy+zy)*dt,blk=(x,y)=>WD.fly?(x<1.3||y<1.3||x>MW-1.3||y>MH-1.3):solid(Math.floor(x),Math.floor(y));
+      if(!blk(nx,m.y))m.x=nx;else m.tm=0;if(!blk(m.x,ny))m.y=ny;else m.tm=0;
+      if(d<.7&&S.inv<=0){zapQuiz(m);break}}}
   for(const q of parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt}for(let i=parts.length-1;i>=0;i--)if(parts[i].l<=0)parts.splice(i,1);
-  draw(now/1000);requestAnimationFrame(step)}
-const COL={W:'#2b8fd6',S:'#f3dc9a',G:'#7ccf6b',F:'#7ccf6b',T:'#7ccf6b',A:'#7ccf6b',R:'#3aa6ff',B:'#b07a43',X:'#7ccf6b',D:'#c9935a'};
-function draw(tm){if(!S||!W)return;const cx=Math.max(W/2,Math.min(MW*T-W/2,S.p.x*T)),cy=Math.max(H/2,Math.min(MH*T-H/2,S.p.y*T)),ox=W/2-cx,oy=H/2-cy;
-  g.fillStyle='#2b8fd6';g.fillRect(0,0,W,H);
-  const x0=Math.max(0,Math.floor(-ox/T)),y0=Math.max(0,Math.floor(-oy/T)),x1=Math.min(MW,Math.ceil((W-ox)/T)),y1=Math.min(MH,Math.ceil((H-oy)/T));
-  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const c=tile(x,y),X=ox+x*T,Y=oy+y*T;g.fillStyle=COL[c];g.fillRect(X,Y,T+1,T+1);
-    if(c==='W'||c==='R'){g.strokeStyle='#ffffff55';g.lineWidth=2;g.beginPath();const w=Math.sin(tm*2+x+y)*3;g.moveTo(X+6,Y+18+w);g.quadraticCurveTo(X+22,Y+12+w,X+38,Y+18+w);g.stroke()}
-    if(c==='G'&&(x*7+y*3)%5===0){g.fillStyle='#69bd5a';g.fillRect(X+10,Y+28,3,7);g.fillRect(X+16,Y+24,3,11)}
-    if(c==='F'){for(const[a,b,k]of[[12,14,'#ff5d73'],[30,24,'#ffd23f'],[18,32,'#fff']]){g.fillStyle=k;g.beginPath();g.arc(X+a,Y+b,4,0,7);g.fill()}}
-    if(c==='T'||c==='A'){g.fillStyle='#0002';g.beginPath();g.ellipse(X+22,Y+36,16,6,0,0,7);g.fill();g.fillStyle='#8b5a2b';g.fillRect(X+18,Y+22,8,14);g.fillStyle='#2f9e57';g.beginPath();g.arc(X+22,Y+18,16,0,7);g.fill();g.fillStyle='#3fb86a';g.beginPath();g.arc(X+17,Y+13,8,0,7);g.fill();
-      if(c==='A'){g.fillStyle='#ff4d4d';for(const[a,b]of[[14,20],[28,14],[26,26]]){g.beginPath();g.arc(X+a,Y+b,3.5,0,7);g.fill()}}}
-    if(c==='B'){g.fillStyle='#8a5a2e';for(let i=4;i<T;i+=10)g.fillRect(X+i,Y,4,T)}
-    if(c==='X'&&!gateOpen){g.fillStyle='#8b5a2b';for(let i=4;i<T;i+=12)g.fillRect(X+i,Y+6,6,32);g.fillRect(X,Y+14,T,5);g.fillRect(X,Y+28,T,5)}
-    if(c==='D'){g.strokeStyle='#a57441';for(let i=0;i<T;i+=11){g.beginPath();g.moveTo(X,Y+i);g.lineTo(X+T,Y+i);g.stroke()}}}
-  // ship
-  const sx=ox+22.6*T,sy=oy+14*T;g.fillStyle='#fff';g.beginPath();g.moveTo(sx,sy-38);g.lineTo(sx+18,sy+4);g.lineTo(sx-18,sy+4);g.closePath();g.fill();g.fillStyle='#ff5d73';g.beginPath();g.arc(sx,sy-10,7,0,7);g.fill();g.fillStyle='#ffd23f';g.beginPath();g.moveTo(sx-10,sy+4);g.lineTo(sx,sy+18+Math.sin(tm*12)*4);g.lineTo(sx+10,sy+4);g.fill();
-  g.textAlign='center';g.textBaseline='middle';
-  for(const it of S.items){const X=ox+it.x*T,Y=oy+it.y*T+Math.sin(tm*3+it.x)*2;if(X<-30||Y<-30||X>W+30||Y>H+30)continue;
-    if(it.k==='gem'){g.fillStyle='#0002';g.beginPath();g.ellipse(X,Y+14,11,4,0,0,7);g.fill();g.fillStyle='#8a5cff';g.beginPath();g.moveTo(X,Y-16);g.lineTo(X+15,Y-3);g.lineTo(X,Y+12);g.lineTo(X-15,Y-3);g.closePath();g.fill();g.fillStyle='#b9a2ff';g.beginPath();g.moveTo(X,Y-16);g.lineTo(X+6,Y-3);g.lineTo(X-6,Y-3);g.closePath();g.fill();
-      g.fillStyle='#fff';g.font='800 13px Arial';g.fillText(it.n,X,Y-1)}
-    else if(it.k==='chest'){g.fillStyle='#8b5a2b';g.fillRect(X-14,Y-8,28,20);g.fillStyle='#c98a3c';g.fillRect(X-14,Y-14,28,9);g.fillStyle='#ffd23f';g.fillRect(X-3,Y-6,6,7)}
-    else{g.fillStyle='#ff4d4d';g.beginPath();g.arc(X,Y,8,0,7);g.fill();g.fillStyle='#2f9e57';g.fillRect(X-1,Y-13,3,6)}}
-  for(const m of S.mon){const X=ox+m.x*T,Y=oy+m.y*T,b=Math.sin(tm*6+m.x)*2;g.fillStyle='#0003';g.beginPath();g.ellipse(X,Y+16,14,5,0,0,7);g.fill();
-    g.fillStyle='#5b3fa8';g.beginPath();g.moveTo(X-16,Y+12);g.quadraticCurveTo(X-18,Y-18+b,X,Y-18+b);g.quadraticCurveTo(X+18,Y-18+b,X+16,Y+12);g.closePath();g.fill();
-    g.fillStyle='#fff';g.beginPath();g.arc(X-6,Y-6,5,0,7);g.arc(X+6,Y-6,5,0,7);g.fill();g.fillStyle='#1d2a44';g.beginPath();g.arc(X-6+Math.sign(S.p.x-m.x)*2,Y-6,2.4,0,7);g.arc(X+6+Math.sign(S.p.x-m.x)*2,Y-6,2.4,0,7);g.fill();
-    g.fillStyle='#ffd23f';g.font='800 12px Arial';g.fillText(m.n,X,Y+6)}
-  const P=S.p,X=ox+P.x*T,Y=oy+P.y*T;if(!(S.inv>0&&Math.floor(tm*10)%2)){g.fillStyle='#0003';g.beginPath();g.ellipse(X,Y+17,13,5,0,0,7);g.fill();
-    g.fillStyle='#fff';g.strokeStyle='#1d2a44';g.lineWidth=3;g.beginPath();g.roundRect(X-14,Y-16,28,22,8);g.fill();g.stroke();g.fillStyle='#1d2a44';g.beginPath();g.roundRect(X-10,Y-12,20,12,4);g.fill();
-    g.fillStyle='#5ef0a6';g.beginPath();g.arc(X-4+P.f,Y-6,2.6,0,7);g.arc(X+4+P.f,Y-6,2.6,0,7);g.fill();g.fillStyle='#ff5d73';g.beginPath();g.roundRect(X-11,Y+6,22,10,4);g.fill();g.stroke();
-    g.strokeStyle='#1d2a44';g.beginPath();g.moveTo(X,Y-16);g.lineTo(X,Y-23);g.stroke();g.fillStyle='#ffd23f';g.beginPath();g.arc(X,Y-25,3.5,0,7);g.fill()}
-  for(const q of parts){g.globalAlpha=Math.max(0,q.l);g.fillStyle=q.c;g.beginPath();g.arc(ox+q.x*T,oy+q.y*T,4,0,7);g.fill()}g.globalAlpha=1}
+  draw(now/1000,dt);requestAnimationFrame(step)}
 
-// controls
+// ---------- drawing ----------
+const C=(c,f)=>{g.fillStyle=c;g.beginPath();f();g.fill()},circ=(x,y,r,c)=>C(c,()=>g.arc(x,y,r,0,7)),ell=(x,y,a,b,c)=>C(c,()=>g.ellipse(x,y,a,b,0,0,7)),shadow=(x,y,a)=>ell(x,y,a,a*.35,'#0000002a');
+const EDGE={water:'#2b8fd6',deep:'#0b3b6b',void:'#07051a',ice:'#2f74ad'};
+function waves(X,Y,x,y,tm,c){g.strokeStyle=c;g.lineWidth=2;g.beginPath();const w=Math.sin(tm*2+x+y)*3;g.moveTo(X+6,Y+18+w);g.quadraticCurveTo(X+22,Y+12+w,X+38,Y+18+w);g.stroke()}
+function obstacle(X,Y,x,y,tm){const h=hs(x,y),cx=X+22;
+  if(WD.obs==='tree'){shadow(cx,Y+38,16);g.fillStyle='#8b5a2b';g.fillRect(cx-4,Y+22,8,15);circ(cx,Y+17,16+h*3,'#2f9e57');circ(cx-5,Y+12,8,'#43bb6e');if(h<.25)for(const[a,b]of[[-8,18],[6,12],[4,24]])circ(cx+a,Y+b,3.2,'#ff4d4d')}
+  else if(WD.obs==='house'){const roof=['#e4572e','#3e7cb1','#8a5cff','#2a9d8f'][Math.floor(h*4)];shadow(cx,Y+40,20);g.fillStyle='#ffe8c2';g.fillRect(X+6,Y+18,32,22);g.fillStyle='#c9a77a';g.fillRect(X+6,Y+36,32,4);
+    C(roof,()=>{g.moveTo(X+2,Y+20);g.lineTo(cx,Y+2);g.lineTo(X+42,Y+20)});g.fillStyle='#7a4a24';g.fillRect(cx-4,Y+27,8,13);g.fillStyle='#ffd23f';g.fillRect(X+10,Y+23,7,6);g.fillRect(X+27,Y+23,7,6);
+    if(h<.5){g.fillStyle='#6b4a3a';g.fillRect(X+30,Y+4,5,10);for(let i=0;i<3;i++){const p=(tm*.6+i/3+h)%1;g.globalAlpha=.5*(1-p);circ(X+32+Math.sin(p*6)*3,Y+2-p*22,3+p*5,'#fff');g.globalAlpha=1}}}
+  else if(WD.obs==='coral'){shadow(cx,Y+38,14);g.strokeStyle='#2e8b57';g.lineWidth=3;for(const o of[-12,12]){g.beginPath();g.moveTo(cx+o,Y+40);g.quadraticCurveTo(cx+o+Math.sin(tm*2+x)*6,Y+22,cx+o+Math.sin(tm*2+x+1)*4,Y+6);g.stroke()}
+    const col=['#ff6f91','#ff9f43','#c56cf0'][Math.floor(h*3)];g.strokeStyle=col;g.lineWidth=6;g.lineCap='round';for(const[a,b,c,d]of[[0,40,0,16],[0,28,-9,14],[0,24,9,10],[-9,14,-12,6],[9,10,13,4]]){g.beginPath();g.moveTo(cx+a,Y+b);g.lineTo(cx+c,Y+d);g.stroke()}g.lineCap='butt'}
+  else if(WD.obs==='mushroom'){shadow(cx,Y+39,15);g.fillStyle='#f5ecd7';g.fillRect(cx-5,Y+18,10,20);C(h<.5?'#e63946':'#ff9f1c',()=>g.ellipse(cx,Y+18,19,13,0,Math.PI,0));for(const[a,b]of[[-9,11],[4,8],[11,14],[-2,15]])circ(cx+a,Y+b,2.6,'#fff')}
+  else if(WD.obs==='rock'){circ(cx,Y+22,17+h*3,'#6c6a80');circ(cx-4,Y+18,15,'#8a87a3');for(const[a,b,r]of[[-6,16,4],[6,26,3],[7,12,2.5]])circ(cx+a,Y+b,r,'#5c5a70')}
+  else{shadow(cx,Y+40,14);g.fillStyle='#6b4a2b';g.fillRect(cx-3,Y+32,6,8);for(const[w,yy]of[[17,34],[13,24],[9,14]]){C('#1f6f50',()=>{g.moveTo(cx-w,Y+yy);g.lineTo(cx,Y+yy-14);g.lineTo(cx+w,Y+yy)});C('#fff',()=>{g.moveTo(cx-w*.45,Y+yy-8);g.lineTo(cx,Y+yy-14);g.lineTo(cx+w*.45,Y+yy-8)})}}}
+function gemDraw(it,X,Y){const n=it.n,ty=WD.gem;shadow(X,Y+15,10);let ink='#fff';
+  if(ty==='gem'){C('#8a5cff',()=>{g.moveTo(X,Y-16);g.lineTo(X+15,Y-3);g.lineTo(X,Y+12);g.lineTo(X-15,Y-3)});C('#b9a2ff',()=>{g.moveTo(X,Y-16);g.lineTo(X+6,Y-3);g.lineTo(X-6,Y-3)})}
+  else if(ty==='coin'){circ(X,Y,14,'#d99a00');circ(X,Y-1,12,'#ffcf33');ink='#7a4a00'}
+  else if(ty==='pearl'){C('#f4a7b9',()=>g.ellipse(X,Y+6,16,8,0,0,Math.PI));circ(X,Y-2,12,'#f5f5ff');circ(X-4,Y-6,4,'#fff');ink='#1d2a44'}
+  else if(ty==='flower'){for(let i=0;i<5;i++){const a=i*1.2566;circ(X+Math.cos(a)*9,Y+Math.sin(a)*9,7,'#ff8fab')}circ(X,Y,9,'#ffd23f');ink='#7a2e00'}
+  else if(ty==='star'){g.save();g.shadowColor='#ffe066';g.shadowBlur=12;C('#ffd23f',()=>{for(let i=0;i<10;i++){const r=i%2?7:16,a=-Math.PI/2+i*Math.PI/5;g.lineTo(X+Math.cos(a)*r,Y+Math.sin(a)*r)}});g.restore();ink='#7a4a00'}
+  else{C('#7fd4ff',()=>{for(let i=0;i<6;i++){const a=i*Math.PI/3+Math.PI/6;g.lineTo(X+Math.cos(a)*15,Y+Math.sin(a)*15)}});circ(X-4,Y-5,4,'#e8fbff');ink='#0b3a5c'}
+  g.fillStyle=ink;g.font='800 12px Arial';g.fillText(n,X,Y+(ty==='gem'?-2:1))}
+function monster(m,X,Y,tm){const b=Math.sin(tm*6+m.ph)*2,lk=Math.sign(S.p.x-m.x)*2;shadow(X,Y+17,14);let ink='#ffd23f';
+  const eyes=(ex,ey)=>{circ(ex-6,ey,4.5,'#fff');circ(ex+6,ey,4.5,'#fff');circ(ex-6+lk,ey,2.2,'#1d2a44');circ(ex+6+lk,ey,2.2,'#1d2a44')};
+  if(WD.en==='blob'){C('#5b3fa8',()=>{g.moveTo(X-16,Y+12);g.quadraticCurveTo(X-18,Y-18+b,X,Y-18+b);g.quadraticCurveTo(X+18,Y-18+b,X+16,Y+12)});eyes(X,Y-6)}
+  else if(WD.en==='crow'){const f=Math.sin(tm*14+m.ph)*10;C('#2b2b3a',()=>{g.moveTo(X-4,Y);g.lineTo(X-20,Y-6-f);g.lineTo(X-6,Y+6)});C('#2b2b3a',()=>{g.moveTo(X+4,Y);g.lineTo(X+20,Y-6-f);g.lineTo(X+6,Y+6)});ell(X,Y+2+b,11,13,'#3a3a4f');C('#ff9f1c',()=>{g.moveTo(X-3,Y-6+b);g.lineTo(X+3,Y-6+b);g.lineTo(X,Y-1+b)});eyes(X,Y-10+b)}
+  else if(WD.en==='puffer'){C('#e0a800',()=>{g.moveTo(X-14,Y);g.lineTo(X-24,Y-8+b);g.lineTo(X-24,Y+8+b)});g.strokeStyle='#c98a00';g.lineWidth=2;for(let i=0;i<12;i++){const a=i*.5236;g.beginPath();g.moveTo(X+Math.cos(a)*14,Y+Math.sin(a)*14);g.lineTo(X+Math.cos(a)*19,Y+Math.sin(a)*19);g.stroke()}circ(X,Y,15,'#ffcc33');eyes(X+3,Y-5);ink='#7a2e00'}
+  else if(WD.en==='beetle'){g.strokeStyle='#1d2a44';g.lineWidth=2;for(const s of[-1,1])for(const yy of[-6,1,8]){g.beginPath();g.moveTo(X+s*10,Y+yy);g.lineTo(X+s*18,Y+yy+Math.sin(tm*20+yy)*3);g.stroke()}ell(X,Y,12,15,'#1f7a4d');g.fillStyle='#0f4a2e';g.fillRect(X-.8,Y-13,1.6,26);circ(X,Y-15,6,'#123');eyes(X,Y-16)}
+  else if(WD.en==='ufo'){ell(X,Y-6+b,9,9,'#7fffd4');ell(X,Y+2+b,20,7,'#9aa3b8');for(let i=0;i<4;i++)circ(X-12+i*8,Y+3+b,2,(Math.floor(tm*4)+i)%2?'#ff5d73':'#ffd23f');eyes(X,Y-7+b);ink='#1d2a44'}
+  else{circ(X,Y+6,13,'#fff');circ(X,Y-10+b*.5,9,'#fff');g.fillStyle='#1d2a44';g.fillRect(X-9,Y-20+b*.5,18,3);g.fillRect(X-6,Y-30+b*.5,12,10);C('#ff7a00',()=>{g.moveTo(X,Y-9);g.lineTo(X+8,Y-7);g.lineTo(X,Y-5)});circ(X-3,Y-12,1.8,'#1d2a44');circ(X+3,Y-12,1.8,'#1d2a44');ink='#1d2a44'}
+  g.fillStyle=ink;g.font='800 12px Arial';g.fillText(m.n,X,Y+(WD.en==='snowman'?7:WD.en==='crow'?6:5))}
+function robot(X,Y,tm){const P=S.p,mv=Math.hypot(S.vx,S.vy)>.3,bob=mv?Math.sin(S.walk*9)*1.5:Math.sin(tm*3)*.8;Y+=bob;shadow(X,Y+17-bob,13);
+  if(WD.glide&&mv)C('#ffb347',()=>{g.moveTo(X-6,Y+16);g.lineTo(X,Y+28+Math.sin(tm*40)*4);g.lineTo(X+6,Y+16)});
+  if(!WD.glide&&mv){g.fillStyle='#1d2a44';const s=Math.sin(S.walk*9)*3;g.fillRect(X-8,Y+14+s,5,5);g.fillRect(X+3,Y+14-s,5,5)}
+  g.fillStyle='#fff';g.strokeStyle='#1d2a44';g.lineWidth=3;g.beginPath();g.roundRect(X-14,Y-16,28,22,8);g.fill();g.stroke();g.fillStyle='#1d2a44';g.beginPath();g.roundRect(X-10,Y-12,20,12,4);g.fill();
+  circ(X-4+P.f,Y-6,2.6,'#5ef0a6');circ(X+4+P.f,Y-6,2.6,'#5ef0a6');g.fillStyle='#ff5d73';g.beginPath();g.roundRect(X-11,Y+6,22,10,4);g.fill();g.stroke();
+  if(WD.ice){g.fillStyle='#e63946';g.fillRect(X-12,Y+4,24,4);g.fillRect(X+6,Y+4,4,10)}
+  g.beginPath();g.moveTo(X,Y-16);g.lineTo(X,Y-23);g.stroke();circ(X,Y-25,3.5,'#ffd23f');
+  if(WD.ox){g.strokeStyle='#ffffffaa';g.lineWidth=2;g.beginPath();g.arc(X,Y-4,22,0,7);g.stroke();circ(X-9,Y-14,3,'#ffffff88')}}
+function draw(tm,dt){if(!S||!W)return;const cx=Math.max(W/2,Math.min(MW*T-W/2,S.p.x*T)),cy=Math.max(H/2,Math.min(MH*T-H/2,S.p.y*T)),ox=W/2-cx,oy=H/2-cy;
+  g.fillStyle=EDGE[WD.edge];g.fillRect(0,0,W,H);
+  const x0=Math.max(0,Math.floor(-ox/T)),y0=Math.max(0,Math.floor(-oy/T)),x1=Math.min(MW,Math.ceil((W-ox)/T)),y1=Math.min(MH,Math.ceil((H-oy)/T));
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const c=tile(x,y),X=ox+x*T,Y=oy+y*T,h=hs(x,y);
+    if(c==='E'){if(WD.edge==='void'){if(h<.3)circ(X+h*40,Y+((h*97)%1)*40,h<.08?2:1,'#fff')}else if(WD.edge==='ice'){waves(X,Y,x,y,tm,'#ffffff44');if(h<.12){g.fillStyle='#e8f6ff';g.beginPath();g.roundRect(X+8,Y+10,22+h*60,12,5);g.fill()}}else waves(X,Y,x,y,tm,WD.edge==='deep'?'#ffffff22':'#ffffff55');continue}
+    if(c==='R'){g.fillStyle='#3aa6ff';g.fillRect(X,Y,T+1,T+1);waves(X,Y,x,y,tm,'#ffffff66');continue}
+    g.fillStyle=c==='S'?WD.alt:c==='I'?(h<.5?'#bfe6f7':'#b4dff3'):WD.fl[h<.5?0:1];g.fillRect(X,Y,T+1,T+1);
+    if(c==='I'){g.strokeStyle='#ffffffaa';g.lineWidth=2;g.beginPath();g.moveTo(X+8,Y+30);g.lineTo(X+20,Y+18);g.stroke()}
+    if(c==='S'&&WD.paths){g.strokeStyle='#c4b08c';g.lineWidth=1;g.strokeRect(X+2,Y+2,19,19);g.strokeRect(X+23,Y+23,19,19)}
+    if(c==='F'){if(WD.id==='space'){if(h<.25)circ(X+h*160,Y+((h*53)%1)*44,1,'#fff8')}else if(WD.id==='sea'){if(h<.15)ell(X+20,Y+30,6,3,'#c9b47a')}else if(WD.id==='north'){if(h<.12)circ(X+14,Y+30,3,'#d5e6f0')}else{if(h<.2){g.fillStyle='#0000001a';g.fillRect(X+10,Y+28,3,7);g.fillRect(X+16,Y+24,3,11)}else if(h>.9)for(const[a,b,k]of[[12,14,'#ff5d73'],[30,24,'#ffd23f'],[18,32,'#fff']])circ(X+a,Y+b,3.5,k);if(WD.id==='bugs'&&h>.5&&h<.62){g.strokeStyle='#3f9a35';g.lineWidth=2;g.beginPath();g.moveTo(X+20,Y+42);g.quadraticCurveTo(X+18+Math.sin(tm+x)*4,Y+20,X+24,Y+6);g.stroke()}}}
+    if(c==='O')obstacle(X,Y,x,y,tm);
+    if(c==='B'){g.fillStyle='#b07a43';g.fillRect(X,Y,T+1,T+1);g.fillStyle='#8a5a2e';for(let i=4;i<T;i+=10)g.fillRect(X+i,Y,4,T)}
+    if(c==='X'&&!gateOpen){if(WD.id==='space'){g.strokeStyle=`rgba(255,80,120,${.6+.4*Math.sin(tm*8)})`;g.lineWidth=3;for(let i=6;i<T;i+=12){g.beginPath();g.moveTo(X+i,Y);g.lineTo(X+i,Y+T);g.stroke()}}
+      else if(WD.ice){g.fillStyle='#cdefff';g.fillRect(X+3,Y+3,T-6,T-6);g.strokeStyle='#8fd0ef';g.strokeRect(X+3,Y+3,T-6,T-6)}
+      else{g.fillStyle=WD.id==='sea'?'#3a7d44':'#8b5a2b';for(let i=4;i<T;i+=12)g.fillRect(X+i,Y+6,6,32);g.fillRect(X,Y+14,T,5);g.fillRect(X,Y+28,T,5)}}}
+  const px=ox+(MW-4)*T,py=oy+(MH-4)*T;g.save();g.translate(px,py);g.globalAlpha=gateOpen?1:.45;for(let i=0;i<3;i++){g.rotate(tm*(1+i*.4));g.strokeStyle=['#8a5cff','#5ef0a6','#ffd23f'][i];g.lineWidth=5;g.beginPath();g.arc(0,0,30-i*8,0,4.2);g.stroke()}g.restore();
+  g.textAlign='center';g.textBaseline='middle';
+  for(const it of S.items){const X=ox+it.x*T,Y=oy+it.y*T+Math.sin(tm*3+it.x)*2;if(X<-40||Y<-40||X>W+40||Y>H+40)continue;
+    if(it.k==='gem')gemDraw(it,X,Y);
+    else if(it.k==='chest'){shadow(X,Y+13,14);g.fillStyle='#8b5a2b';g.fillRect(X-14,Y-8,28,20);g.fillStyle='#c98a3c';g.fillRect(X-14,Y-14,28,9);g.fillStyle='#ffd23f';g.fillRect(X-3,Y-6,6,7)}
+    else if(it.k==='heart')C('#ff4d6d',()=>{g.moveTo(X,Y+10);g.bezierCurveTo(X-16,Y-2,X-8,Y-14,X,Y-5);g.bezierCurveTo(X+8,Y-14,X+16,Y-2,X,Y+10)});
+    else if(it.k==='air'){g.strokeStyle='#e6fbff';g.lineWidth=2;g.beginPath();g.arc(X,Y,11,0,7);g.stroke();circ(X-4,Y-4,3,'#fff');circ(X+9,Y-12,4,'#ffffff88')}
+    else if(it.k==='puz'){g.save();g.shadowColor='#5ef0a6';g.shadowBlur=18+Math.sin(tm*4)*8;g.fillStyle='#7a6cff';g.beginPath();g.roundRect(X-15,Y-17,30,32,8);g.fill();g.restore();g.fillStyle='#fff';g.font='800 20px Arial';g.fillText('?',X,Y)}}
+  for(const m of S.mon){const X=ox+m.x*T,Y=oy+m.y*T;if(X>-40&&Y>-40&&X<W+40&&Y<H+40)monster(m,X,Y,tm)}
+  if(!(S.inv>0&&Math.floor(tm*10)%2))robot(ox+S.p.x*T,oy+S.p.y*T,tm);
+  for(const q of parts){g.globalAlpha=Math.max(0,q.l);circ(ox+q.x*T,oy+q.y*T,4,q.c)}g.globalAlpha=1;
+  if(WD.id==='sea'||WD.id==='north'||WD.id==='bugs'){while(amb.length<(WD.id==='bugs'?4:40))amb.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()});
+    for(const a of amb){if(WD.id==='sea'){a.y-=(20+a.s*30)*dt;a.x+=Math.sin(tm+a.s*9)*.3;if(a.y<-10){a.y=H+10;a.x=Math.random()*W}g.strokeStyle='#ffffff66';g.lineWidth=1.5;g.beginPath();g.arc(a.x,a.y,2+a.s*4,0,7);g.stroke()}
+      else if(WD.id==='north'){a.y+=(25+a.s*35)*dt;a.x+=Math.sin(tm*1.5+a.s*9)*.5;if(a.y>H+10){a.y=-10;a.x=Math.random()*W}circ(a.x,a.y,1.5+a.s*2.5,'#ffffffcc')}
+      else{a.x+=Math.cos(tm*.7+a.s*9)*40*dt;a.y+=Math.sin(tm*1.1+a.s*7)*30*dt;a.x=(a.x+W)%W;a.y=(a.y+H)%H;const f=Math.abs(Math.sin(tm*12+a.s*5))*8;C(['#ff8fab','#ffd23f','#8ecae6','#cdb4db'][Math.floor(a.s*4)],()=>{g.ellipse(a.x-4,a.y,f*.6+1,7,.4,0,7);g.ellipse(a.x+4,a.y,f*.6+1,7,-.4,0,7)})}}}
+  if(WD.id==='sea'){g.fillStyle='#0a5fa833';g.fillRect(0,0,W,H);g.globalAlpha=.08;for(let i=0;i<4;i++){const x=((tm*12+i*W/3)%(W+200))-100;C('#fff',()=>{g.moveTo(x,0);g.lineTo(x+60,0);g.lineTo(x-40,H);g.lineTo(x-120,H)})}g.globalAlpha=1}
+  const vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'#0000');vg.addColorStop(1,WD.id==='space'?'#000a':'#0005');g.fillStyle=vg;g.fillRect(0,0,W,H)}
+
+// ---------- controls ----------
 const KM={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',W:'u',S:'d',A:'l',D:'r'};
 addEventListener('keydown',e=>{const k=KM[e.key];if(k&&$('mod').hidden){keys[k]=1;e.preventDefault()}});addEventListener('keyup',e=>{const k=KM[e.key];if(k)keys[k]=0});
 document.querySelectorAll('.pad [data-k]').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();keys[k]=1},off=()=>keys[k]=0;b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
-$('lang').onclick=()=>{const en=document.documentElement.classList.toggle('en');document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';document.title=en?'Prime Island explorer':'مستكشف جزيرة الأعداد';try{localStorage.setItem('lang',en?'en':'ar')}catch{}if(S&&!paused)tip(t('اجمع 10 جواهر أولية، وتجنب الفخاخ والوحوش!','Collect 10 prime gems, and avoid traps and monsters!'))};
-try{if(localStorage.getItem('lang')==='ar')$('lang').click()}catch{}
-newGame();requestAnimationFrame(step);
-window.__isl={get S(){return S},keys,solid,tile};
+$('mapB').onclick=worldMap;
+function setLang(en){document.documentElement.classList.toggle('en',en);document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';$('back').textContent=en?'← Stations':'← المحطات';document.title=en?'Prime Worlds explorer':'مستكشف عوالم الأعداد';if(S){$('wt').textContent=t(WD.a,WD.e);hud()}try{localStorage.setItem('lang',en?'en':'ar')}catch{}}
+$('lang').onclick=()=>{setLang(!L());if(!$('mod').hidden&&$('card').querySelector('.wm'))worldMap()};
+try{if(localStorage.getItem('lang')==='ar')setLang(false)}catch{}
+if(!resume()){start(0);worldMap()}requestAnimationFrame(step);
+window.__isl={get S(){return S},get WD(){return WD},get M(){return M},get gate(){return gateOpen},keys,solid,tile,start,worldMap,save};
 }
 </script>
 </body>

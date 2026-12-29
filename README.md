@@ -293,7 +293,7 @@ How this project decides and measures quality: [`PROJECT.md`](PROJECT.md).
 
 | Page | What's in it |
 |---|---|
-| [`docs/island.html`](docs/island.html) | Kids' explore mode: walk Primo around a 2D island in every direction, collect prime gems, dodge composite traps, open chests of facts, zap monsters by their smallest prime factor, reach the ship |
+| [`docs/island.html`](docs/island.html) | Kids' explore mode, 6 worlds (island, village, under the sea, bug garden, space, North Pole): move Primo in every direction, collect primes, dodge composite traps, open chests of facts, solve a prime puzzle per world, zap monsters by their smallest prime factor, earn up to 3 stars. Each world adds a challenge (flying crows, oxygen, fast bugs, gliding, ice). Saves your spot automatically |
 | [`docs/kids.html`](docs/kids.html) | For children: an 11-station island quest with Primo the robot: blocks, a sieve, bubble catching, puzzles, a speed race, factor trees, a boss maze, crystals, badges and a certificate, in Arabic and English |
 | [`docs/index.html`](docs/index.html) | The whole journey in Arabic and English, a live experiment in every chapter, every conjecture testable, and a count to a billion in the browser |
 | [`docs/spiral.html`](docs/spiral.html) | Spiral to one million; 3D cone, cylinder and landscape; sequence colouring; lines between primes; column counts; comparing turn lengths 1–1000 (Arabic interface) |
