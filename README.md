@@ -12,6 +12,17 @@ This is an educational article. It presents nothing new to mathematics: everythi
 
 > Live pages: **https://mokhtarawwad.github.io/discover-primes/** · [spiral](https://mokhtarawwad.github.io/discover-primes/spiral.html) · [lesson](https://mokhtarawwad.github.io/discover-primes/lesson.html)
 
+## What this article explains, proves and gives you
+
+| | |
+|---|---|
+| **Explains** | What primes are, how a sieve catches them, why they line up on a spiral and in columns on a cylinder, and the biggest open questions |
+| **Proves** | Every prime after 5 is 30k + r with r in 8 columns (and why); full columns number φ(m), checked for m = 1…1000; the formula reproduces the published count to one billion: 50,847,534 |
+| **Doesn't prove** | Goldbach, twin primes, Legendre, n² + 1, Mersenne stay open: no counterexample is not a proof |
+| **Gives you** | The scientist's habit (draw, notice, ask why, experiment, verify), the idea behind online security, a ready bilingual teaching tool |
+
+**Primes in daily life:** the browser padlock and RSA (factoring is hard), digital signatures on updates, gear tooth counts with no common factor so wear spreads evenly, hash tables and random number generators, and cicadas that emerge every 13 or 17 years.
+
 **The journey in four stops:**
 
 | Stop | Level | Chapters |
