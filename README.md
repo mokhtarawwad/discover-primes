@@ -146,6 +146,8 @@ last_primes(10, 1_000_000_000)     # the last 10 primes below a billion
 
 Rows above a billion use a second method, `count_fast` (Lucy Hedgehog's version of Legendre's counting idea). It counts primes without listing them, in about $n^{3/4}$ steps: a trillion takes about 4 seconds. Both methods agree at one billion.
 
+How mathematicians got further: Meissel counted to $10^9$ by hand in the 1870s (off by 56), Lehmer reached $10^{10}$ on a computer in 1959, Lagarias, Miller and Odlyzko reached $4 \times 10^{16}$ in 1985, and Deléglise and Rivat reached $10^{20}$ in 1996 (13 days on a DEC Alpha). Bohman's 1972 value of $\pi(10^{13})$ turned out 941 too small, which is why we check with two methods. Today the free program [primecount](https://github.com/kimwalisch/primecount) runs these algorithms. Sources in §17.
+
 - **Every number from 0 to one million:** `is_prime` and the generator agree with plain trial division and with sympy. Zero errors.
 - **Every turn length from 1 to 1000:** the generator returns the same 78,498 primes in the same order.
 - **Up to 100 million:** number-for-number match with an independent sieve.
@@ -339,6 +341,13 @@ python conjectures.py        # the four conjectures and Chebyshev's race (about 
 - Song, Z. & Yue, S. (2026). [*Bounded Gaps Between Primes: An Upper Bound of 236*](https://eprint.iacr.org/2026/1893). Preprint.
 - Alpöge, L. (2026). Announcement of a proof of the Riemann hypothesis with a Lean archive, 20 November 2026; Lean FRO and Mathlib joint statement, 21 November 2026.
 - [OEIS A006880](https://oeis.org/A006880): number of primes below 10ⁿ.
+- Legendre, A.-M. (1808). *Essai sur la théorie des nombres*, 2nd ed.: the counting idea behind `count_fast`.
+- Lagarias, J. C., Miller, V. S. & Odlyzko, A. M. (1985). [*Computing π(x): the Meissel–Lehmer method*](https://www.ams.org/mcom/1985-44-170/S0025-5718-1985-0777285-5/). Mathematics of Computation 44, 537–560.
+- Lagarias, J. C. & Odlyzko, A. M. (1987). [*Computing π(x): an analytic method*](https://dept.math.lsa.umich.edu/~lagarias/doc/compute.pdf). Journal of Algorithms 8. Includes the history of computing π(x).
+- Deléglise, M. & Rivat, J. (1996). [*Computing π(x): the Meissel, Lehmer, Lagarias, Miller, Odlyzko method*](https://www.ams.org/journals/mcom/1996-65-213/S0025-5718-96-00674-6). Mathematics of Computation 65, 235–245.
+- Deléglise, M. (1996). [*New values of π(x)*](https://t5k.org/notes/md6-96.html), including π(10²⁰). The Prime Pages.
+- Walisch, K. [*primecount*](https://github.com/kimwalisch/primecount): open-source implementations of the Deléglise–Rivat and Gourdon algorithms.
+- Weisstein, E. W. [*Prime Counting Function*](https://mathworld.wolfram.com/PrimeCountingFunction.html). MathWorld.
 - [GIMPS](https://www.mersenne.org/): the Great Internet Mersenne Prime Search.
 
 ---

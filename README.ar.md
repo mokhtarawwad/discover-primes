@@ -236,6 +236,8 @@ last_primes(10, 1_000_000_000)     # آخر 10 أوليات قبل مليار
 
 الصفوف فوق المليار بطريقة ثانية، `count_fast` (نسخة Lucy Hedgehog من فكرة ليجندر للعد). تعدّ الأوليات بدون سردها، في حوالي $n^{3/4}$ خطوة: التريليون في 4 ثوانٍ تقريباً. والطريقتان متطابقتان عند مليار.
 
+كيف وصل الرياضيون أبعد: مايسل عدّ حتى $10^9$ يدوياً في سبعينيات القرن 19 (وأخطأ بـ 56)، وليمر وصل إلى $10^{10}$ على حاسوب في 1959، ولاغارياس وميلر وأودليزكو إلى $4 \times 10^{16}$ في 1985، وديليغليز وريفا إلى $10^{20}$ في 1996 (13 يوماً على حاسوب DEC Alpha). وقيمة بومان لـ $\pi(10^{13})$ في 1972 تبيّن أنها أقل من الصحيح بـ 941، ولهذا نتحقق بطريقتين. واليوم يطبّق برنامج [primecount](https://github.com/kimwalisch/primecount) المجاني هذه الخوارزميات. المصادر في §17.
+
 **ما الذي فحصناه:**
 
 - **كل رقم من 0 إلى مليون:** نتيجة `is_prime` ومولّد الأوليات مطابقة لاختبار قسمة بسيط ومستقل، ولمكتبة sympy. صفر أخطاء.
@@ -457,6 +459,13 @@ python conjectures.py        # الحدسيات الأربع وسباق تشيب
 - Granville, A. & Martin, G. (2006). *Prime Number Races*. American Mathematical Monthly 113(1).
 - Oliveira e Silva, T., Herzog, S. & Pardi, S. (2014). *Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸*. Mathematics of Computation 83.
 - [OEIS A006880](https://oeis.org/A006880): عدد الأوليات حتى 10ⁿ.
+- Legendre, A.-M. (1808). *Essai sur la théorie des nombres*, 2nd ed.: فكرة العدّ التي تقوم عليها `count_fast`.
+- Lagarias, J. C., Miller, V. S. & Odlyzko, A. M. (1985). [*Computing π(x): the Meissel–Lehmer method*](https://www.ams.org/mcom/1985-44-170/S0025-5718-1985-0777285-5/). Mathematics of Computation 44, 537–560.
+- Lagarias, J. C. & Odlyzko, A. M. (1987). [*Computing π(x): an analytic method*](https://dept.math.lsa.umich.edu/~lagarias/doc/compute.pdf). Journal of Algorithms 8. فيه تاريخ حساب π(x).
+- Deléglise, M. & Rivat, J. (1996). [*Computing π(x): the Meissel, Lehmer, Lagarias, Miller, Odlyzko method*](https://www.ams.org/journals/mcom/1996-65-213/S0025-5718-96-00674-6). Mathematics of Computation 65, 235–245.
+- Deléglise, M. (1996). [*New values of π(x)*](https://t5k.org/notes/md6-96.html)، ومنها π(10²⁰). The Prime Pages.
+- Walisch, K. [*primecount*](https://github.com/kimwalisch/primecount)، برنامج مفتوح المصدر يطبّق خوارزميتي Deléglise–Rivat وGourdon.
+- Weisstein, E. W. [*Prime Counting Function*](https://mathworld.wolfram.com/PrimeCountingFunction.html). MathWorld.
 - [GIMPS](https://www.mersenne.org/): مشروع البحث عن أوليات ميرسين.
 - Zhang, Y. (2014). *Bounded gaps between primes*. Annals of Mathematics 179.
 - Maynard, J. (2015). *Small gaps between primes*. Annals of Mathematics 181.
