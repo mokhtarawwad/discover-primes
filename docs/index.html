@@ -224,10 +224,10 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 <span dir="ltr" style="display:inline-flex;align-items:flex-start;gap:6px"><input id="lsM" type="text" value="1" inputmode="decimal" style="width:4.5em;direction:ltr" aria-label="number"><bdi class="m" style="align-self:center;font-size:1.3em">× 10</bdi><select id="lsK" aria-label="power of ten" style="height:36px;margin-top:-10px;border-radius:8px;color:var(--ink);background:#fff;font-weight:700;font-size:14px;direction:ltr"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12" selected>12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option></select></span></div>
 <p class="note" id="lsP" style="margin:6px 0 10px"></p>
 <div class="row" style="align-items:center;gap:8px"><span><span class="a">وابحث في الـ</span><span class="e">Search the next</span></span><select id="lsW" style="height:44px;border-radius:10px;color:var(--ink);background:#fff;font-weight:600;direction:ltr"><option value="100">100</option><option value="1000" selected>1,000</option><option value="10000">10,000</option><option value="100000">100,000</option><option value="1000000">10⁶</option><option value="1000000000">10⁹</option><option value="1000000000000">10¹²</option></select><span><span class="a">عدد بعده</span><span class="e">numbers</span></span></div>
-<div class="row" style="margin-top:10px"><button class="go" id="lsGo"><span class="a">اكتب الأوليات</span><span class="e">List primes</span></button><button id="lsF" aria-pressed="false"><span class="a">أرقام كاملة</span><span class="e">Full numbers</span></button></div>
+<div class="row" style="margin-top:10px"><button class="go" id="lsGo"><span class="a">اكتب الأوليات</span><span class="e">List primes</span></button><button id="lsF"><span class="a">انسخ القائمة</span><span class="e">Copy the list</span></button></div>
 <div class="row" style="margin-top:8px;gap:6px" id="lsQ"></div>
 <p class="say" id="lsO" aria-live="polite"></p>
-<div id="lsL" class="n" style="max-height:220px;overflow:auto;direction:ltr;font-size:14px;line-height:1.7;word-spacing:6px;background:#ffffff12;border-radius:10px;padding:8px 10px;display:none"></div>
+<div id="lsL" class="scroll" style="max-height:320px;overflow:auto;display:none"></div>
 </div></div></section>
 
 <section id="c7" class="band"><div class="in two"><div>
@@ -449,11 +449,12 @@ function startOf(){const m=String($('lsM').value).trim().replace(/[,\s]/g,''),k=
 function words(m,k){let best=null;for(const n of NAMES)if(k>=n[0])best=n;if(!best||k<3)return '';const x=Number(m)*10**(k-best[0]);return x<1000?`${x.toLocaleString('en-US',{maximumFractionDigits:3})} ${t(best[1],best[2])}`:''}
 function shortStart(st){return st.m==='1'?`10${supn(st.k)}`:`${st.m} × 10${supn(st.k)}`}
 function preview(){const st=startOf();$('lsP').innerHTML=st?`${t('يعني','That is')} <bdi dir="ltr"><b>${F2(st.v)}</b></bdi>${words(st.m,st.k)?` (${words(st.m,st.k)})`:''}`:t('اكتب عدداً مثل 1 أو 2.5','Type a number like 1 or 2.5')}
-function showLS(){preview();const o=$('lsO'),L=$('lsL');$('lsF').setAttribute('aria-pressed',lsFull);
+function showLS(){preview();const o=$('lsO'),L=$('lsL');
   if(!LS){o.innerHTML='';L.style.display='none';return}if(LS.err){o.innerHTML=t(LS.err[0],LS.err[1]);L.style.display='none';return}
-  const{st,w,list,tested,span,full,busy}=LS,S=shortStart(st),short=!lsFull&&st.k>=6,fmt=x=>short?`${S} + ${(x-st.v).toLocaleString('en-US')}`:x.toLocaleString('en-US');
+  const{st,w,list,tested,span,full,busy}=LS,S=shortStart(st),short=st.k>=6;
   o.innerHTML=busy?t(`يبحث... وجدنا ${list.length} حتى الآن.`,`Searching... ${list.length} found so far.`):t(`${full?'أول 1000 عدد أولي':`<b>${list.length}</b> عدداً أولياً`} بين <bdi class="m">${S}</bdi> و <bdi class="m">${S} + ${F2(span-1n)}</bdi>. اختبرنا ${F(tested)} عدداً فقط من ${F2(span)}، أي ${(tested/Number(span)*100).toFixed(1)}%: القاعدة تتخطى الباقي.`,`${full?'The first 1000 primes':`<b>${list.length}</b> primes`} between <bdi class="m">${S}</bdi> and <bdi class="m">${S} + ${F2(span-1n)}</bdi>. We tested only ${F(tested)} of ${F2(span)} numbers, ${(tested/Number(span)*100).toFixed(1)}%: the rule skips the rest.`);
-  L.style.display=list.length?'block':'none';L.innerHTML=list.map(x=>`<span style="display:inline-block;margin:0 14px 2px 0;white-space:nowrap">${fmt(x)}</span>`).join('')}
+  L.style.display=list.length?'block':'none';const td='style="direction:ltr;text-align:left;white-space:nowrap"';
+  L.innerHTML=`<table style="width:100%;table-layout:fixed"><tr><th style="width:2.6em">#</th>${short?`<th style="width:38%"><bdi class="m">${S} + …</bdi></th>`:''}<th>${t('العدد الأولي كاملاً','The full prime')}</th></tr>`+list.map((x,i)=>`<tr><td class="n">${i+1}</td>${short?`<td class="n" ${td}>${S} + ${(x-st.v).toLocaleString('en-US')}</td>`:''}<td class="n" style="direction:ltr;text-align:left;white-space:normal;font-size:13px">${x.toLocaleString('en-US').replace(/,/g,',<wbr>')}</td></tr>`).join('')+'</table>'}
 async function listRange(){const st=startOf(),run=++lsRun;
   if(!st){LS={err:['اكتب عدداً صحيحاً أو عشرياً قصيراً، مثل 1 أو 2.5.','Type a whole number or a short decimal, like 1 or 2.5.']};return showLS()}
   const w=BigInt($('lsW').value),a=st.v,b=a+w-1n;if(a>10n**24n){LS={err:['البداية كبيرة جداً: أقصى بداية <bdi class="m">10<sup>24</sup></bdi>.','The start is too big: the largest start is <bdi class="m">10<sup>24</sup></bdi>.']};return showLS()}
@@ -462,7 +463,7 @@ async function listRange(){const st=startOf(),run=++lsRun;
   outer:for(;k<=b;k+=30n){for(const r of R){const n=k+r;if(n<a||n>b||n<7n)continue;tested++;if(isPB(n)){list.push(n);if(list.length>=1000){full=true;break outer}}}
     if(tested%400<8){LS.tested=tested;showLS();await new Promise(z=>setTimeout(z));if(run!==lsRun)return}}
   const span=full?list[list.length-1]-a+1n:w;LS={st,w,list,tested,span,full};showLS()}
-$('lsGo').onclick=listRange;$('lsM').oninput=preview;$('lsK').onchange=preview;$('lsF').onclick=()=>{lsFull=!lsFull;showLS()};
+$('lsGo').onclick=listRange;$('lsM').oninput=preview;$('lsK').onchange=preview;$('lsF').onclick=async()=>{if(!LS||!LS.list||!LS.list.length)return;const txt=LS.list.map(String).join(', ');try{await navigator.clipboard.writeText(txt);$('lsF').textContent=t('✓ نُسخت','✓ Copied')}catch{$('lsF').textContent=t('تعذّر النسخ','Could not copy')}setTimeout(()=>{$('lsF').innerHTML='<span class="a">انسخ القائمة</span><span class="e">Copy the list</span>'},1500)};
 $('lsQ').innerHTML=[[1,3],[1,6],[1,9],[1,12],[1,18],[1,24]].map(([m,k])=>`<button data-q="${k}" style="min-height:36px;padding:0 10px">10<sup>${k}</sup></button>`).join('');
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('lsM').value='1';$('lsK').value=b.dataset.q;$('lsW').value='1000';listRange()});$('stopB').onclick=stop6;
 
