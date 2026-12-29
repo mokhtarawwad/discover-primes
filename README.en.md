@@ -1,4 +1,4 @@
-**[النسخة العربية](README.md)** · **[▶ Open the interactive journey](https://mokhtarawwad.github.io/discover-primes/)**
+**[النسخة العربية](README.md)** · **[▶ Open the interactive journey](https://mokhtarawwad.github.io/discover-primes/)** · **[🎮 Kids edition: the Prime Number Adventure](https://mokhtarawwad.github.io/discover-primes/kids.html)**
 
 # Discover the primes yourself
 
@@ -279,6 +279,7 @@ The real lesson: mathematics is not memorising results but a way of thinking. **
 
 | Page | What's in it |
 |---|---|
+| [`docs/kids.html`](docs/kids.html) | For children: an 8-level game with Primo the robot, with blocks, a sieve, bubble catching, puzzles, a secret safe, stars and a certificate, in Arabic and English |
 | [`docs/index.html`](docs/index.html) | The whole journey in Arabic and English, a live experiment in every chapter, every conjecture testable, and a count to a billion in the browser |
 | [`docs/spiral.html`](docs/spiral.html) | Spiral to one million; 3D cone, cylinder and landscape; sequence colouring; lines between primes; column counts; comparing turn lengths 1–1000 (Arabic interface) |
 | [`docs/lesson.html`](docs/lesson.html) | A 13-part lesson: rectangles, factorisation, sieve, Euclid, 6n ± 1, Fermat, Goldbach, Riemann, quiz (Arabic) |
@@ -321,4 +322,4 @@ python conjectures.py        # the four conjectures and Chebyshev's race (about 
 
 ---
 
-<sub>For education. Code and article under the MIT licence. Share it, change it, teach with it.</sub>
+<sub>Made with the help of Claude by Anthropic. For education. Code and article under the MIT licence. Share it, change it, teach with it.</sub>

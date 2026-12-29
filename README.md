@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-**[English version](README.en.md)** · **[▶ افتح الرحلة التفاعلية](https://mokhtarawwad.github.io/discover-primes/)**
+**[English version](README.en.md)** · **[▶ افتح الرحلة التفاعلية](https://mokhtarawwad.github.io/discover-primes/)** · **[🎮 نسخة الأطفال: مغامرة الأعداد الأولية](https://mokhtarawwad.github.io/discover-primes/kids.html)**
 
 # اكتشف الأعداد الأولية بنفسك
 
@@ -404,6 +404,7 @@ $$f(n) = 2 + (n-1)\left\lfloor \frac{n! \bmod (n+1)}{n} \right\rfloor$$
 
 | الصفحة | ماذا فيها |
 |---|---|
+| [`docs/kids.html`](docs/kids.html) | للأطفال: لعبة من 8 مراحل مع روبوت اسمه بريمو، فيها مكعبات وغربال وصيد فقاعات وألغاز وخزنة سرية ونجوم وشهادة، بالعربي والإنجليزي |
 | [`docs/index.html`](docs/index.html) | الرحلة كاملة بالعربي والإنجليزي: كل فصل فيه تجربة حية، واختبار الحدسيات، وعدّ الأوليات حتى مليار في المتصفح |
 | [`docs/spiral.html`](docs/spiral.html) | حلزون حتى مليون، ومخروط وأسطوانة وتضاريس ثلاثية الأبعاد، وتلوين المتتاليات، وخطوط بين الأوليات، وعدّ الأعمدة، ومقارنة اللفات 1–1000 |
 | [`docs/lesson.html`](docs/lesson.html) | درس من 13 جزءاً: المستطيلات، التحليل، الغربال، إقليدس، 6n ± 1، فيرما، جولدباخ، ريمان، اختبار قصير |
@@ -452,6 +453,6 @@ python conjectures.py        # الحدسيات الأربع وسباق تشيب
 
 ---
 
-<sub>للاستخدام التعليمي. الكود والمقال برخصة MIT. شارك، عدّل، وعلّم.</sub>
+<sub>صُنع بمساعدة Claude من Anthropic. للاستخدام التعليمي. الكود والمقال برخصة MIT. شارك، عدّل، وعلّم.</sub>
 
 </div>
