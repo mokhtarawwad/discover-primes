@@ -193,3 +193,32 @@ if __name__ == "__main__":
     for m in (6, 30, 210, 2310):
         c = len(red_columns(m))
         print(f"لفة {m}: نجرّب {c} عمود من {m} = نتخطى {100 - c * 100 / m:.0f}% من الأرقام")
+
+def count_fast(n):
+    """عدد الأوليات حتى n بدون سردها (خوارزمية Lucy Hedgehog، حوالي n^(3/4) خطوة).
+    تصلح حتى تريليون وأكثر. تُرجع العدد فقط."""
+    import numpy as np
+    from math import isqrt
+    if n < 2:
+        return 0
+    r = isqrt(n)
+    idx = np.arange(r + 1, dtype=np.int64)
+    sm = idx - 1                                  # sm[v] = عدد الأوليات <= v  (v <= r)
+    lg = np.zeros(r + 1, dtype=np.int64)          # lg[i] = عدد الأوليات <= n // i
+    lg[1:] = n // idx[1:] - 1
+    for p in range(2, r + 1):
+        if sm[p] == sm[p - 1]:
+            continue
+        sp, p2 = sm[p - 1], p * p
+        lim = min(r, n // p2)
+        i = idx[1:lim + 1]
+        d = i * p
+        small = d <= r
+        sub = np.empty(lim, dtype=np.int64)
+        sub[small] = lg[d[small]]
+        sub[~small] = sm[n // d[~small]]
+        lg[1:lim + 1] -= sub - sp
+        if p2 <= r:
+            v = idx[p2:]
+            sm[p2:] -= sm[v // p] - sp
+    return int(lg[1])

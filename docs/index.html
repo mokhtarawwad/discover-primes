@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Discover the primes yourself</title>
-<meta name="claude:search" content="A bilingual Arabic and English interactive journey through prime numbers. The reader builds dot rectangles, runs a sieve, spins a number spiral, counts primes in the columns of a cylinder, uses the formula 30k + r, counts primes up to one billion in the browser, and tests Goldbach, Legendre, n²+1, Mersenne and twin prime conjectures. It ends with recent results, open problems and why primes matter, with a toy RSA demo. Teal, ivory, red and gold.">
+<meta name="claude:search" content="A bilingual Arabic and English interactive journey through prime numbers. The reader builds dot rectangles, runs a sieve, spins a number spiral, counts primes in the columns of a cylinder, uses the formula 30k + r, counts primes up to one billion in the browser and up to a trillion with a counting method, and tests Goldbach, Legendre, n²+1, Mersenne and twin prime conjectures. It ends with recent results, open problems and why primes matter, with a toy RSA demo. Teal, ivory, red and gold.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=STIX+Two+Text:ital,wght@1,500&display=swap">
 <style>
@@ -184,13 +184,17 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 
 <style>#bill .bar{height:12px;border-radius:6px;background:#ffffff22;overflow:hidden}#bill .bar i{display:block;height:100%;background:var(--gold);width:0}</style>
 <section id="c6" class="band deep"><div class="in two"><div>
-<h2><span class="a">٦. جرّبها حتى مليار، في متصفحك</span><span class="e">6. Run it to a billion, in your browser</span></h2>
+<h2><span class="a">٦. جرّبها حتى مليار، ثم تريليون، في متصفحك</span><span class="e">6. Run it to a billion, then a trillion, in your browser</span></h2>
 <p class="a">اضغط الزر وسيعدّ متصفحك الأوليات بالمعادلة، جزءاً بعد جزء، ثم يقارن النتيجة بالأعداد المنشورة في الأدبيات. حتى مليار قد يأخذ من 10 إلى 60 ثانية حسب جهازك.</p>
 <p class="e">Press a button and your browser counts the primes with the formula, chunk by chunk, then checks the total against the published values. A billion may take 10 to 60 seconds depending on your device.</p>
 <p class="a">وفي المستودع تحققنا بطرق مستقلة: كل رقم حتى مليون مقابل قسمة بسيطة ومكتبة sympy، ومطابقة رقماً برقم حتى 100 مليون، والعدد حتى مليار. آخر أولي قبل مليار: <b class="k n">999,999,937</b>.</p>
 <p class="e">In the repository we verified it independently: every number to one million against plain trial division and the sympy library, number-for-number to 100 million, and the count to one billion. The last prime below a billion: <b class="k n">999,999,937</b>.</p>
+<p class="a">الغربال يسرد كل أولي، فيتوقف عند المليار. للذهاب أبعد نستخدم طريقة ثانية تعدّ الأوليات بدون سردها، مبنية على فكرة ليجندر (1808): نطرح المضاعفات بالعدّ بدل الشطب. تحتاج حوالي n^(3/4) خطوة، أي مليار خطوة للتريليون: ثوانٍ قليلة. والطريقتان تتطابقان عند مليار.</p>
+<p class="e">The sieve lists every prime, so it stops at a billion. To go further we use a second method that counts primes without listing them, built on Legendre's idea (1808): remove multiples by counting instead of crossing out. It needs about n^(3/4) steps, a billion steps for a trillion: a few seconds. Both methods agree at one billion.</p>
 <p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">50,847,534 عدداً أولياً تحت المليار، وكل عمود من الثمانية يأخذ حصة شبه متساوية: الفرق 0.02%.</span><span class="e">50,847,534 primes below a billion, and each of the eight columns takes an almost equal share: a 0.02% gap.</span></p></div><div class="lab" id="bill">
 <div class="row"><button class="go" data-to="1e7">10,000,000</button><button class="go" data-to="1e8">100,000,000</button><button class="go" data-to="1e9">1,000,000,000</button><button id="stopB"><span class="a">إيقاف</span><span class="e">Stop</span></button></div>
+<p class="note" style="margin:10px 0 6px"><span class="a">أبعد من مليار: عدّ بدون سرد</span><span class="e">Beyond a billion: count without listing</span></p>
+<div class="row"><button class="go" data-fast="1e10">10<sup>10</sup></button><button class="go" data-fast="1e11">10<sup>11</sup></button><button class="go" data-fast="1e12">1,000,000,000,000</button></div>
 <div class="bar" style="margin-top:12px"><i id="prog"></i></div>
 <p class="say" id="o6" aria-live="polite"></p>
 <div class="scroll"><table id="cols6"></table></div>
@@ -362,7 +366,12 @@ function c5(){let k=Math.max(0,Math.floor(+$('k5').value||0));$('k5').value=k;le
 $('k5').oninput=c5;$('k5m').onclick=()=>{$('k5').value=Math.max(0,+$('k5').value-1);c5()};$('k5p').onclick=()=>{$('k5').value=+$('k5').value+1;c5()};$('k5r').onclick=()=>{$('k5').value=Math.floor(Math.random()*33333333);c5()};
 
 // 6 count to a billion in a worker
-const KNOWN={1e7:664579,1e8:5761455,1e9:50847534};
+const KNOWN={1e7:664579,1e8:5761455,1e9:50847534,1e10:455052511,1e11:4118054813,1e12:37607912018};
+const fbody=`const N=D.N,r=Math.floor(Math.sqrt(N)),sm=new Float64Array(r+1),lg=new Float64Array(r+1);for(let i=1;i<=r;i++){sm[i]=i-1;lg[i]=Math.floor(N/i)-1}
+let k=0;for(let p=2;p<=r;p++){if(sm[p]===sm[p-1])continue;const sp=sm[p-1],p2=p*p,lim=Math.min(r,Math.floor(N/p2));for(let i=1;i<=lim;i++){const d=i*p;lg[i]-=(d<=r?lg[d]:sm[Math.floor(N/d)])-sp}for(let v=r;v>=p2;v--)sm[v]-=sm[Math.floor(v/p)]-sp;if(++k%400===0)self.postMessage({p:Math.sqrt(p/r)})}
+const s=new Uint8Array(r+1).fill(1),bp=[];for(let i=2;i<=r;i++)if(s[i]){bp.push(i);for(let j=i*i;j<=r;j+=i)s[j]=0}
+let L=0;for(let n=N;n>1;n--){let ok=true;for(const q of bp){if(q*q>n)break;if(n%q===0){ok=false;break}}if(ok){L=n;break}}
+self.postMessage({done:1,N,total:lg[1],last:L,fast:1})`;
 const wbody=`const R=[1,7,11,13,17,19,23,29],r=Math.floor(Math.sqrt(N)),s=new Uint8Array(r+1).fill(1),bp=[];
 for(let i=2;i<=r;i++)if(s[i]){bp.push(i);for(let j=i*i;j<=r;j+=i)s[j]=0}
 const SZ=1<<22,seg=new Uint8Array(SZ),cnt=new Float64Array(30);let lo=0,last=0;
@@ -371,18 +380,19 @@ for(const q of R){let st=lo+((q-lo)%30+30)%30;if(st<2)st+=30;for(let j=st-lo;j<h
 lo=hi;self.postMessage({p:Math.min(1,lo/N)})}
 let L=0;for(let n=N;n>N-400&&n>1;n--){let ok=n>1;for(let d=2;d*d<=n&&ok;d++)if(n%d===0)ok=false;if(ok){L=n;break}}
 self.postMessage({done:1,N,total:3*(N>=5)+(N>=2&&N<5?(N>=3?2:1):0)+R.reduce((a,q)=>a+cnt[q],0),cnt:Array.from(cnt),last:L})`;
-const wsrc=`onmessage=e=>{const N=e.data;${wbody}}`;
+const wsrc=`onmessage=e=>{const D=e.data;if(D&&D.N){${fbody}}else{const N=D;${wbody}}}`;
 let W=null,t0=0;
-function run6(N){stop6();t0=performance.now();try{W=new Worker(URL.createObjectURL(new Blob([wsrc],{type:'text/javascript'})))}catch{W=inline()}W.onerror=()=>{W.terminate();W=inline();W.onmessage=h6;W.postMessage(N)};$('o6').innerHTML=t('يعدّ...','Counting...');$('cols6').innerHTML='';
-  W.onmessage=h6;W.postMessage(N)}
+function run6(N,fast){const msg=fast?{N}:N;stop6();t0=performance.now();try{W=new Worker(URL.createObjectURL(new Blob([wsrc],{type:'text/javascript'})))}catch{W=inline()}W.onerror=()=>{W.terminate();W=inline();W.onmessage=h6;W.postMessage(msg)};$('o6').innerHTML=t('يعدّ...','Counting...');$('cols6').innerHTML='';
+  W.onmessage=h6;W.postMessage(msg)}
 function h6(e){const d=e.data,N=d.N;if(d.p!=null){$('prog').style.width=d.p*100+'%';return}const s=((performance.now()-t0)/1000).toFixed(1),ok=d.total===KNOWN[N];
     $('o6').innerHTML=t(`حتى ${F(N)}: <b>${F(d.total)}</b> عدد أولي في ${s} ثانية. المنشور: ${F(KNOWN[N])} ${ok?'✅ تطابق':'❌'}. آخر أولي: ${F(d.last)}.`,`Up to ${F(N)}: <b>${F(d.total)}</b> primes in ${s} s. Published: ${F(KNOWN[N])} ${ok?'✅ match':'❌'}. Last prime: ${F(d.last)}.`);
+    if(d.fast){$('prog').style.width='100%';$('cols6').innerHTML=`<tr><td class="note">${t('هذه الطريقة تعدّ بدون سرد كل أولي، فلا جدول للأعمدة هنا.','This method counts without listing each prime, so there is no column table here.')}</td></tr>`;W.terminate();W=null;return}
     const v=R.map(q=>d.cnt[q]),mx=Math.max(...v),mn=Math.min(...v);
     $('cols6').innerHTML=`<tr><th>${t('العمود','Column')}</th><th>${t('الأوليات','Primes')}</th><th></th></tr>`+R.map((q,i)=>`<tr><td class="n">${q}</td><td class="n">${F(v[i])}</td><td style="width:40%"><div style="height:10px;border-radius:5px;background:${v[i]===mx?'#ffc94a':'#ffffff55'};width:${(v[i]-mn*.995)/(mx-mn*.995)*100}%"></div></td></tr>`).join('')+`<tr><td colspan="3" class="note">${t('الفرق بين أكبر وأصغر عمود','Gap between the largest and smallest column')}: ${F(mx-mn)} (${((mx-mn)/mx*100).toFixed(3)}%)</td></tr>`;W.terminate();W=null}
 // fallback: same code on the page, in small steps, when a worker can't start
-function inline(){const w={onmessage:null,terminate(){w.dead=1},postMessage(N){const self={postMessage:m=>setTimeout(()=>!w.dead&&w.onmessage&&w.onmessage({data:m}))};const run=new Function('self','N',wbody);run(self,N)}};return w}
+function inline(){const w={onmessage:null,terminate(){w.dead=1},postMessage(N){const self={postMessage:m=>setTimeout(()=>!w.dead&&w.onmessage&&w.onmessage({data:m}))};if(N&&N.N)new Function('self','D',fbody)(self,N);else new Function('self','N',wbody)(self,N)}};return w}
 function stop6(){if(W){W.terminate();W=null;$('o6').innerHTML=t('توقف.','Stopped.')}$('prog').style.width='0'}
-document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>run6(+b.dataset.to));$('stopB').onclick=stop6;
+document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>run6(+b.dataset.to));document.querySelectorAll('[data-fast]').forEach(b=>b.onclick=()=>run6(+b.dataset.fast,1));$('stopB').onclick=stop6;
 
 // 7 race
 let RM=4;

@@ -9,13 +9,15 @@ import sys
 import time
 from math import gcd, isqrt
 
-from prime_wheel import count_upto, is_prime, last_primes, primes, primes_upto, red_columns
+from prime_wheel import count_fast, count_upto, is_prime, last_primes, primes, primes_between, primes_upto, red_columns
 
 LIMIT = int(float(sys.argv[1])) if len(sys.argv) > 1 else 1_000_000_000
 
 # عدد الأوليات حتى 10^k كما هو منشور في الأدبيات (OEIS A006880)
 KNOWN_PI = {10: 4, 100: 25, 1_000: 168, 10_000: 1_229, 100_000: 9_592, 1_000_000: 78_498,
             10_000_000: 664_579, 100_000_000: 5_761_455, 1_000_000_000: 50_847_534}
+# القيم المنشورة (OEIS A006880)
+BIG_PI = {10**10: 455_052_511, 10**11: 4_118_054_813, 10**12: 37_607_912_018}
 
 out = []
 
@@ -68,6 +70,20 @@ def main():
         t = time.time()
         total, cols = count_upto(x)
         say(f"| {x:,} | {total:,} | {known:,} | {'✅' if total == known else '❌'} | {time.time() - t:.1f} ث |")
+    say()
+
+    # 2ب) أبعد من مليار: العد بدون سرد (Lucy Hedgehog) حتى تريليون، ومقارنته بالغربال عند مليار
+    say("## 2ب. حتى تريليون: العد بدون سرد الأوليات")
+    say()
+    say(f"مطابقة الطريقتين عند مليار: الغربال {count_upto(10**9)[0]:,} والعد السريع {count_fast(10**9):,}")
+    say()
+    say("| حتى | العد السريع | المنشور | تطابق | الوقت | آخر أولي قبله |")
+    say("|---:|---:|---:|:-:|---:|---:|")
+    for x, known in BIG_PI.items():
+        t = time.time()
+        total = count_fast(x)
+        last = primes_between(x - 1000, x - 1)[-1]
+        say(f"| {x:,} | {total:,} | {known:,} | {'✅' if total == known else '❌'} | {time.time() - t:.1f} ث | {last:,} |")
     say()
 
     # 3) الأعمدة الحمرا الثمانية حتى الحد
