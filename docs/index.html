@@ -5,7 +5,7 @@
 <title>Discover the primes yourself</title>
 <meta name="claude:search" content="A bilingual Arabic and English interactive journey through prime numbers. The reader builds dot rectangles, runs a sieve, spins a number spiral, counts primes in the columns of a cylinder, uses the formula 30k + r, counts primes up to one billion in the browser, and tests Goldbach, Legendre, n²+1, Mersenne and twin prime conjectures. It ends with recent results, open problems and why primes matter, with a toy RSA demo. Teal, ivory, red and gold.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=STIX+Two+Text:ital,wght@1,500&display=swap">
 <style>
 :root{color-scheme:light;--teal:#0d474d;--deep:#083339;--iv:#fbf5e6;--ink:#14262a;--red:#e02745;--gold:#ffc94a;--grey:#a9b4b0;--blue:#1668c7;--soft:#5b6f72}
 *{box-sizing:border-box;min-width:0}
@@ -36,12 +36,13 @@ input[type=range]{flex:1 1 160px;height:44px;accent-color:var(--red);direction:l
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .say{font-weight:600;margin:12px 0 0;min-height:28px}.say b,.k{color:var(--red)}.dark .say b,.deep .say b,.dark .k{color:var(--gold)}
 .chip{display:inline-block;border-radius:8px;padding:2px 10px;font-weight:600;background:var(--red);color:#fff;margin:2px}.chip.c{background:#e3dccb;color:var(--ink)}.chip.y{background:var(--gold);color:#2a2000}
+bdi.m,.m{font-family:'STIX Two Text','Cambria Math','Times New Roman',serif;font-style:italic;font-weight:500;font-size:1.12em;background:#0d474d14;padding:0 .3em;border-radius:6px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}.dark .m,.deep .m{background:#ffffff1c}
 bdi,.n{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .n{font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;border-bottom:1px solid #0d474d22;text-align:start}.dark th,.dark td,.deep th,.deep td{border-color:#ffffff22}
 .note{font-size:14px;color:var(--soft)}.dark .note,.deep .note{color:#bfd8d6}
-.g{display:grid;gap:3px;direction:ltr}.g>*{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font-size:13px;background:#efe8d6;line-height:1;padding:0;min-height:0}
+.g{display:grid;gap:3px;direction:ltr}.g>*{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font-size:13px;background:#efe8d6;color:#14262a;line-height:1;padding:0;min-height:0}
 canvas{display:block;width:100%}
 .stage{background:linear-gradient(90deg,#e02745,#ff7a3d);color:#fff;padding:22px max(5vw,16px)}.stage .in{grid-template-columns:auto 1fr;align-items:center;gap:18px}
 .stage .num{font-size:clamp(44px,8vw,72px);font-weight:800;line-height:1;opacity:.95}.stage h2{margin:0}.stage p{margin:2px 0 0;font-size:16px}
@@ -101,19 +102,19 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 
 <section id="c2" class="band dark"><div class="in two"><div>
 <h2><span class="a">٢. امسح المضاعفات، وما يبقى أولي</span><span class="e">2. Cross out the multiples; what's left is prime</span></h2>
-<p class="a">هذا غربال إراتوستينس، عمره أكثر من 2000 سنة. امسح مضاعفات 2، ثم 3، ثم 5، ثم 7. حتى 120 يكفي أن تتوقف عند 7، لأن 11 × 11 = 121 أكبر من 120.</p>
-<p class="e">This is the sieve of Eratosthenes, more than 2,000 years old. Cross out the multiples of 2, then 3, 5 and 7. Up to 120 you can stop at 7, because 11 × 11 = 121 is already past 120.</p>
-<p class="a"><b class="k">القاعدة المهمة:</b> لتعرف هل n أولي، يكفي تجربة القسمة حتى √n. إذا كان n = a × b، فأحدهما لا بد أن يكون ≤ √n.</p>
-<p class="e"><b class="k">The key rule:</b> to test n, try divisors only up to √n. If n = a × b, one of them must be ≤ √n.</p>
+<p class="a">هذا غربال إراتوستينس، عمره أكثر من 2000 سنة. امسح مضاعفات 2، ثم 3، ثم 5، ثم 7. حتى 120 يكفي أن تتوقف عند 7، لأن <bdi class="m">11 × 11 = 121</bdi> أكبر من 120.</p>
+<p class="e">This is the sieve of Eratosthenes, more than 2,000 years old. Cross out the multiples of 2, then 3, 5 and 7. Up to 120 you can stop at 7, because <bdi class="m">11 × 11 = 121</bdi> is already past 120.</p>
+<p class="a"><b class="k">القاعدة المهمة:</b> لتعرف هل n أولي، يكفي تجربة القسمة حتى <bdi class="m">√n</bdi>. إذا كان <bdi class="m">n = a × b</bdi>، فأحدهما لا بد أن يكون أصغر من <bdi class="m">√n</bdi> أو يساويه.</p>
+<p class="e"><b class="k">The key rule:</b> to test n, try divisors only up to <bdi class="m">√n</bdi>. If <bdi class="m">n = a × b</bdi>, one of them must be <bdi class="m">≤ √n</bdi>.</p>
 <p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">لا تحتاج أن تختبر كل القواسم. يكفي أن تصل إلى الجذر التربيعي.</span><span class="e">You never need to test every divisor. The square root is enough.</span></p></div><div class="lab"><div class="row" id="sb"></div><div class="g" id="sieve" style="grid-template-columns:repeat(12,1fr);margin-top:10px"></div><p class="say" id="o2" aria-live="polite"></p></div></div></section>
 
 <section class="stage s2" id="st2"><div class="in"><div class="num">2</div><div><h2><span class="a">المحطة ٢ · الأنماط</span><span class="e">Stop 2 · Patterns</span></h2><p><span class="a">متوسط · نرسم الأعداد فتظهر خطوط وأعمدة لم نتوقعها.</span><span class="e">Medium · Draw the numbers and unexpected lines and columns appear.</span></p></div></div></section>
 <section id="c3" class="band"><div class="in two"><div>
 <h2><span class="a">٣. على الحلزون، الأوليات تصطف في خطوط</span><span class="e">3. On a spiral, the primes line up</span></h2>
-<p class="a">ضع العدد n على بعد √n من المركز وبزاوية دورة كاملة لكل √n. هذا حلزون ساكس (1994)، ابن عمّ حلزون أولام (1963). لوّن الأوليات، وستراها تتجمع على منحنيات.</p>
-<p class="e">Place n at distance √n from the centre, one full turn per unit of √n. This is the Sacks spiral (1994), cousin of the Ulam spiral (1963). Colour the primes and they gather along curves.</p>
-<p class="a">كل لفة تبدأ بمربع، لذلك تقع الأعداد k² + c على خط، و k² + k + c على خط آخر. أشهرها معادلة أويلر <bdi>k² + k + 41</bdi>: أولية لكل k من 0 إلى 39، ثم تفشل عند 40 لأن الناتج 41².</p>
-<p class="e">Each turn starts at a square, so numbers k² + c sit on one curve and k² + k + c on another. The famous one is Euler's <bdi>k² + k + 41</bdi>: prime for every k from 0 to 39, failing at 40 because it gives 41².</p>
+<p class="a">ضع العدد n على بعد <bdi class="m">√n</bdi> من المركز وبزاوية دورة كاملة لكل <bdi class="m">√n</bdi>. هذا حلزون ساكس (1994)، ابن عمّ حلزون أولام (1963). لوّن الأوليات، وستراها تتجمع على منحنيات.</p>
+<p class="e">Place n at distance <bdi class="m">√n</bdi> from the centre, one full turn per unit of <bdi class="m">√n</bdi>. This is the Sacks spiral (1994), cousin of the Ulam spiral (1963). Colour the primes and they gather along curves.</p>
+<p class="a">كل لفة تبدأ بمربع، لذلك تقع الأعداد <bdi class="m">k² + c</bdi> على خط، و <bdi class="m">k² + k + c</bdi> على خط آخر. أشهرها معادلة أويلر <bdi><bdi class="m">k² + k + 41</bdi>: أولية لكل k من 0 إلى 39، ثم تفشل عند 40 لأن الناتج <bdi class="m">41²</bdi>.</p>
+<p class="e">Each turn starts at a square, so numbers <bdi class="m">k² + c</bdi> sit on one curve and <bdi class="m">k² + k + c</bdi> on another. The famous one is Euler's <bdi><bdi class="m">k² + k + 41</bdi>: prime for every k from 0 to 39, failing at 40 because it gives <bdi class="m">41²</bdi>.</p>
 <p><a href="spiral.html"><span class="a">افتح الأداة الكاملة: حلزون حتى مليون، ومخروط، وأسطوانة، وتضاريس ←</span><span class="e">Open the full tool: a spiral to one million, plus cone, cylinder and landscape →</span></a></p>
 <p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">الأوليات ليست رذاذاً عشوائياً: منحنى أويلر أغنى بالأوليات بحوالي 8 مرات من المتوسط.</span><span class="e">Primes are not random spray: Euler's curve is about 8 times richer in primes than average.</span></p></div><div class="lab"><canvas id="sp" style="aspect-ratio:1" aria-label="Sacks spiral"></canvas>
 <div class="row"><label for="spN" class="a">حتى</label><label for="spN" class="e">Up to</label><input id="spN" type="range" min="2" max="5" step="0.05" value="4" aria-label="spiral size"><output id="spO" class="n"></output></div>
@@ -126,9 +127,9 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 <p class="a">إذا شارك رقم العمود m في قاسم، فكل أعداد العمود تقبل القسمة عليه، فلا أولي فيه، إلا القاسم نفسه إن كان أولياً. فيظهر <b class="k">قانون الأعمدة الثلاثة</b>:</p>
 <p class="e">If the column number shares a factor with m, every number in that column is divisible by it, so no prime can live there, except that factor itself. That gives the <b class="k">three-column law</b>:</p>
 <div class="scroll"><table><tr><th><span class="a">العمود</span><span class="e">Column</span></th><th><span class="a">عدده</span><span class="e">How many</span></th></tr>
-<tr><td><span class="chip">●</span> <span class="a">فيه أوليات كثيرة</span><span class="e">many primes</span></td><td><b>φ(m)</b> <span class="note a">دالة أويلر</span><span class="note e">Euler's totient</span></td></tr>
-<tr><td><span class="chip y">●</span> <span class="a">أولي واحد فقط</span><span class="e">exactly one prime</span></td><td><b>ω(m)</b> <span class="note a">عدد قواسم m الأولية</span><span class="note e">distinct prime factors of m</span></td></tr>
-<tr><td><span class="chip c">●</span> <span class="a">فارغ</span><span class="e">empty</span></td><td><b>m − φ(m) − ω(m)</b></td></tr></table></div>
+<tr><td><span class="chip">●</span> <span class="a">فيه أوليات كثيرة</span><span class="e">many primes</span></td><td><b><bdi class="m">φ(m)</bdi></b> <span class="note a">دالة أويلر</span><span class="note e">Euler's totient</span></td></tr>
+<tr><td><span class="chip y">●</span> <span class="a">أولي واحد فقط</span><span class="e">exactly one prime</span></td><td><b><bdi class="m">ω(m)</bdi></b> <span class="note a">عدد قواسم m الأولية</span><span class="note e">distinct prime factors of m</span></td></tr>
+<tr><td><span class="chip c">●</span> <span class="a">فارغ</span><span class="e">empty</span></td><td><b><bdi class="m">m − <bdi class="m">φ(m)</bdi> − <bdi class="m">ω(m)</bdi></b></td></tr></table></div>
 <p class="note"><span class="a">تحققنا منه على كل لفة من 1 إلى 1000 بالأوليات حتى مليون: صحيح في 1000 من 1000.</span><span class="e">Checked on every m from 1 to 1000 with the primes up to one million: true in 1000 of 1000.</span></p>
 <p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">في لفة 42، يستحيل أن يظهر أولي في 27 عموداً من 42. وفي لفة 41 المجاورة، لا يوجد عمود فارغ واحد.</span><span class="e">With 42 per turn, no prime can ever appear in 27 of the 42 columns. With 41, not a single column is empty.</span></p></div><div class="lab">
 <div class="row"><label for="m4" class="a">أرقام اللفة</label><label for="m4" class="e">Numbers per turn</label><input id="m4" type="number" min="1" max="1000" value="42"><button data-m="14">14</button><button data-m="30">30</button><button data-m="41">41</button><button data-m="42">42</button><button data-m="840">840</button></div>
@@ -141,11 +142,11 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 
 <section class="stage s3" id="st3"><div class="in"><div class="num">3</div><div><h2><span class="a">المحطة ٣ · المعادلة</span><span class="e">Stop 3 · The formula</span></h2><p><span class="a">أعمق · نحوّل النمط إلى معادلة، ونختبرها حتى مليار.</span><span class="e">Deeper · Turn the pattern into a formula and test it to a billion.</span></p></div></div></section>
 <section id="c5" class="band"><div class="in two"><div>
-<h2><span class="a">٥. المعادلة: <bdi>p = 30k + r</bdi></span><span class="e">5. The formula: <bdi>p = 30k + r</bdi></span></h2>
-<p class="a">في لفة 30 = 2 × 3 × 5، الأعمدة الحمراء ثمانية فقط: <b class="k">1، 7، 11، 13، 17، 19، 23، 29</b>. إذن كل عدد أولي بعد 5 على الصورة 30k + r.</p>
-<p class="e">With 30 = 2 × 3 × 5 numbers per turn, only eight columns are red: <b class="k">1, 7, 11, 13, 17, 19, 23, 29</b>. So every prime after 5 has the form 30k + r.</p>
-<p class="a">لكن ليس كل ما تولّده المعادلة أولياً: 30 × 1 + 19 = 49 = 7 × 7. لذلك نضيف شرطاً: الناتج لا يقبل القسمة على أي أولي من 7 حتى جذره. القسمة على 2 و3 و5 لا نحتاجها أصلاً.</p>
-<p class="e">But not everything it produces is prime: 30 × 1 + 19 = 49 = 7 × 7. So we add one condition: no prime from 7 up to its square root divides it. Division by 2, 3 and 5 is never needed.</p>
+<h2><span class="a">٥. المعادلة: <bdi><bdi class="m">p = <bdi class="m">30k + r</bdi></bdi></span><span class="e">5. The formula: <bdi><bdi class="m">p = <bdi class="m">30k + r</bdi></bdi></span></h2>
+<p class="a">في لفة 30 = 2 × 3 × 5، الأعمدة الحمراء ثمانية فقط: <b class="k">1، 7، 11، 13، 17، 19، 23، 29</b>. إذن كل عدد أولي بعد 5 على الصورة <bdi class="m">30k + r</bdi>.</p>
+<p class="e">With 30 = 2 × 3 × 5 numbers per turn, only eight columns are red: <b class="k">1, 7, 11, 13, 17, 19, 23, 29</b>. So every prime after 5 has the form <bdi class="m">30k + r</bdi>.</p>
+<p class="a">لكن ليس كل ما تولّده المعادلة أولياً: <bdi class="m">30 × 1 + 19 = 49 = 7 × 7</bdi>. لذلك نضيف شرطاً: الناتج لا يقبل القسمة على أي أولي من 7 حتى جذره. القسمة على 2 و3 و5 لا نحتاجها أصلاً.</p>
+<p class="e">But not everything it produces is prime: <bdi class="m">30 × 1 + 19 = 49 = 7 × 7</bdi>. So we add one condition: no prime from 7 up to its square root divides it. Division by 2, 3 and 5 is never needed.</p>
 <p class="a"><b class="k">الفائدة:</b> نفحص 8 أعداد من كل 30، أي 27%. اسمها في الرياضيات <b>تحليل العجلة</b>.</p>
 <p class="e"><b class="k">The payoff:</b> we test 8 numbers in every 30, about 27%. Mathematicians call this <b>wheel factorisation</b>.</p>
 <p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">نستبعد 73% من الأعداد دون أن نختبرها أصلاً.</span><span class="e">We rule out 73% of all numbers without testing them at all.</span></p></div><div class="lab">
@@ -171,8 +172,8 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 
 <section id="c7" class="band"><div class="in two"><div>
 <h2><span class="a">٧. أي عمود يكسب؟ سباق تشيبيشيف</span><span class="e">7. Which column wins? Chebyshev's race</span></h2>
-<p class="a">الأعمدة تتعادل على المدى الطويل (مبرهنة ديريشليه، 1837)، لكن الفرق الصغير له نمط: العمود الذي رقمه <b>ليس مربعاً</b> يتقدم في الغالب. في لفة 4، العمود 3 يسبق العمود 1 معظم الطريق، لأن 1 = 1².</p>
-<p class="e">Columns even out in the long run (Dirichlet's theorem, 1837), yet the small gap has a pattern: the column whose number is <b>not a square</b> usually leads. With 4 per turn, column 3 stays ahead of column 1 most of the way, because 1 = 1².</p>
+<p class="a">الأعمدة تتعادل على المدى الطويل (مبرهنة ديريشليه، 1837)، لكن الفرق الصغير له نمط: العمود الذي رقمه <b>ليس مربعاً</b> يتقدم في الغالب. في لفة 4، العمود 3 يسبق العمود 1 معظم الطريق، لأن <bdi class="m">1 = 1²</bdi>.</p>
+<p class="e">Columns even out in the long run (Dirichlet's theorem, 1837), yet the small gap has a pattern: the column whose number is <b>not a square</b> usually leads. With 4 per turn, column 3 stays ahead of column 1 most of the way, because <bdi class="m">1 = 1²</bdi>.</p>
 <p class="a">من 998 لفة (3 إلى 1000)، الأعمدة غير المربعة كسبت في <b class="k">921 (92%)</b> حتى مليون. لاحظه تشيبيشيف سنة 1853، وفسّره Rubinstein و Sarnak سنة 1994.</p>
 <p class="e">Across 998 turn lengths (3 to 1000), non-square columns won in <b class="k">921 (92%)</b> up to one million. Chebyshev noticed it in 1853; Rubinstein and Sarnak explained it in 1994.</p>
 <p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">حتى في التعادل يوجد انحياز خفي، والمربعات تتأخر دائماً تقريباً.</span><span class="e">Even a tie hides a bias: squares nearly always trail.</span></p></div><div class="lab">
@@ -211,13 +212,13 @@ header.top nav a{flex:none;color:var(--iv);text-decoration:none;font-size:13px;p
 
 <section id="c9" class="band"><div class="in two"><div>
 <h2><span class="a">٩. هل توجد معادلة سحرية؟</span><span class="e">9. Is there a magic formula?</span></h2>
-<p class="a"><b class="k">لا توجد كثيرة حدود</b> مثل an² + bn + c تعطي أوليات فقط، وهذا مثبت. حتى معادلة أويلر تفشل عند 40.</p>
-<p class="e"><b class="k">No polynomial</b> like an² + bn + c gives only primes; that is proved. Even Euler's fails at 40.</p>
-<p class="a">لكن توجد معادلة صحيحة تماماً، مبنية على مبرهنة ويلسون: n + 1 أولي إذا وفقط إذا كان n! يترك باقياً n عند قسمته على n + 1.</p>
-<p class="e">There is, however, a perfectly correct one, built on Wilson's theorem: n + 1 is prime exactly when n! leaves remainder n on division by n + 1.</p>
-<p style="font-size:20px;direction:ltr;text-align:center"><bdi>f(n) = 2 + (n − 1) · ⌊ (n! mod (n+1)) / n ⌋</bdi></p>
-<p class="a">تعطي n + 1 إن كان أولياً، وإلا 2. أي كل الأوليات، وفقط الأوليات. لكنها غير عملية: n! يكبر بسرعة رهيبة. جرّبها وانظر طول n!.</p>
-<p class="e">It returns n + 1 when that is prime, and 2 otherwise: every prime and nothing else. It is hopeless in practice because n! explodes. Try it and watch the length of n!.</p>
+<p class="a"><b class="k">لا توجد كثيرة حدود</b> مثل <bdi class="m">an² + bn + c</bdi> تعطي أوليات فقط، وهذا مثبت. حتى معادلة أويلر تفشل عند 40.</p>
+<p class="e"><b class="k">No polynomial</b> like <bdi class="m">an² + bn + c</bdi> gives only primes; that is proved. Even Euler's fails at 40.</p>
+<p class="a">لكن توجد معادلة صحيحة تماماً، مبنية على مبرهنة ويلسون: <bdi class="m">n + 1</bdi> أولي إذا وفقط إذا كان <bdi class="m">n!</bdi> يترك باقياً n عند قسمته على <bdi class="m">n + 1</bdi>.</p>
+<p class="e">There is, however, a perfectly correct one, built on Wilson's theorem: <bdi class="m">n + 1</bdi> is prime exactly when <bdi class="m">n!</bdi> leaves remainder n on division by <bdi class="m">n + 1</bdi>.</p>
+<p style="font-size:20px;direction:ltr;text-align:center"><bdi>f(n) = 2 + (n − 1) · ⌊ (<bdi class="m">n!</bdi> mod (n+1)) / n ⌋</bdi></p>
+<p class="a">تعطي <bdi class="m">n + 1</bdi> إن كان أولياً، وإلا 2. أي كل الأوليات، وفقط الأوليات. لكنها غير عملية: <bdi class="m">n!</bdi> يكبر بسرعة رهيبة. جرّبها وانظر طول <bdi class="m">n!</bdi>.</p>
+<p class="e">It returns <bdi class="m">n + 1</bdi> when that is prime, and 2 otherwise: every prime and nothing else. It is hopeless in practice because <bdi class="m">n!</bdi> explodes. Try it and watch the length of <bdi class="m">n!</bdi>.</p>
 <p class="disc"><b class="a">اكتشاف: </b><b class="e">Discovery: </b><span class="a">توجد معادلة تولّد الأوليات فقط، لكنها أبطأ من العدّ واحداً واحداً.</span><span class="e">A formula that produces only primes exists, yet it is slower than counting one by one.</span></p></div><div class="lab">
 <div class="row"><label for="w9">n</label><input id="w9" type="number" min="1" max="3000" value="10"><input id="w9r" type="range" min="1" max="3000" value="10" aria-label="n"></div>
 <p class="say" id="o9" aria-live="polite"></p><div id="w9l" class="row"></div></div></div></section>
