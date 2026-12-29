@@ -44,19 +44,22 @@ button.go{background:var(--sun);color:#3b2a00}
 #lang{min-height:40px;background:#fff;color:var(--ink);font-size:16px}
 .hero{background:linear-gradient(180deg,var(--sky),#7cc6ff);color:#fff;overflow:hidden;position:relative}
 .hero p{font-size:22px}
-.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:x;gap:10px;margin-top:16px}
 .map a{background:#fff;color:var(--ink);text-decoration:none;border-radius:18px;padding:10px 8px;text-align:center;font-weight:700;font-size:16px;line-height:1.3;box-shadow:0 5px 0 #0002}
 .map a i{display:block;font-style:normal;font-size:26px;font-weight:800;color:var(--sea)}
 .map a.done{background:var(--sun)}
 @media(max-width:560px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #robot{width:min(360px,80%);margin:auto;display:block;animation:bob 3s ease-in-out infinite}
 </style>
-<div class="top"><b><span class="a">مغامرة الأعداد الأولية</span><span class="e">The Prime Number Adventure</span></b><span id="stars">★ 0 / 24</span><button id="lang" data-x>العربية</button></div>
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20"></canvas>
+<div class="top"><b><span class="a">مغامرة الأعداد الأولية</span><span class="e">The Prime Number Adventure</span></b><span id="stars">💎 0/11 · ★ 0/33</span><button id="lang" data-x>العربية</button></div>
 
 <section class="hero band"><div class="in two"><div>
 <h1><span class="a">أهلاً يا مكتشف!</span><span class="e">Hello, explorer!</span></h1>
-<p class="a">أنا <b>بريمو</b>، روبوت يحب الأعداد. هناك أعداد عنيدة جداً لا تنقسم إلا على 1 وعلى نفسها، اسمها <b>الأعداد الأولية</b>. هيا نصطادها معاً في 8 مراحل، ونجمع النجوم!</p>
-<p class="e">I'm <b>Primo</b>, a robot who loves numbers. Some numbers are so stubborn they only divide by 1 and themselves. They're called <b>prime numbers</b>. Let's hunt them together through 8 levels and collect stars!</p>
+<p class="a">أنا <b>بريمو</b>، روبوت يحب الأعداد. هناك أعداد عنيدة جداً لا تنقسم إلا على 1 وعلى نفسها، اسمها <b>الأعداد الأولية</b>. هيا نصطادها معاً!</p>
+<p class="a" style="background:#ffffff26;border-radius:16px;padding:10px 14px"><b>القصة:</b> تحطمت سفينة بريمو على <b>جزيرة الأعداد</b>! ليعود إلى بيته يحتاج <b>11 بلورة أولية</b> مخبأة في 11 محطة. كل محطة تفوز بها تعيد بلورة 💎. المحطة الأخيرة فيها الوحش الكبير: متاهة الأعداد!</p>
+<p class="e">I'm <b>Primo</b>, a robot who loves numbers. Some numbers are so stubborn they only divide by 1 and themselves. They're called <b>prime numbers</b>. Let's hunt them together!</p>
+<p class="e" style="background:#ffffff26;border-radius:16px;padding:10px 14px"><b>The story:</b> Primo's ship crashed on <b>Number Island</b>! To get home he needs <b>11 prime crystals</b> hidden at 11 stations. Every station you win brings back a crystal 💎. The last station holds the big boss: the Number Maze!</p>
 <div class="map" id="map"></div>
 </div>
 <svg id="robot" viewBox="0 0 220 240" aria-label="Primo the robot">
@@ -82,7 +85,7 @@ button.go{background:var(--sun);color:#3b2a00}
 </div></div></section>
 <style>#blocks{display:grid;gap:4px;direction:ltr;margin:12px auto;width:max-content;max-width:100%}#blocks i{width:var(--b,26px);height:var(--b,26px);border-radius:6px;background:var(--sky);box-shadow:inset 0 -4px 0 #0002}#blocks i.x{background:#ffb3bf}</style>
 <section id="L1" class="band"><div class="in two"><div>
-<span class="lvl"><span class="a">المرحلة 1</span><span class="e">Level 1</span></span>
+<span class="lvl"><span class="a">المحطة 1</span><span class="e">Station 1</span></span>
 <h2><span class="a">مكعبات بريمو</span><span class="e">Primo's blocks</span></h2>
 <p class="a">معك مكعبات. حاول ترتيبها في <b>مستطيل</b> له أكثر من صف واحد، بدون أن يتبقى مكعب وحده. إذا لم ينجح أي مستطيل، فالعدد <b>أولي</b>!</p>
 <p class="e">You have some blocks. Try to arrange them in a <b>rectangle</b> with more than one row, with no block left over. If no rectangle works, the number is <b>prime</b>!</p>
@@ -94,7 +97,7 @@ button.go{background:var(--sun);color:#3b2a00}
 
 <style>#sv{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;direction:ltr}#sv button{min-height:40px;min-width:0;padding:0;border-radius:10px;font-size:17px;box-shadow:0 3px 0 #0002}#sv .gone{opacity:.18;transform:scale(.85)}#sv .pr{background:var(--sun)}#sv .bad{background:#ffb3bf}</style>
 <section id="L2" class="band" style="background:#e9f6ff"><div class="in two"><div>
-<span class="lvl"><span class="a">المرحلة 2</span><span class="e">Level 2</span></span>
+<span class="lvl"><span class="a">المحطة 2</span><span class="e">Station 2</span></span>
 <h2><span class="a">الغربال السحري</span><span class="e">The magic sieve</span></h2>
 <p class="a">قبل أكثر من 2000 سنة، اخترع العالم إراتوستينس طريقة ذكية: <b>امسح المضاعفات!</b> المس كل مضاعفات العدد المضيء لتختفي. ما يبقى في النهاية كله أعداد أولية.</p>
 <p class="e">Over 2,000 years ago, a scientist named Eratosthenes invented a clever trick: <b>wipe out the multiples!</b> Tap every multiple of the glowing number to make it vanish. Whatever survives is prime.</p>
@@ -105,7 +108,7 @@ button.go{background:var(--sun);color:#3b2a00}
 
 <style>#pond{position:relative;height:340px;border-radius:20px;background:linear-gradient(#8fd3ff,#3aa6ff);overflow:hidden;touch-action:manipulation}#pond button{position:absolute;border-radius:50%;width:64px;height:64px;min-height:0;padding:0;font-size:22px;background:radial-gradient(circle at 30% 30%,#fff,#d7efff 60%,#a8dbff);color:var(--ink);box-shadow:0 4px 10px #0003}#pond .ok{background:var(--grass);color:#fff}#pond .no{background:var(--coral);color:#fff}.bar{height:14px;border-radius:7px;background:#0001;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--coral);width:100%}</style>
 <section id="L3" class="band"><div class="in two"><div>
-<span class="lvl"><span class="a">المرحلة 3</span><span class="e">Level 3</span></span>
+<span class="lvl"><span class="a">المحطة 3</span><span class="e">Station 3</span></span>
 <h2><span class="a">صيد الفقاعات</span><span class="e">Bubble catch</span></h2>
 <p class="a">الفقاعات تطير! المس الفقاعات التي فيها <b>أعداد أولية فقط</b>. كل صيد صحيح +1، وكل خطأ −1. معك 40 ثانية. هل تصل إلى 15؟</p>
 <p class="e">Bubbles are floating! Tap only the bubbles with <b>prime numbers</b>. Each right catch is +1, each mistake −1. You have 40 seconds. Can you reach 15?</p>
@@ -116,7 +119,7 @@ button.go{background:var(--sun);color:#3b2a00}
 
 <style>#six{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;direction:ltr}#six div{aspect-ratio:1.5;border-radius:10px;display:grid;place-items:center;background:#f1ece0;font-size:17px}#six .p{background:var(--coral);color:#fff;font-weight:800}#cols6{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;direction:ltr;margin-top:6px}#cols6 button{min-width:0;padding:0;font-size:15px}#cols6 [aria-pressed=true]{background:var(--sun)}</style>
 <section id="L4" class="band" style="background:#fff1f3"><div class="in two"><div>
-<span class="lvl"><span class="a">المرحلة 4</span><span class="e">Level 4</span></span>
+<span class="lvl"><span class="a">المحطة 4</span><span class="e">Station 4</span></span>
 <h2><span class="a">سرّ الرقم 6</span><span class="e">The secret of 6</span></h2>
 <p class="a">رتّب بريمو الأعداد في صفوف، كل صف فيه 6. الأعداد الأولية باللون الأحمر. <b>لغز:</b> في أي عمودين تختبئ كل الأعداد الأولية بعد 3؟ اختر العمودين ثم اضغط «تحقق».</p>
 <p class="e">Primo lined the numbers up in rows of 6. Primes are red. <b>Puzzle:</b> which two columns hide every prime after 3? Pick the two columns, then press "Check".</p>
@@ -125,7 +128,7 @@ button.go{background:var(--sun);color:#3b2a00}
 
 <style>#tw{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;direction:ltr}#tw button{min-height:40px;min-width:0;padding:0;border-radius:10px;font-size:17px;box-shadow:0 3px 0 #0002}#tw .p{background:#ffe9a8}#tw .sel{background:var(--sky);color:#fff}#tw .found{background:var(--grass);color:#fff}</style>
 <section id="L5" class="band"><div class="in two"><div>
-<span class="lvl"><span class="a">المرحلة 5</span><span class="e">Level 5</span></span>
+<span class="lvl"><span class="a">المحطة 5</span><span class="e">Station 5</span></span>
 <h2><span class="a">ابحث عن التوائم</span><span class="e">Find the twins</span></h2>
 <p class="a">التوأمان عددان أوليان بينهما 2 فقط، مثل <b>11 و13</b>. الأوليات ملوّنة بالأصفر. المس عددين توأمين لتجد الزوج. هناك <b>8 أزواج</b> حتى 100. هل تجدها كلها؟</p>
 <p class="e">Twin primes are two primes just 2 apart, like <b>11 and 13</b>. The primes are shaded yellow. Tap two twins to find a pair. There are <b>8 pairs</b> up to 100. Can you find them all?</p>
@@ -134,7 +137,7 @@ button.go{background:var(--sun);color:#3b2a00}
 
 <style>#gb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;direction:ltr}#gb button{min-width:58px;font-size:20px;background:#e9f6ff}#gb [aria-pressed=true]{background:var(--sky);color:#fff}.target{font-size:44px;font-weight:800;color:var(--plum);direction:ltr;text-align:center}</style>
 <section id="L6" class="band" style="background:#f2edff"><div class="in two"><div>
-<span class="lvl"><span class="a">المرحلة 6</span><span class="e">Level 6</span></span>
+<span class="lvl"><span class="a">المحطة 6</span><span class="e">Station 6</span></span>
 <h2><span class="a">لغز جولدباخ</span><span class="e">Goldbach's puzzle</span></h2>
 <p class="a">سنة 1742 لاحظ رجل اسمه جولدباخ شيئاً عجيباً: كل عدد زوجي أكبر من 2 يمكن كتابته كمجموع <b>عددين أوليين</b>. اختر عددين أوليين مجموعهما يساوي الهدف.</p>
 <p class="e">In 1742 a man named Goldbach noticed something amazing: every even number above 2 seems to be the sum of <b>two primes</b>. Pick two primes that add up to the target.</p>
@@ -144,7 +147,7 @@ button.go{background:var(--sun);color:#3b2a00}
 
 <style>.lock{font-size:46px;font-weight:800;text-align:center;direction:ltr;color:var(--sea);letter-spacing:2px}</style>
 <section id="L7" class="band"><div class="in two"><div>
-<span class="lvl"><span class="a">المرحلة 7</span><span class="e">Level 7</span></span>
+<span class="lvl"><span class="a">المحطة 7</span><span class="e">Station 7</span></span>
 <h2><span class="a">اكسر الخزنة السرية</span><span class="e">Crack the secret safe</span></h2>
 <p class="a">الخزنة مقفلة برقم سري هو حاصل ضرب <b>عددين أوليين</b>. لفتحها، اكتشف العددين! ضرب عددين سهل جداً، لكن البحث عنهما صعب. هكذا تحمي الأعداد الأولية رسائلنا على الإنترنت.</p>
 <p class="e">The safe is locked with a secret number: the product of <b>two primes</b>. To open it, find the two primes! Multiplying is easy, but finding them back is hard. That's how primes protect our messages on the internet.</p>
@@ -154,7 +157,7 @@ button.go{background:var(--sun);color:#3b2a00}
 
 <style>#spk{width:100%;aspect-ratio:1;max-width:420px;display:block;margin:auto;border-radius:50%;background:#1d2a44}</style>
 <section id="L8" class="band" style="background:#1d2a44;color:#fff"><div class="in two"><div>
-<span class="lvl" style="background:var(--sun);color:#3b2a00"><span class="a">المرحلة 8</span><span class="e">Level 8</span></span>
+<span class="lvl" style="background:var(--sun);color:#3b2a00"><span class="a">المحطة 8</span><span class="e">Station 8</span></span>
 <h2><span class="a">حلزون النجوم</span><span class="e">The star spiral</span></h2>
 <p class="a">ضع كل عدد على حلزون يدور ويكبر، وأضئ الأعداد الأولية كالنجوم. اضغط «شغّل» وراقب. <b>سؤال:</b> هل النجوم متناثرة عشوائياً، أم ترى خطوطاً؟</p>
 <p class="e">Put every number on a spiral that turns and grows, and light up the primes like stars. Press "Play" and watch. <b>Question:</b> are the stars scattered randomly, or do you see lines?</p>
@@ -165,6 +168,31 @@ button.go{background:var(--sun);color:#3b2a00}
 
 <style>.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.facts div{background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 0 #0001}.facts b{display:block;font-size:30px;color:var(--coral);direction:ltr;text-align:start}
 #cert{background:#fff;border:8px solid var(--sun);border-radius:26px;padding:26px;text-align:center;max-width:620px;margin:auto}#cert h2{color:var(--sea)}#cert input{height:52px;border:3px solid #cfd8e8;border-radius:14px;text-align:center;font-size:22px;width:min(320px,100%)}</style>
+<style>.q9{font-size:64px;font-weight:800;text-align:center;direction:ltr;color:var(--plum)}.streak{font-weight:800;color:var(--coral);direction:ltr}
+#tree{display:grid;gap:8px;justify-items:center;direction:ltr;margin:10px 0}#tree div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#tree span{border-radius:12px;padding:4px 12px;font-weight:800;font-size:22px;background:#ece6d8}#tree span.p{background:var(--coral);color:#fff}
+#maze{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;direction:ltr;max-width:420px;margin:auto}#maze button{min-width:0;min-height:0;aspect-ratio:1;padding:0;font-size:17px;border-radius:10px;background:#e9f6ff;color:var(--ink)}#L11 #z11{color:var(--ink)}#maze .on{background:var(--grass);color:#fff}#maze .me{outline:4px solid var(--sun)}#maze .end{box-shadow:inset 0 0 0 3px var(--plum)}#maze .boom{background:var(--coral);color:#fff}</style>
+<section id="L9" class="band" style="background:#e9fbf1"><div class="in two"><div>
+<span class="lvl"><span class="a">المحطة 9</span><span class="e">Station 9</span></span>
+<h2><span class="a">سباق: أولي أم لا؟</span><span class="e">Race: prime or not?</span></h2>
+<p class="a">10 أسئلة سريعة. كل إجابة صحيحة متتالية تزيد <b>السلسلة</b> 🔥. اجمع سلسلة من 5 لتربح وسام «النجم السريع».</p>
+<p class="e">10 quick questions. Every right answer in a row grows your <b>streak</b> 🔥. Reach a streak of 5 to win the "Speed star" badge.</p>
+<div class="fact"><span class="a"><b>خدعة المحترفين:</b> اجمع أرقام العدد. لو المجموع يقبل القسمة على 3، فالعدد كذلك.</span><span class="e"><b>Pro trick:</b> add up the digits. If the sum divides by 3, so does the number.</span></div>
+</div><div class="game"><div class="row" style="justify-content:space-between"><span id="q9n" class="n"></span><span class="streak" id="q9s"></span></div><div class="q9" id="q9">?</div>
+<div class="row" style="justify-content:center"><button class="go" data-q9="1"><span class="a">أولي</span><span class="e">Prime</span></button><button class="go" data-q9="0" style="background:var(--grass);color:#fff"><span class="a">ليس أولياً</span><span class="e">Not prime</span></button><button id="q9r"><span class="a">من جديد</span><span class="e">Again</span></button></div>
+<p class="msg" id="m9" aria-live="polite"></p></div></div></section>
+<section id="L10" class="band"><div class="in two"><div>
+<span class="lvl"><span class="a">المحطة 10</span><span class="e">Station 10</span></span>
+<h2><span class="a">شجرة العوامل</span><span class="e">The factor tree</span></h2>
+<p class="a">كل عدد شجرة جذورها أعداد أولية. اختر عدداً يقسم الرقم الرمادي لتكسره إلى فرعين. استمر حتى تصبح كل الأوراق حمراء (أولية).</p>
+<p class="e">Every number is a tree whose roots are primes. Pick a number that divides the grey number to split it into two branches. Keep going until every leaf is red (prime).</p>
+</div><div class="game"><div id="tree"></div><div class="row" id="t10b" style="justify-content:center"></div>
+<div class="row" style="justify-content:center;margin-top:8px"><button id="t10n"><span class="a">شجرة جديدة</span><span class="e">New tree</span></button></div><p class="msg" id="m10" aria-live="polite"></p></div></div></section>
+<section id="L11" class="band" style="background:#2b1d55;color:#fff"><div class="in two"><div>
+<span class="lvl" style="background:var(--coral)"><span class="a">المحطة 11 · الوحش الكبير</span><span class="e">Station 11 · The big boss</span></span>
+<h2><span class="a">متاهة الأعداد</span><span class="e">The Number Maze</span></h2>
+<p class="a">بريمو في الزاوية الصفراء، والسفينة في الزاوية البنفسجية. تحرك إلى مربع مجاور (فوق، تحت، يمين، يسار). <b>الأوليات فقط أرض آمنة!</b> لو دست على عدد غير أولي، تبدأ من جديد.</p>
+<p class="e">Primo is in the yellow corner and the ship is in the purple one. Step to a neighbouring square (up, down, left, right). <b>Only primes are safe ground!</b> Step on a non-prime and you start again.</p>
+</div><div class="game" style="background:#3a2a70"><div id="maze"></div><div class="row" style="justify-content:center;margin-top:10px"><button id="z11"><span class="a">متاهة جديدة</span><span class="e">New maze</span></button></div><p class="msg" id="m11" aria-live="polite" style="color:#fff"></p></div></div></section>
 <section id="facts" class="band" style="background:#e9fbf1"><div class="in">
 <h2><span class="a">هل تعلم؟</span><span class="e">Did you know?</span></h2>
 <div class="facts">
@@ -183,6 +211,7 @@ button.go{background:var(--sun);color:#3b2a00}
 <p><input id="nm" type="text" maxlength="30" aria-label="name"></p>
 <p id="cn" style="font-size:34px;font-weight:800;margin:auto;color:var(--coral)"></p>
 <p id="cs" style="margin:auto"></p>
+<div id="badges" class="row" style="justify-content:center;margin-top:10px"></div>
 <p class="fact" style="margin:14px auto 0"><span class="a">العلماء ما زالوا يبحثون عن أجوبة أسئلة الأعداد الأولية. استمر في السؤال: ربما يكون الاكتشاف القادم لك!</span><span class="e">Scientists are still searching for answers about primes. Keep asking: the next discovery might be yours!</span></p>
 <p class="note" style="font-size:15px;margin:12px auto 0"><a href="index.html"><span class="a">للكبار: الرحلة الكاملة مع المعادلات والأبحاث ←</span><span class="e">For grown-ups: the full journey with formulas and research →</span></a></p>
 </div></div></section>
@@ -195,10 +224,13 @@ const isP=n=>n>1&&n<=MAX&&S[n]===1,P=[];for(let i=2;i<=MAX;i++)if(S[i])P.push(i)
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 // stars: 3 per level
 let ST={};try{ST=JSON.parse(localStorage.getItem('kidstars'))||{}}catch{}
-const LV=[['L1','مكعبات','Blocks'],['L2','الغربال','Sieve'],['L3','الفقاعات','Bubbles'],['L4','سر 6','Secret of 6'],['L5','التوائم','Twins'],['L6','جولدباخ','Goldbach'],['L7','الخزنة','Safe'],['L8','الحلزون','Spiral']];
-function star(l,n){ST[l]=Math.max(ST[l]||0,Math.min(3,n));try{localStorage.setItem('kidstars',JSON.stringify(ST))}catch{}stars()}
-function stars(){const s=Object.values(ST).reduce((a,b)=>a+b,0);$('stars').textContent='★ '+s+' / 24';
-  $('map').innerHTML=LV.map(([id,a,e],i)=>`<a href="#${id}" class="${ST[id]?'done':''}"><i>${i+1}</i>${t(a,e)}<br>${'★'.repeat(ST[id]||0)}${'☆'.repeat(3-(ST[id]||0))}</a>`).join('');cert()}
+const LV=[['L1','مكعبات','Blocks'],['L2','الغربال','Sieve'],['L3','الفقاعات','Bubbles'],['L4','سر 6','Secret of 6'],['L5','التوائم','Twins'],['L6','جولدباخ','Goldbach'],['L7','الخزنة','Safe'],['L8','الحلزون','Spiral'],['L9','السباق','Race'],['L10','الشجرة','Tree'],['L11','المتاهة','Maze']];
+let BD={};try{BD=JSON.parse(localStorage.getItem('kidbadges'))||{}}catch{}
+const BADGES=[['first','🥉','أول بلورة','First crystal'],['speed','⚡','النجم السريع','Speed star'],['tree','🌳','بستاني العوامل','Tree master'],['maze','🗝️','بطل المتاهة','Maze hero'],['all','🏆','منقذ الجزيرة','Island saviour']];
+function badge(k){if(BD[k])return;BD[k]=1;try{localStorage.setItem('kidbadges',JSON.stringify(BD))}catch{}cert()}
+function star(l,n){const was=ST[l]||0;ST[l]=Math.max(was,Math.min(3,n));if(n>0&&!was){confetti();badge('first')}if(LV.every(([id])=>ST[id]))badge('all');try{localStorage.setItem('kidstars',JSON.stringify(ST))}catch{}stars()}
+function stars(){const s=Object.values(ST).reduce((a,b)=>a+b,0),c=LV.filter(([id])=>ST[id]).length;$('stars').textContent='💎 '+c+'/11 · ★ '+s+'/33';
+  $('map').innerHTML=LV.map(([id,a,e],i)=>`<a href="#${id}" class="${ST[id]?'done':''}"><i>${ST[id]?'💎':i+1}</i>${t(a,e)}<br>${'★'.repeat(ST[id]||0)}${'☆'.repeat(3-(ST[id]||0))}</a>`).join('');cert()}
 const say=(id,a,e,good)=>{const m=$(id);m.innerHTML=t(a,e);m.style.color=good===true?'#1f9e5c':good===false?'#e23d55':'';m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop')};
 
 // L1 blocks
@@ -280,10 +312,48 @@ ro.observe($('spk'));
 
 // certificate
 function cert(){const s=Object.values(ST).reduce((a,b)=>a+b,0),nm=$('nm').value.trim();$('cn').textContent=nm;
-  $('cs').innerHTML=t(`جمعت <b>${s}</b> من 24 نجمة. ${s>=20?'أنت مكتشف أعداد أولية حقيقي! 🏆':s>=10?'رائع! أكمل المراحل لتصبح مكتشفاً كاملاً.':'العب المراحل لتجمع النجوم!'}`,`You collected <b>${s}</b> of 24 stars. ${s>=20?'You are a true Prime Explorer! 🏆':s>=10?'Great! Finish the levels to become a full explorer.':'Play the levels to collect stars!'}`)}
+  const c=LV.filter(([id])=>ST[id]).length;$('badges').innerHTML=BADGES.map(([k,i,a,e])=>`<span style="border-radius:14px;padding:6px 12px;background:${BD[k]?'#ffd23f':'#eee'};opacity:${BD[k]?1:.45};font-weight:700">${i} ${t(a,e)}</span>`).join('');
+  $('cs').innerHTML=t(`أعدت <b>${c}</b> من 11 بلورة، وجمعت <b>${s}</b> من 33 نجمة. ${s>=27?'أنت مكتشف أعداد أولية حقيقي! 🏆':s>=12?'رائع! أكمل المحطات لتعيد كل البلورات.':'العب المراحل لتجمع النجوم!'}`,`You brought back <b>${c}</b> of 11 crystals and collected <b>${s}</b> of 33 stars. ${s>=27?'You are a true Prime Explorer! 🏆':s>=12?'Great! Finish the stations to bring back every crystal.':'Play the levels to collect stars!'}`)}
 $('nm').oninput=()=>{try{localStorage.setItem('kidname',$('nm').value)}catch{}cert()};try{$('nm').value=localStorage.getItem('kidname')||''}catch{}
 
-function all(){stars();L1();L2();L4();L5();L6();L7();cert();if(!$('m3').textContent)say('m3','اضغط «ابدأ»!','Press "Start"!')}
+// confetti
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('fx'),d=devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;const g=c.getContext('2d');g.scale(d,d);
+  const cols=['#ffd23f','#ff5d73','#2fbf71','#3aa6ff','#8a5cff'],ps=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:Math.random()*-12-3,c:cols[Math.random()*5|0],s:4+Math.random()*6,r:Math.random()*6}));let f=0;
+  const step=()=>{g.clearRect(0,0,innerWidth,innerHeight);for(const p of ps){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);g.restore()}if(++f<90)requestAnimationFrame(step);else g.clearRect(0,0,innerWidth,innerHeight)};step()}
+
+// L9 race
+let q9=[],q9i=0,q9ok=0,q9st=0,q9best=0;
+function L9new(){const pool=[];for(let n=11;n<200;n+=2)if(n%5)pool.push(n);q9=Array.from({length:10},()=>rnd(pool));q9i=q9ok=q9st=q9best=0;L9()}
+function L9(){$('q9').textContent=q9i<10?q9[q9i]:'🏁';$('q9n').textContent=`${Math.min(q9i+1,10)} / 10`;$('q9s').textContent=q9st?'🔥 '+q9st:''}
+document.querySelectorAll('[data-q9]').forEach(b=>b.onclick=()=>{if(q9i>=10)return;const n=q9[q9i],ok=(b.dataset.q9==='1')===isP(n);q9st=ok?q9st+1:0;q9best=Math.max(q9best,q9st);q9ok+=ok;
+  say('m9',ok?`صح! ${isP(n)?n+' أولي.':n+' = '+fa(n)}`:`لا: ${isP(n)?n+' أولي.':n+' = '+fa(n)}`,ok?`Right! ${isP(n)?n+' is prime.':n+' = '+fa(n)}`:`No: ${isP(n)?n+' is prime.':n+' = '+fa(n)}`,ok);if(q9best>=5)badge('speed');
+  q9i++;L9();if(q9i===10){star('L9',q9ok>=9?3:q9ok>=7?2:q9ok>=5?1:0);say('m9',`انتهى السباق: ${q9ok} من 10، وأطول سلسلة ${q9best} 🔥`,`Race over: ${q9ok} of 10, longest streak ${q9best} 🔥`,q9ok>=7)}});
+$('q9r').onclick=()=>{L9new();$('m9').textContent=''};
+
+// L10 factor tree
+const T10=[12,18,24,30,36,40,45,48,60,72,84,90,96,100,120,126,144,180,210,360];let tree=[],trees10=0;
+function L10new(){tree=[[rnd(T10)]];L10()}
+function L10(){const leaves=tree[tree.length-1];$('tree').innerHTML=tree.map(row=>`<div>${row.map(n=>`<span class="${isP(n)?'p':''}">${n}</span>`).join('<b>×</b>')}</div>`).join('');
+  const k=leaves.findIndex(n=>!isP(n));if(k<0){$('t10b').innerHTML='';trees10++;star('L10',trees10>=3?3:trees10);if(trees10>=3)badge('tree');say('m10',`كل الأوراق أولية! ${tree[0][0]} = ${leaves.slice().sort((a,b)=>a-b).join(' × ')} ⭐`,`Every leaf is prime! ${tree[0][0]} = ${leaves.slice().sort((a,b)=>a-b).join(' × ')} ⭐`,true);return}
+  const n=leaves[k],ds=[];for(let d=2;d<n;d++)if(n%d===0&&d*d<=n)ds.push(d);
+  $('t10b').innerHTML=`<span style="font-weight:700">${t('اكسر','Split')} ${n}:</span> `+ds.map(d=>`<button data-d="${d}">${d} × ${n/d}</button>`).join('')}
+$('t10b').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const leaves=tree[tree.length-1],k=leaves.findIndex(n=>!isP(n)),n=leaves[k],d=+b.dataset.d;tree.push([...leaves.slice(0,k),d,n/d,...leaves.slice(k+1)]);$('m10').textContent='';L10()};
+$('t10n').onclick=()=>{L10new();$('m10').textContent=''};
+
+// L11 maze: a random safe path of primes from corner to corner, the rest mostly composites
+const Z=7;let zg=[],zp=0,zway=[];
+function L11new(){for(;;){let path=[0],cur=0,seen=new Set([0]);while(cur!==Z*Z-1&&path.length<40){const x=cur%Z,y=cur/Z|0,opt=[[1,0],[0,1],[1,0],[0,1],[-1,0],[0,-1]].map(([dx,dy])=>[x+dx,y+dy]).filter(([a,b])=>a>=0&&b>=0&&a<Z&&b<Z&&!seen.has(b*Z+a));if(!opt.length)break;const [a,b]=rnd(opt);cur=b*Z+a;seen.add(cur);path.push(cur)}
+  if(cur===Z*Z-1){zway=path;break}}
+  const pr=P.filter(p=>p>10&&p<100),co=[];for(let n=10;n<100;n++)if(!isP(n))co.push(n);
+  zg=Array.from({length:Z*Z},(_,i)=>zway.includes(i)?rnd(pr):Math.random()<.18?rnd(pr):rnd(co));zp=0;L11()}
+let zbeen=new Set([0]);
+function L11(){$('maze').innerHTML=zg.map((n,i)=>`<button data-z="${i}" class="${i===zp?'me ':''}${zbeen.has(i)?'on ':''}${i===Z*Z-1?'end':''}">${i===Z*Z-1&&zp!==i?'🚀':n}</button>`).join('')}
+$('maze').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const i=+b.dataset.z,x=i%Z,y=i/Z|0,px=zp%Z,py=zp/Z|0;if(Math.abs(x-px)+Math.abs(y-py)!==1)return say('m11','خطوة واحدة فقط إلى مربع مجاور!','One step to a neighbouring square only!',false);
+  if(i===Z*Z-1||isP(zg[i])){zp=i;zbeen.add(i);L11();if(i===Z*Z-1){star('L11',3);badge('maze');say('m11','وصلت إلى السفينة! بريمو يشكرك 🚀💎','You reached the ship! Primo thanks you 🚀💎',true)}else say('m11',`${zg[i]} أولي، أرض آمنة.`,`${zg[i]} is prime: safe ground.`,true)}
+  else{b.classList.add('boom');say('m11',`${zg[i]} = ${fa(zg[i])} ليس أولياً! عدت إلى البداية.`,`${zg[i]} = ${fa(zg[i])} is not prime! Back to the start.`,false);setTimeout(()=>{zp=0;zbeen=new Set([0]);L11()},700)}};
+$('z11').onclick=()=>{zbeen=new Set([0]);L11new();$('m11').textContent=''};
+
+function all(){stars();if(!q9.length)L9new();else L9();if(!tree.length)L10new();else L10();if(!zg.length)L11new();else L11();L1();L2();L4();L5();L6();L7();cert();if(!$('m3').textContent)say('m3','اضغط «ابدأ»!','Press "Start"!')}
 $('lang').onclick=()=>{const en=document.documentElement.classList.toggle('en');document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';document.title=en?'The Prime Number Adventure':'مغامرة الأعداد الأولية';try{localStorage.setItem('lang',en?'en':'ar')}catch{}all()};
 try{if(localStorage.getItem('lang')==='ar')$('lang').click();else all()}catch{all()}
 }
