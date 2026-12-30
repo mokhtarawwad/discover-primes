@@ -54,7 +54,7 @@ details.why bdi.m{white-space:normal}ol.refs{direction:ltr;text-align:left;font-
 <li>Riemann, B. (1859). Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse; von Mangoldt, H. (1895), the explicit formula for ψ(x).</li>
 <li>Stopple, J. Riemann's explicit formula (animation). <a href="https://web.math.ucsb.edu/~stopple/explicit">↗</a></li>
 <li>Watkins, M. The prime counting function from the first 100 zeta zeros (animation). <a href="https://empslocal.ex.ac.uk/people/staff/mrwatkin/zeta/pianim.htm">↗</a></li>
-<li>du Sautoy, M. (2003). The Music of the Primes. HarperCollins.</li><li>Zeta zeros computed with mpmath (Johansson, F., mpmath library).</li>
+<li>Sanderson, G. (2017). Pi hiding in prime regularities. 3Blue1Brown. <a href="https://www.3blue1brown.com/lessons/leibniz-formula">↗</a></li><li>Jacobi, C. G. J. (1829). Fundamenta nova theoriae functionum ellipticarum (the two-squares formula r₂(N) = 4 Σ χ(d)).</li><li>du Sautoy, M. (2003). The Music of the Primes. HarperCollins.</li><li>Zeta zeros computed with mpmath (Johansson, F., mpmath library).</li>
 </ol>
 <p style="color:var(--soft);font-size:14px"><span class="a">صُنع بمساعدة Claude من Anthropic.</span><span class="e">Made with the help of Claude by Anthropic.</span></p>
 </main>
@@ -80,7 +80,7 @@ function addZoom(){const c=document.getElementById('cv');if(!c||c.dataset.z)retu
 let running=false,onStop=null;const stop=()=>{cancelAnimationFrame(raf);clearInterval(timer);running=false;onStop&&onStop()};const stopSpin=()=>{cancelAnimationFrame(spinRaf);spinOn=false};
 const toggle=(id,label,start)=>{const b=$(id),lab=()=>{b.innerHTML=running?`⏸ ${t('إيقاف مؤقت','Pause')}`:`▶ ${label}`};onStop=lab;b.onclick=()=>{if(running)stop();else{running=true;start();lab()}};lab()};
 const why=(a,e)=>`<details class="why" open><summary>${t('لماذا؟ خطوة بخطوة','Why? Step by step')}</summary><ol>${(L()?e:a).map(x=>'<li>'+x+'</li>').join('')}</ol></details>`;
-const TABS=[['اللبنات','Building blocks'],['الحلزون القطبي','Polar spirals'],['حلزون أولام','Ulam spiral'],['الفجوات','Gaps'],['موسيقى الأوليات','Music of the primes'],['اسمع الأوليات','Hear the primes']];
+const TABS=[['اللبنات','Building blocks'],['الحلزون القطبي','Polar spirals'],['حلزون أولام','Ulam spiral'],['الفجوات','Gaps'],['موسيقى الأوليات','Music of the primes'],['اسمع الأوليات','Hear the primes'],['π في الأوليات','π in the primes']];
 
 // ---------- 1 factorization diagrams ----------
 let fN=60;
@@ -231,12 +231,47 @@ function tab5(){$('panel').innerHTML=`<h2>${t('6. موسيقى من الأعدا
   if($('mz'))$('mz').oninput=e=>{mZ=+e.target.value;$('mzv').textContent=mZ;if(running)chord();draw()};
   draw();return draw}
 
-const FN=[tab0,tab1,tab2,tab3,tab4,tab5];let cur=null;
+// ---------- 7 pi hiding in prime regularities ----------
+let lN=25,lR=10;
+const chi=d=>d%2===0?0:(d%4===1?1:-1);
+function r2(n){let c=0;for(let a=-Math.floor(Math.sqrt(n));a*a<=n;a++){const b2=n-a*a,b=Math.round(Math.sqrt(b2));if(b*b===b2)c+=b===0?1:2}return c}
+function tab6(){setTimeout(addZoom);$('panel').innerHTML=`<h2>${t('7. π مختبئ في الأعداد الأولية (صيغة لايبنتز)','7. Pi hiding in the primes (the Leibniz formula)')}</h2>
+<p class="saw">${t('<b>غرانت ساندرسون (3Blue1Brown)، 2017:</b> المتسلسلة <bdi class="m">1 − 1/3 + 1/5 − 1/7 + … = π/4</bdi> (صيغة لايبنتز، Leibniz formula) لا تبدو مرتبطة بالدوائر. لكن خلفها دائرة وأعداد أولية: عدد نقاط الشبكة (lattice points) على دائرة نصف قطرها <bdi class="m">√N</bdi> يتحدد من تحليل N إلى عوامله الأولية.','<b>Grant Sanderson (3Blue1Brown), 2017:</b> the series <bdi class="m">1 − 1/3 + 1/5 − 1/7 + … = π/4</bdi> (the Leibniz formula) seems unrelated to circles. Behind it hide a circle and the primes: the number of lattice points on a circle of radius <bdi class="m">√N</bdi> is decided by the prime factors of N.')}</p>
+<div class="row"><label>N = <b id="lv" style="display:inline-block;min-width:2.5em">${lN}</b> <input id="lr" type="range" min="1" max="200" value="${lN}"></label>${[5,25,45,65,125,3,21].map(n=>`<button data-ln="${n}">${n}</button>`).join('')}</div>
+<canvas id="cv" style="height:min(80vw,420px)"></canvas><p class="cap" id="cap"></p><div id="wy"></div>
+<h3 style="margin-top:18px">${t('من الدائرة إلى π: اجمع كل النقاط داخل دائرة نصف قطرها R','From the circle to π: add up every point inside a circle of radius R')}</h3>
+<div class="row"><label>R = <b id="lRv" style="display:inline-block;min-width:2.5em">${lR}</b> <input id="lRr" type="range" min="2" max="150" value="${lR}"></label><button class="go" id="lp"></button><button id="lh">🔊 ${t('اسمع المجموع يقترب من π','Hear the sum close in on π')}</button></div>
+<canvas id="cv2" style="height:150px"></canvas><p class="cap" id="cap2"></p>`;
+  const steps=n=>{const f=fac(n),c={};f.forEach(p=>c[p]=(c[p]||0)+1);let r=4,zero=false;const rows=[];
+    for(const p of Object.keys(c).map(Number)){const k=c[p];if(p===2)rows.push(t(`<bdi class="m">2<sup>${k}</sup></bdi>: العدد 2 = (1 + i)(1 − i) لا يغيّر العدد ← ×1`,`<bdi class="m">2<sup>${k}</sup></bdi>: 2 = (1 + i)(1 − i) changes nothing → ×1`));
+      else if(p%4===1){r*=k+1;rows.push(t(`<bdi class="m">${p}<sup>${k}</sup></bdi>: ${p} يترك باقي 1 على 4، فينقسم إلى عددين أوليين غاوسيين (Gaussian primes) مترافقين ← ×(${k} + 1) = ×${k+1}`,`<bdi class="m">${p}<sup>${k}</sup></bdi>: ${p} leaves remainder 1 mod 4, so it splits into two conjugate Gaussian primes → ×(${k} + 1) = ×${k+1}`))}
+      else{if(k%2){zero=true;rows.push(t(`<bdi class="m">${p}<sup>${k}</sup></bdi>: ${p} يترك باقي 3 على 4، فيبقى أولياً غاوسياً ولا ينقسم، وأسّه فردي ← ×0`,`<bdi class="m">${p}<sup>${k}</sup></bdi>: ${p} leaves remainder 3 mod 4, stays a Gaussian prime and does not split; odd power → ×0`))}else rows.push(t(`<bdi class="m">${p}<sup>${k}</sup></bdi>: باقي 3 على 4 لكن أسّه زوجي ← ×1`,`<bdi class="m">${p}<sup>${k}</sup></bdi>: remainder 3 mod 4 but an even power → ×1`))}}
+    return{r:zero?0:r,rows,f}};
+  const draw=()=>{const[g,w,h]=sized($('cv'));g.fillStyle='#0b2d31';g.fillRect(0,0,w,h);const rr=Math.sqrt(lN),L=Math.ceil(rr)+1,sc=Math.min(w,h)/2/(L+.5),cx=w/2,cy=h/2;
+    g.strokeStyle='#ffffff22';g.lineWidth=1;for(let i=-L;i<=L;i++){g.beginPath();g.moveTo(cx+i*sc,cy-L*sc);g.lineTo(cx+i*sc,cy+L*sc);g.stroke();g.beginPath();g.moveTo(cx-L*sc,cy+i*sc);g.lineTo(cx+L*sc,cy+i*sc);g.stroke()}
+    g.strokeStyle='#ffc94a';g.lineWidth=2;g.beginPath();g.arc(cx,cy,rr*sc,0,7);g.stroke();let pts=[];
+    for(let a=-L;a<=L;a++)for(let b=-L;b<=L;b++){const on=a*a+b*b===lN;g.fillStyle=on?'#ff5d73':'#ffffff30';g.beginPath();g.arc(cx+a*sc,cy-b*sc,on?Math.max(4,sc*.18):Math.max(1.5,sc*.06),0,7);g.fill();if(on)pts.push(`(${a}, ${b})`)}
+    const S6=steps(lN),bf=r2(lN);$('lv').textContent=lN;
+    $('cap').innerHTML=t(`على الدائرة <bdi class="m">a² + b² = ${lN}</bdi>: <b>${bf}</b> نقطة شبكة بالعدّ المباشر${pts.length&&pts.length<=16?': '+pts.join('، '):''}. والقاعدة الأولية تعطي ${S6.r} ${S6.r===bf?'✓':'✗'}.`,`On the circle <bdi class="m">a² + b² = ${lN}</bdi>: <b>${bf}</b> lattice points by direct count${pts.length&&pts.length<=16?': '+pts.join(', '):''}. The prime rule gives ${S6.r} ${S6.r===bf?'✓':'✗'}.`);
+    $('wy').innerHTML=`<details class="why" open><summary>${t('القاعدة خطوة بخطوة','The rule, step by step')}</summary><ol><li>${t(`نقطة الشبكة (a, b) على الدائرة تعني <bdi class="m">a² + b² = ${lN}</bdi>، أي <bdi class="m">(a + bi)(a − bi) = ${lN}</bdi> في الأعداد الصحيحة الغاوسية (Gaussian integers).`,`A lattice point (a, b) on the circle means <bdi class="m">a² + b² = ${lN}</bdi>, that is <bdi class="m">(a + bi)(a − bi) = ${lN}</bdi> in the Gaussian integers.`)}</li><li>${t(`نحلّل ${lN} إلى عوامل أولية: <bdi class="m">${lN} = ${S6.f.join(' × ')||'1'}</bdi>، ونبدأ بـ 4 (الاتجاهات الأربعة: الضرب في 1، i، −1، −i).`,`Factor ${lN}: <bdi class="m">${lN} = ${S6.f.join(' × ')||'1'}</bdi>, and start from 4 (the four turns: multiply by 1, i, −1, −i).`)}</li>${S6.rows.map(x=>`<li>${x}</li>`).join('')}<li>${t(`النتيجة: <bdi class="m">4 × … = ${S6.r}</bdi> نقطة. وبصيغة واحدة: <bdi class="m">4 × Σ χ(d)</bdi> على قواسم N، حيث <bdi class="m">χ(d) = 1, 0, −1, 0</bdi> حسب باقي d على 4 (Dirichlet character χ mod 4).`,`Result: <bdi class="m">4 × … = ${S6.r}</bdi> points. In one formula: <bdi class="m">4 × Σ χ(d)</bdi> over the divisors d of N, where <bdi class="m">χ(d) = 1, 0, −1, 0</bdi> by d mod 4 (the Dirichlet character χ mod 4).`)}</li></ol></details>`};
+  const draw2=()=>{const[g,w,h]=sized($('cv2'));g.fillStyle='#0b2d31';g.fillRect(0,0,w,h);const R2=lR*lR;let tot=1;for(let n=1;n<=R2;n++)tot+=r2(n);
+    let ls=0;const K=R2,pts=[];for(let d=1;d<=K;d++){ls+=chi(d)/d;if(d%2===1&&d<=399)pts.push(4*ls)}
+    const X=i=>10+i/(pts.length-1)*(w-20),Y=v=>h/2-(v-Math.PI)*h*.9;g.strokeStyle='#ffffff40';g.beginPath();g.moveTo(10,Y(Math.PI));g.lineTo(w-10,Y(Math.PI));g.stroke();g.strokeStyle='#7fd4ff';g.lineWidth=1.5;g.beginPath();pts.forEach((v,i)=>i?g.lineTo(X(i),Y(Math.max(Math.PI-.5,Math.min(Math.PI+.5,v)))):g.moveTo(X(i),Y(v)));g.stroke();g.fillStyle='#fff';g.font='11px system-ui';g.fillText('π',14,Y(Math.PI)-4);
+    let lsR=0;for(let d=1;d<=R2;d++)lsR+=chi(d)/d;$('lRv').textContent=lR;
+    $('cap2').innerHTML=t(`داخل الدائرة <bdi class="m">R = ${lR}</bdi>: <b>${F(tot)}</b> نقطة (مع المركز)، و <bdi class="m">πR² = ${F(Math.round(Math.PI*R2))}</bdi>. نجمع القاعدة على كل N حتى <bdi class="m">R² = ${F(R2)}</bdi>: كل قاسم d يظهر <bdi class="m">⌊R²/d⌋</bdi> مرة، فيصبح المجموع <bdi class="m">≈ 4R² (1 − 1/3 + 1/5 − …)</bdi>. وبمساواة الاثنين: <bdi class="m">π ≈ 4 (1 − 1/3 + 1/5 − …)</bdi> = ${(4*lsR).toFixed(5)} (الخط الأزرق يقترب من π).`,`Inside the circle <bdi class="m">R = ${lR}</bdi>: <b>${F(tot)}</b> points (with the centre), and <bdi class="m">πR² = ${F(Math.round(Math.PI*R2))}</bdi>. Add the rule over every N up to <bdi class="m">R² = ${F(R2)}</bdi>: each divisor d appears <bdi class="m">⌊R²/d⌋</bdi> times, so the total is <bdi class="m">≈ 4R² (1 − 1/3 + 1/5 − …)</bdi>. Setting the two equal: <bdi class="m">π ≈ 4 (1 − 1/3 + 1/5 − …)</bdi> = ${(4*lsR).toFixed(5)} (the blue line closes in on π).`)};
+  const both=()=>{draw();draw2()};
+  $('lr').oninput=e=>{lN=+e.target.value;draw()};document.querySelectorAll('[data-ln]').forEach(b=>b.onclick=()=>{lN=+b.dataset.ln;$('lr').value=lN;draw()});
+  $('lRr').oninput=e=>{stop();lR=+e.target.value;draw2()};
+  toggle('lp',t('كبّر R','Grow R'),()=>{if(lR>=150)lR=2;timer=setInterval(()=>{lR=Math.min(150,lR+2);$('lRr').value=lR;draw2();if(lR>=150)stop()},200)});
+  $('lh').onclick=()=>{const c=actx(),o=c.createOscillator(),gg=c.createGain(),t0=c.currentTime;o.type='sine';gg.gain.value=.2;o.connect(gg).connect(c.destination);let s4=0;for(let k=0;k<60;k++){s4+=4*(k%2?-1:1)/(2*k+1);o.frequency.setValueAtTime(110*s4,t0+k*.1)}o.frequency.setValueAtTime(110*Math.PI,t0+6.2);gg.gain.setValueAtTime(.2,t0+6.6);gg.gain.exponentialRampToValueAtTime(.001,t0+7.2);o.start(t0);o.stop(t0+7.3);osc.push(o);$('cap2').innerHTML+=t(' 🔊 النغمة = 110 × المجموع الجزئي هرتز: تقفز فوق π وتحته، ثم تستقر على <bdi class="m">110π ≈ 345.6</bdi> هرتز، وآخر ثانية هي π نفسها.',' 🔊 Pitch = 110 × the partial sum in Hz: it jumps above and below π, then settles at <bdi class="m">110π ≈ 345.6</bdi> Hz; the last second is π itself.')};
+  both();return both}
+
+const FN=[tab0,tab1,tab2,tab3,tab4,tab5,tab6];let cur=null;
 function render(){onStop=null;stopSpin();Z=1;PX=PY=0;$('tabs').innerHTML=TABS.map((x,i)=>`<button data-t="${i}" role="tab" aria-pressed="${i===TAB}">${i+1}. ${t(x[0],x[1])}</button>`).join('');document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{stop();TAB=+b.dataset.t;history.replaceState(null,'','#'+TAB);render()});cur=FN[TAB]();addZoom()}
 addEventListener('resize',()=>cur&&cur());
 function setLang(en){const h=document.documentElement;h.classList.toggle('en',en);h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';document.title=en?'Prime atlas: how mathematicians see the primes':'أطلس الأعداد الأولية: كيف يرى العلماء الأوليات';render()}
 $('lang').onclick=()=>{stop();setLang(!L())};
-const h=+location.hash.slice(1);if(h>=0&&h<6)TAB=h;
+const h=+location.hash.slice(1);if(h>=0&&h<7)TAB=h;
 setLang(new URLSearchParams(location.search).get('lang')!=='ar');
 window.__atlas={go:i=>{TAB=i;render()}};
 }
