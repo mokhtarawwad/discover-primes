@@ -224,6 +224,35 @@ def count_fast(n):
     return int(lg[1])
 
 
+def count_columns(n):
+    """عدد الأوليات الأكبر من 5 حتى n في كل عمود 30k + r بدون سردها.
+    نفس طريقة Lucy، لكن بجدول لكل عمود: عند حذف مضاعفات p، العمود c يأخذ من العمود c × p⁻¹ (mod 30).
+    تريليون يأخذ حوالي 20 دقيقة. تُرجع قاموساً {r: العدد}."""
+    import numpy as np
+    from math import isqrt
+    R=[1,7,11,13,17,19,23,29]; RI={r:i for i,r in enumerate(R)}
+    r=isqrt(n); idx=np.arange(r+1,dtype=np.int64)
+    def cnt(v,c):  # integers 2..v with v ≡ c (mod 30)
+        k=(v-c)//30+1; k=np.where(v>=c,k,0)
+        return k-(1 if c==1 else 0)
+    sm=np.stack([cnt(idx,c) for c in R]); sm=np.maximum(sm,0)
+    q=np.zeros(r+1,dtype=np.int64); q[1:]=n//idx[1:]
+    lg=np.stack([cnt(q,c) for c in R]); lg[:,0]=0; lg=np.maximum(lg,0)
+    for p in range(7,r+1):
+        cp=RI.get(p%30)
+        if cp is None or sm[cp,p]==sm[cp,p-1]: continue
+        inv=pow(p,-1,30); src=[RI[(c*inv)%30] for c in R]
+        sp=sm[src,p-1][:,None]; p2=p*p; lim=min(r,n//p2)
+        i=idx[1:lim+1]; d=i*p; small=d<=r
+        sub=np.empty((8,lim),dtype=np.int64)
+        sub[:,small]=lg[src][:,d[small]]
+        sub[:,~small]=sm[src][:,n//d[~small]]
+        lg[:,1:lim+1]-=sub-sp
+        if p2<=r:
+            v=idx[p2:]; sm[:,p2:]-=sm[src][:,v//p]-sp
+    return {c:int(lg[i,1]) for i,c in enumerate(R)}
+
+
 # ---------- القاعدة، الإصدار 2 ----------
 
 def is_prime_mr(n):

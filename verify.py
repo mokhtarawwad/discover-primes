@@ -9,7 +9,7 @@ import sys
 import time
 from math import gcd, isqrt
 
-from prime_wheel import expected_count, primes_v2, shifted_columns, count_fast, count_upto, is_prime, last_primes, primes, primes_between, primes_upto, red_columns
+from prime_wheel import count_columns, expected_count, primes_v2, shifted_columns, count_fast, count_upto, is_prime, last_primes, primes, primes_between, primes_upto, red_columns
 
 LIMIT = int(float(sys.argv[1])) if len(sys.argv) > 1 else 1_000_000_000
 
@@ -84,6 +84,16 @@ def main():
         total = count_fast(x)
         last = primes_between(x - 1000, x - 1)[-1]
         say(f"| {x:,} | {total:,} | {known:,} | {'✅' if total == known else '❌'} | {time.time() - t:.1f} ث | {last:,} |")
+    say()
+
+    say("### الأعمدة الثمانية واحداً واحداً (count_columns)")
+    say()
+    say("| حتى | 1 | 7 | 11 | 13 | 17 | 19 | 23 | 29 | المجموع + 3 = العد السريع؟ | أكبر فرق بين عمودين |")
+    say("|---:|---:|---:|---:|---:|---:|---:|---:|---:|:-:|---:|")
+    for e in (9, 10):
+        c = count_columns(10**e)
+        v = list(c.values())
+        say(f"| 10^{e} | " + " | ".join(f"{x:,}" for x in v) + f" | {'✅' if sum(v) + 3 == count_fast(10**e) else '❌'} | {(max(v) - min(v)) / (sum(v) / 8) * 100:.4f}% |")
     say()
 
     # 2ج) القاعدة، الإصدار 2: أعمدة متحركة + عجلة أكبر، مقابل الغربال المقطعي

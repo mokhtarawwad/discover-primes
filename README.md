@@ -198,6 +198,25 @@ How mathematicians got further: Meissel counted to $10^9$ by hand in the 1870s (
 
 The largest and smallest columns differ by 1,488 out of 6.36 million, **0.02%**, and the gap shrinks as the range grows (0.06% at 100 million). This is **Dirichlet's theorem** (1837): primes spread evenly across the red columns in the long run. The interactive page runs the same count to a billion in your browser in a few seconds.
 
+**The eight columns, counted one by one up to a trillion** (`count_columns`, the same Lucy method with one table per column; a trillion takes about 35 minutes):
+
+| Column | $10^{9}$ | $10^{10}$ | $10^{11}$ | $10^{12}$ |
+|---:|---:|---:|---:|---:|
+| 1 | 6,355,189 | 56,878,661 | 514,751,823 | 4,700,968,833 |
+| 7 | 6,356,475 | 56,881,453 | 514,763,437 | 4,701,002,681 |
+| 11 | 6,356,197 | 56,882,858 | 514,765,307 | 4,700,992,147 |
+| 13 | 6,356,062 | 56,883,199 | 514,753,678 | 4,700,984,929 |
+| 17 | 6,355,839 | 56,882,586 | 514,754,900 | 4,700,994,319 |
+| 19 | 6,354,987 | 56,879,810 | 514,749,730 | 4,700,977,077 |
+| 23 | 6,356,436 | 56,882,425 | 514,755,769 | 4,700,994,974 |
+| 29 | 6,356,346 | 56,881,516 | 514,760,166 | 4,700,997,055 |
+| **Total + 3 (for 2, 3, 5)** | **50,847,534** | **455,052,511** | **4,118,054,813** | **37,607,912,018** |
+| Largest − smallest | 1,488 (0.0234%) | 4,538 (0.0080%) | 15,577 (0.0030%) | 33,848 (0.0007%) |
+
+Each total matches the published prime count (OEIS A006880), so no prime above 5 falls outside the 8 columns, and none is counted twice. The gap between columns shrinks from 0.02% at a billion to **0.0007%** at a trillion: this is **Dirichlet's theorem** (1837), primes spread evenly over the columns in the long run.
+
+A small, real effect shows too: columns 1 and 19 are the two smallest in every row. They are the columns of perfect squares (every square that has no factor 2, 3 or 5 ends in column 1 or 19), and primes in these columns lag slightly behind the others. Mathematicians call this **Chebyshev's bias** (1853); Rubinstein and Sarnak measured it in 1994. The lag stays tiny and does not change the even split.
+
 Full results: [`results/results.md`](results/results.md)
 
 ## 9. Which column wins? Chebyshev's race
