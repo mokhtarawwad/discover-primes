@@ -56,7 +56,7 @@ Place n at distance √n from the centre, at angle 2π√n. This is the **Sacks 
 
 Each turn of the Sacks spiral starts at a square (1, 4, 9, 16, ...), so numbers of the form **k² + c** sit on one curve and **k² + k + c** on another. Some curves are very rich in primes. The most famous is **Euler's** (1772):
 
-$$f(k) = k^2 + k + 41$$
+<p align="center"><b>f(k) = k² + k + 41</b></p>
 
 It is prime for every k from 0 to 39, forty primes in a row, and fails at k = 40 because 40² + 40 + 41 = 41². Up to one million it gives **581 primes out of 1000 values** (58%), while about 7% of ordinary numbers in that range are prime.
 
@@ -105,15 +105,15 @@ What decides the number of empty columns is not the size of m, but **the small p
 
 With 30 = 2 × 3 × 5 per turn, only 8 of 30 columns are red:
 
-$$r \in \{1,\ 7,\ 11,\ 13,\ 17,\ 19,\ 23,\ 29\}$$
+<p align="center"><b>r ∈ {1, 7, 11, 13, 17, 19, 23, 29}</b></p>
 
 So **every prime above 5** has the form
 
-$$\boxed{p = 30k + r}, \quad k = 0, 1, 2, \dots$$
+<p align="center"><b>p = 30k + r ,   k = 0, 1, 2, …</b></p>
 
 Not everything the formula produces is prime: k = 1, r = 19 gives 49 = 7 × 7. So we add a condition:
 
-$$p \text{ is prime} \iff p \bmod q \neq 0 \text{ for every prime } 7 \le q \le \sqrt{p}$$
+<p align="center"><b>p is prime ⇔ p mod q ≠ 0 for every prime q with 7 ≤ q ≤ √p</b></p>
 
 Division by 2, 3 and 5 is never needed. The primes are {2, 3, 5} together with the values that pass the condition.
 
@@ -137,15 +137,15 @@ last_primes(10, 1_000_000_000)     # the last 10 primes below a billion
 
 ### 7b. The rule, version 2
 
-Testing the primes after $10^k$ (12,848 primes, $10^6$ to $10^{24}$) gave three facts, and each one improves the rule:
+Testing the primes after 10ᵏ (12,848 primes, 10⁶ to 10²⁴) gave three facts, and each one improves the rule:
 
 | Fact | What it adds to the rule |
 |---|---|
-| $10^k$ leaves remainder 10 on division by 30, so the distances $d$ to the primes after it fall in 8 classes only: 1, 3, 7, 9, 13, 19, 21, 27 | **Shifted columns:** from any start $N$, test only $N + d$ with $d \equiv r - N \pmod m$. No need to start from zero |
+| 10ᵏ leaves remainder 10 on division by 30, so the distances d to the primes after it fall in 8 classes only: 1, 3, 7, 9, 13, 19, 21, 27 | **Shifted columns:** from any start N, test only N + d with d ≡ r − N (mod m). No need to start from zero |
 | Adding 7 and 11 to 2, 3, 5 removes more columns | **A bigger wheel:** test 26.7% of numbers with 30, 22.9% with 210, 20.8% with 2310 |
-| Near $N$ about 1 number in $\ln N$ is prime | **An estimate:** expect about $w / \ln N$ primes in $w$ numbers |
+| Near N about 1 number in ln N is prime | **An estimate:** expect about w / ln N primes in w numbers |
 
-$$p = N + d,\quad d \equiv r - N \pmod m,\quad \gcd(r, m) = 1,\quad \text{then test } p$$
+<p align="center"><b>p = N + d ,   d ≡ r − N (mod m) ,   gcd(r, m) = 1 ,   then test p</b></p>
 
 The rule still gives **every** prime exactly, because every number in the red columns is tested. It cannot skip the test: each bigger wheel saves less than the one before, and which distance is prime next still looks random (the distances themselves are prime about as often as any small numbers, 20% against 21%).
 
@@ -157,7 +157,7 @@ primes_v2(10**12, 100_000, m=2310)      # (3,614 primes, 20,800 numbers tested)
 expected_count(10**12, 100_000)         # about 3,619
 ```
 
-Checked in `verify.py` against the segmented sieve: identical lists for all three wheels after $10^{12}$, after 2,500,000 and from 1. The article's range tool uses the same rule.
+Checked in `verify.py` against the segmented sieve: identical lists for all three wheels after 10¹², after 2,500,000 and from 1. The article's range tool uses the same rule.
 
 ## 8. Verification to one billion
 
@@ -172,15 +172,15 @@ Checked in `verify.py` against the segmented sieve: identical lists for all thre
 | 100,000,000,000 | 4,118,054,813 | 4,118,054,813 | ✅ |
 | 1,000,000,000,000 | **37,607,912,018** | **37,607,912,018** | ✅ |
 
-Rows above a billion use a second method, `count_fast` (Lucy Hedgehog's version of Legendre's counting idea). It counts primes without listing them, in about $n^{3/4}$ steps: a trillion takes about 4 seconds. Both methods agree at one billion.
+Rows above a billion use a second method, `count_fast` (Lucy Hedgehog's version of Legendre's counting idea). It counts primes without listing them, in about n<sup>3/4</sup> steps: a trillion takes about 4 seconds. Both methods agree at one billion.
 
-How mathematicians got further: Meissel counted to $10^9$ by hand in the 1870s (off by 56), Lehmer reached $10^{10}$ on a computer in 1959, Lagarias, Miller and Odlyzko reached $4 \times 10^{16}$ in 1985, and Deléglise and Rivat reached $10^{20}$ in 1996 (13 days on a DEC Alpha). Bohman's 1972 value of $\pi(10^{13})$ turned out 941 too small, which is why we check with two methods. Today the free program [primecount](https://github.com/kimwalisch/primecount) runs these algorithms. Sources in §17.
+How mathematicians got further: Meissel counted to 10⁹ by hand in the 1870s (off by 56), Lehmer reached 10¹⁰ on a computer in 1959, Lagarias, Miller and Odlyzko reached 4 × 10¹⁶ in 1985, and Deléglise and Rivat reached 10²⁰ in 1996 (13 days on a DEC Alpha). Bohman's 1972 value of π(10¹³) turned out 941 too small, which is why we check with two methods. Today the free program [primecount](https://github.com/kimwalisch/primecount) runs these algorithms. Sources in §17.
 
 - **Every number from 0 to one million:** `is_prime` and the generator agree with plain trial division and with sympy. Zero errors.
 - **Every turn length from 1 to 1000:** the generator returns the same 78,498 primes in the same order.
 - **Up to 100 million:** number-for-number match with an independent sieve.
 - **Up to one billion:** the count matches the published value, and the last prime below a billion is **999,999,937**.
-- **Up to one trillion:** 37,607,912,018 primes, matching the published value (OEIS A006880). The last prime below a trillion is **999,999,999,989**. You can run the same count in your browser in the article: it counts live up to $10^{14}$ (346,065,536,839 at $10^{13}$ and 3,204,941,750,802 at $10^{14}$, both checked against OEIS), and for $10^{15}$ to $10^{20}$ it shows the published count, Gauss's estimate li(x), and the last prime below each power, tested in the browser with Miller–Rabin. A second tool lists up to 1000 primes in any range up to $10^{24}$ using only the 8 columns 30k + r, so it tests about 27% of the numbers.
+- **Up to one trillion:** 37,607,912,018 primes, matching the published value (OEIS A006880). The last prime below a trillion is **999,999,999,989**. You can run the same count in your browser in the article: it counts live up to 10¹⁴ (346,065,536,839 at 10¹³ and 3,204,941,750,802 at 10¹⁴, both checked against OEIS), and for 10¹⁵ to 10²⁰ it shows the published count, Gauss's estimate li(x), and the last prime below each power, tested in the browser with Miller–Rabin. A second tool lists up to 1000 primes in any range up to 10²⁴ using only the 8 columns 30k + r, so it tests about 27% of the numbers.
 - **The last 1000 primes below a billion:** [`results/last_1000_primes_below_1e9.txt`](results/last_1000_primes_below_1e9.txt), from 999,979,129 to 999,999,937, each checked by sympy.
 
 **The eight columns up to a billion:**
@@ -200,7 +200,7 @@ The largest and smallest columns differ by 1,488 out of 6.36 million, **0.02%**,
 
 **The eight columns, counted one by one up to a trillion** (`count_columns`, the same Lucy method with one table per column; a trillion takes about 35 minutes):
 
-| Column | $10^{9}$ | $10^{10}$ | $10^{11}$ | $10^{12}$ |
+| Column | 10⁹ | 10¹⁰ | 10¹¹ | 10¹² |
 |---:|---:|---:|---:|---:|
 | 1 | 6,355,189 | 56,878,661 | 514,751,823 | 4,700,968,833 |
 | 7 | 6,356,475 | 56,881,453 | 514,763,437 | 4,701,002,681 |
@@ -285,7 +285,7 @@ Code: [`conjectures.py`](conjectures.py) · Output: [`results/conjectures.txt`](
 
 There is, though, an exactly correct formula built on **Wilson's theorem** (n + 1 is prime exactly when n! leaves remainder n mod n + 1):
 
-$$f(n) = 2 + (n-1)\left\lfloor \frac{n! \bmod (n+1)}{n} \right\rfloor$$
+<p align="center"><b>f(n) = 2 + (n − 1) × ⌊ (n! mod (n + 1)) ÷ n ⌋</b></p>
 
 It returns n + 1 when that is prime and 2 otherwise: every prime and nothing else. We checked it for every n up to 2999. It is useless in practice: reaching primes near a billion means computing (one billion)!, a number with more than 8 billion digits.
 

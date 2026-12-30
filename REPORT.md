@@ -10,7 +10,7 @@ Mokhtar Awwad, with the help of Claude by Anthropic · [github.com/mokhtarawwad/
 
 ### Abstract
 
-We started from a picture of the Sacks spiral and asked: does the distribution of primes have a structure that can be turned into a rule? We wrapped the numbers on a cylinder with `m` numbers per turn, sorted its columns into red, yellow and empty, and found that the number of red columns equals `φ(m)`, which we checked for every `m` from 1 to 1000. From this we wrote the rule `p = 30k + r` with a test, then a version 2 with shifted columns and bigger wheels. The rule reproduced the published prime counts exactly up to `10^14`, and we used it to test four conjectures up to one million. Finally we compared it with the prime number theorem: the rule gives every prime exactly; the theorem gives their number approximately and at once. All results are known: wheel factorisation, Dirichlet's theorem and Chebyshev's bias.
+We started from a picture of the Sacks spiral and asked: does the distribution of primes have a structure that can be turned into a rule? We wrapped the numbers on a cylinder with `m` numbers per turn, sorted its columns into red, yellow and empty, and found that the number of red columns equals `φ(m)`, which we checked for every `m` from 1 to 1000. From this we wrote the rule `p = 30k + r` with a test, then a version 2 with shifted columns and bigger wheels. The rule reproduced the published prime counts exactly up to 10¹⁴, and we used it to test four conjectures up to one million. Finally we compared it with the prime number theorem: the rule gives every prime exactly; the theorem gives their number approximately and at once. All results are known: wheel factorisation, Dirichlet's theorem and Chebyshev's bias.
 
 > **In plain words:** We lined the numbers up in rows of 30 and found that primes only live in 8 of the columns. That makes searching for them about 4 times faster, but it does not remove the need to test each number in those columns.
 
@@ -64,7 +64,7 @@ Adding 7, then 11, gives the wheel 210 (48 columns), then 2310 (480 columns).
 
 ### 3.4 Counting without listing
 
-The sieve lists every prime, so in the browser it stops around a billion. Beyond that we used the Lucy Hedgehog algorithm, a form of Legendre's idea: count what remains after removing multiples, in about `n^3/4` steps.
+The sieve lists every prime, so in the browser it stops around a billion. Beyond that we used the Lucy Hedgehog algorithm, a form of Legendre's idea: count what remains after removing multiples, in about n<sup>3/4</sup> steps.
 
 > **In plain words:** The rule says "only look here", and the test says "prime or not". For counting far out we use a trick that counts without writing every number down.
 
@@ -78,11 +78,11 @@ True for every `m` from 1 to 1000 with the primes up to one million (1000 of 100
 
 | Up to | Our count | Method | Published |
 |---|---|---|---|
-| 10^6 | 78,498 | rule + sieve | ✅ |
-| 10^9 | 50,847,534 | rule + segmented sieve | ✅ |
-| 10^12 | 37,607,912,018 | counting without listing | ✅ |
-| 10^13 | 346,065,536,839 | counting without listing | ✅ |
-| 10^14 | 3,204,941,750,802 | counting without listing | ✅ |
+| 10⁶ | 78,498 | rule + sieve | ✅ |
+| 10⁹ | 50,847,534 | rule + segmented sieve | ✅ |
+| 10¹² | 37,607,912,018 | counting without listing | ✅ |
+| 10¹³ | 346,065,536,839 | counting without listing | ✅ |
+| 10¹⁴ | 3,204,941,750,802 | counting without listing | ✅ |
 
 The last prime below a billion is 999,999,937, and below a trillion 999,999,999,989. Up to a billion the eight columns' shares differ by only 0.02%.
 
@@ -101,15 +101,15 @@ Across 998 turn lengths (3 to 1000), non-square columns won in 921 (92%) up to o
 
 ### 4.5 Distances after powers of 10, and version 2
 
-Across 12,848 primes after `10^k` (`10^6` to `10^24`), the distances fell into 8 classes mod 30, about 12.5% each, as the shifted columns predict. The distances themselves are prime 20% of the time, against 21% for small numbers of the same kind, so there is no pattern there. Version 2 gave the same 36,249 primes as sympy in the million numbers after `10^12`, testing 26.7%, 22.9% and 20.8% of the numbers with the wheels 30, 210 and 2310.
+Across 12,848 primes after 10ᵏ (10⁶ to 10²⁴), the distances fell into 8 classes mod 30, about 12.5% each, as the shifted columns predict. The distances themselves are prime 20% of the time, against 21% for small numbers of the same kind, so there is no pattern there. Version 2 gave the same 36,249 primes as sympy in the million numbers after 10¹², testing 26.7%, 22.9% and 20.8% of the numbers with the wheels 30, 210 and 2310.
 
 > **In plain words:** The rule never got a number wrong, from 1 to 100 trillion. And no conjecture failed up to one million. [Try it →](index.html#c6)
 
 ## 5. Verification
 
-Every number was checked in at least two independent ways: (1) every number up to one million against plain trial division and the sympy library; (2) a number-for-number match with an independent sieve up to 100 million; (3) the counts up to `10^14` against the published values in OEIS A006880; (4) the last 1000 primes below a billion against sympy; (5) the two methods (sieve and counting without listing) agree at one billion. To re-run: python3 verify.py and python3 conjectures.py.
+Every number was checked in at least two independent ways: (1) every number up to one million against plain trial division and the sympy library; (2) a number-for-number match with an independent sieve up to 100 million; (3) the counts up to 10¹⁴ against the published values in OEIS A006880; (4) the last 1000 primes below a billion against sympy; (5) the two methods (sieve and counting without listing) agree at one billion. To re-run: python3 verify.py and python3 conjectures.py.
 
-> **In plain words:** We trusted no number until it matched another source. In 1972 a published value of `π(10^13)` later turned out 941 too small; that is why we check twice.
+> **In plain words:** We trusted no number until it matched another source. In 1972 a published value of π(10¹³) later turned out 941 too small; that is why we check twice.
 
 ## 6. Comparison with the prime number theorem
 
@@ -128,12 +128,12 @@ With Selberg's formula we computed `(Σ ln²p + Σ_pq≤x ln p ln q − 2x ln x)
 
 - The rule cannot drop the test: each bigger wheel saves less than the last (26.7% to 22.9% to 20.8%).
 - It does not predict the next prime; it only narrows the candidates.
-- Counting without listing needs memory that grows with `√x`, so the browser stops at `10^14`. Values from `10^15` to `10^20` are quoted from published work.
+- Counting without listing needs memory that grows with `√x`, so the browser stops at 10¹⁴. Values from 10¹⁵ to 10²⁰ are quoted from published work.
 - Testing conjectures up to one million does not prove them.
 
 ## 8. Conclusion
 
-From a picture of a spiral we reached a rule that gives every prime exactly while testing about a quarter of the numbers, the column law `red = φ(m)`, and the prime counts up to `10^14`. All of it is known, but the path is good for teaching: every step can be seen, tried and checked.
+From a picture of a spiral we reached a rule that gives every prime exactly while testing about a quarter of the numbers, the column law `red = φ(m)`, and the prime counts up to 10¹⁴. All of it is known, but the path is good for teaching: every step can be seen, tried and checked.
 
 ## References
 
