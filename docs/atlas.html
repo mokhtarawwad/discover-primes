@@ -39,7 +39,7 @@ details.why bdi.m{white-space:normal}ol.refs{direction:ltr;text-align:left;font-
 <body>
 <header><button id="lang" aria-label="Switch language">العربية</button><b><span class="a">أطلس الأعداد الأولية</span><span class="e">Prime atlas</span></b><span class="sp"></span><a href="index.html"><span class="a">← المقال</span><span class="e">← The article</span></a></header>
 <main>
-<h1><span class="a">كيف يرى العلماء الأعداد الأولية؟ خمس صور</span><span class="e">How do mathematicians see the primes? Five pictures</span></h1>
+<h1><span class="a">كيف يرى العلماء الأعداد الأولية؟ خمس صور… وصوت</span><span class="e">How do mathematicians see the primes? Five pictures… and a sound</span></h1>
 <p class="a">كل صورة هنا استخدمها علماء لرؤية شيء لا تُظهره قائمة الأرقام: كيف يُبنى كل عدد، وأين تتجمع الأوليات، وكم تبعد عن بعضها، ومن أين تأتي. في كل صورة: ماذا لاحظ العلماء، ثم جرّب بنفسك، ثم «لماذا؟» خطوة بخطوة بأرقام حية.</p>
 <p class="e">Each picture here is one mathematicians use to see something a list of numbers hides: how every number is built, where primes gather, how far apart they are, and where they come from. For each: what mathematicians noticed, then try it yourself, then "why?" step by step with live numbers.</p>
 <div class="tabs" id="tabs" role="tablist"></div>
@@ -54,7 +54,7 @@ details.why bdi.m{white-space:normal}ol.refs{direction:ltr;text-align:left;font-
 <li>Riemann, B. (1859). Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse; von Mangoldt, H. (1895), the explicit formula for ψ(x).</li>
 <li>Stopple, J. Riemann's explicit formula (animation). <a href="https://web.math.ucsb.edu/~stopple/explicit">↗</a></li>
 <li>Watkins, M. The prime counting function from the first 100 zeta zeros (animation). <a href="https://empslocal.ex.ac.uk/people/staff/mrwatkin/zeta/pianim.htm">↗</a></li>
-<li>Zeta zeros computed with mpmath (Johansson, F., mpmath library).</li>
+<li>du Sautoy, M. (2003). The Music of the Primes. HarperCollins.</li><li>Zeta zeros computed with mpmath (Johansson, F., mpmath library).</li>
 </ol>
 <p style="color:var(--soft);font-size:14px"><span class="a">صُنع بمساعدة Claude من Anthropic.</span><span class="e">Made with the help of Claude by Anthropic.</span></p>
 </main>
@@ -80,7 +80,7 @@ function addZoom(){const c=document.getElementById('cv');if(!c||c.dataset.z)retu
 let running=false,onStop=null;const stop=()=>{cancelAnimationFrame(raf);clearInterval(timer);running=false;onStop&&onStop()};const stopSpin=()=>{cancelAnimationFrame(spinRaf);spinOn=false};
 const toggle=(id,label,start)=>{const b=$(id),lab=()=>{b.innerHTML=running?`⏸ ${t('إيقاف مؤقت','Pause')}`:`▶ ${label}`};onStop=lab;b.onclick=()=>{if(running)stop();else{running=true;start();lab()}};lab()};
 const why=(a,e)=>`<details class="why" open><summary>${t('لماذا؟ خطوة بخطوة','Why? Step by step')}</summary><ol>${(L()?e:a).map(x=>'<li>'+x+'</li>').join('')}</ol></details>`;
-const TABS=[['اللبنات','Building blocks'],['الحلزون القطبي','Polar spirals'],['حلزون أولام','Ulam spiral'],['الفجوات','Gaps'],['موسيقى الأوليات','Music of the primes']];
+const TABS=[['اللبنات','Building blocks'],['الحلزون القطبي','Polar spirals'],['حلزون أولام','Ulam spiral'],['الفجوات','Gaps'],['موسيقى الأوليات','Music of the primes'],['اسمع الأوليات','Hear the primes']];
 
 // ---------- 1 factorization diagrams ----------
 let fN=60;
@@ -186,12 +186,57 @@ function tab4(){$('panel').innerHTML=`<h2>${t('5. موسيقى الأوليات:
     $('wy').innerHTML=why(['الدرج <bdi class="m">ψ(x)</bdi> يقفز بمقدار <bdi class="m">ln p</bdi> عند كل أولي p وكل قوة له (prime powers: 4، 8، 9، …)، وهذا المقدار يسمى دالة فون مانغولت (von Mangoldt function) <bdi class="m">Λ(n)</bdi>. قفزاته هي الأوليات.','الجزء الأساسي خط مستقيم <bdi class="m">x</bdi>: هذا هو قانون الأعداد الأولية.','كل صفر لدالة زيتا <bdi class="m">ρ = ½ + iγ</bdi> (عدد مركّب complex number) يضيف موجة (oscillation) <bdi class="m">−2√x (½ cos(γ ln x) + γ sin(γ ln x)) / (¼ + γ²)</bdi>. الموجة الزرقاء تحت الرسم هي موجة آخر صفر أضفته.','الموجات تلغي بعضها بين الأوليات وتتجمع عند الأوليات، فتصنع القفزات. لهذا يقال: أصفار زيتا «تعرف» كل الأوليات. وفرضية ريمان (Riemann Hypothesis) تقول إن كل الأصفار على «الخط الحرج» ½ (critical line)، فلا تكبر أي موجة أسرع من <bdi class="m">√x</bdi>.'],['The staircase <bdi class="m">ψ(x)</bdi> jumps by <bdi class="m">ln p</bdi> at every prime p and every power of it (4, 8, 9, …). Its jumps are the primes.','The main part is the straight line <bdi class="m">x</bdi>: that is the prime number theorem.','Each zero of the zeta function, <bdi class="m">½ + iγ</bdi>, adds a wave <bdi class="m">−2√x (½ cos(γ ln x) + γ sin(γ ln x)) / (¼ + γ²)</bdi>. The blue strip shows the wave of the last zero you added.','The waves cancel between primes and pile up at primes, building the jumps. That is why people say the zeta zeros "know" every prime. The Riemann hypothesis says every zero lies on the critical line ½, so no wave grows faster than <bdi class="m">√x</bdi>.'])};
   $('zr').oninput=e=>{stop();zN=+e.target.value;draw()};$('xr').oninput=e=>{zX=+e.target.value;draw()};toggle('zp',t('أضف الموجات','Add the waves'),()=>{if(zN>=100)zN=0;timer=setInterval(()=>{zN++;$('zr').value=zN;draw();if(zN>=100)stop()},140)});draw();return draw}
 
-const FN=[tab0,tab1,tab2,tab3,tab4];let cur=null;
+// ---------- 6 prime music ----------
+let mMode=0,mRate=8,mN=2,mZ=8,AC=null,osc=[];const notes=[];
+const actx=()=>{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
+function blip(f,d=.12,type='triangle',v=.25){const c=actx(),o=c.createOscillator(),g=c.createGain(),t0=c.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0005,t0+d);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+d+.02)}
+const stopAudio=()=>{osc.forEach(o=>{try{o.stop()}catch(e){}});osc=[]};
+const SCALE=[261.63,293.66,329.63,349.23,392.00,440.00,493.88];// C major: note = p mod 7
+const DR=[2,3,5,7,11,13,17,19,23],DF={2:110,3:146.8,5:196,7:246.9,11:329.6,13:392,17:493.9,19:587.3,23:659.3};
+function tab5(){$('panel').innerHTML=`<h2>${t('6. موسيقى من الأعداد الأولية (sonification)','6. Music from the primes (sonification)')}</h2>
+<p class="saw">${t('تحويل البيانات إلى صوت (sonification) يجعل الأذن تلتقط أنماطاً قد تفوتها العين. هنا أربع طرق، الأخيرة هي ما يقصده العلماء بعبارة «موسيقى الأوليات» (The Music of the Primes، عنوان كتاب ماركوس دو سوتوي، 2003).','Turning data into sound (sonification) lets the ear catch patterns the eye may miss. Here are four ways; the last is what mathematicians mean by "the music of the primes" (the title of Marcus du Sautoy\'s 2003 book).')}</p>
+<div class="row">${[t('الإيقاع','Rhythm'),t('اللحن','Melody'),t('طبول الغربال','Sieve drums'),t('وتر زيتا','Zeta chord')].map((x,i)=>`<button data-mm="${i}" aria-pressed="${mMode===i}">${i+1}. ${x}</button>`).join('')}</div>
+<div class="row"><button class="go" id="mp"></button>${mMode<3?`<label>${t('السرعة','speed')} <b id="mrv" style="display:inline-block;min-width:4.5em">${mRate}/${t('ث','s')}</b> <input id="mr" type="range" min="2" max="20" value="${mRate}" style="width:180px"></label><button id="m0">⟲ ${t('من البداية','From the start')}</button>`:`<label>${t('عدد الأصفار','zeros')} <b id="mzv">${mZ}</b> <input id="mz" type="range" min="1" max="30" value="${mZ}" style="width:180px"></label>`}<span style="color:var(--soft);font-size:14px">🔊 ${t('شغّل الصوت','turn the sound on')}</span></div>
+<canvas id="cv" style="height:300px"></canvas><p class="cap" id="cap"></p><div id="wy"></div>`;
+  const W5=[
+   [['كل خطوة عدد: 2، 3، 4، … نقرة عالية عند الأولي، وصمت عند المركّب. فتسمع الفجوات (prime gaps) كأطوال سكتات.','في البداية النقرات متقاربة، ثم تتباعد كلما كبرت الأعداد: متوسط السكتة يكبر مثل <bdi class="m">ln n</bdi> (قانون الأعداد الأولية).','بعد 3 لا تسمع نقرتين متتاليتين أبداً، لأن أحد كل عددين متتاليين زوجي. وأقرب نقرتين بينهما سكتة واحدة: هذه هي التوائم (twin primes).'],
+    ['Each step is a number: 2, 3, 4, … A high click on a prime, silence on a composite, so the gaps (prime gaps) become rests.','At first the clicks are close; they spread out as numbers grow: the average rest grows like <bdi class="m">ln n</bdi> (the prime number theorem).','After 3 you never hear two clicks in a row, because one of two consecutive numbers is even. The closest clicks have one rest between them: these are the twin primes.']],
+   [['كل أولي p يعزف نغمة حسب باقي قسمته على 7 (p mod 7): 1 = ري، 2 = مي، … في سلم دو الكبير (C major).','الباقي 0 لا يظهر إلا مرة واحدة (العدد 7 نفسه)، لأن مضاعفات 7 ليست أولية: النغمة «دو» تختفي.','الست نغمات الباقية تتكرر بنسب متساوية تقريباً على المدى الطويل: هذه مبرهنة ديريشليه (Dirichlet\'s theorem) مسموعة. انظر العدّاد تحت الرسم.'],
+    ['Each prime p plays a note given by its remainder mod 7: 1 = D, 2 = E, … in the C major scale.','Remainder 0 appears only once (7 itself), because multiples of 7 are not prime: the note C disappears.','The six other notes come up about equally often in the long run: Dirichlet\'s theorem, heard. Watch the counters under the picture.']],
+   [['لكل أولي صغير p طبلة تدق كل p خطوة: طبلة 2 كل خطوتين، وطبلة 3 كل 3 خطوات، وهكذا. هذا هو غربال إراتوستينس (sieve of Eratosthenes) كإيقاع متعدد (polyrhythm).','العدد المركّب تدق عنده طبلة واحدة على الأقل من طبول عوامله.','العدد الأولي (بعد 23) لا تدق عنده أي طبلة، فتسمع نغمة جديدة عالية: «الصمت» بين الطبول هو مكان الأوليات. وكل الطبول معاً تعود للتوافق كل <bdi class="m">2 × 3 × 5 × … × 23 = 223,092,870</bdi> خطوة.'],
+    ['Each small prime p has a drum that beats every p steps: drum 2 every 2 steps, drum 3 every 3 steps, and so on. This is the sieve of Eratosthenes as a polyrhythm.','A composite number gets at least one beat, from the drums of its factors.','A prime (after 23) gets no drum at all, so you hear a new high note: the "silence" between the drums is where the primes are. All the drums line up again only every <bdi class="m">2 × 3 × 5 × … × 23 = 223,092,870</bdi> steps.']],
+   [['أصفار دالة زيتا (zeta zeros) <bdi class="m">½ + iγ</bdi> لها «ترددات» γ: 14.13، 21.02، 25.01، …','نعزف كل صفر كنغمة ترددها <bdi class="m">15 × γ</bdi> هرتز (Hz)، وارتفاع صوتها <bdi class="m">1 / |ρ|</bdi> كما في الصيغة الصريحة (explicit formula).','الموجة المرسومة هي مجموع هذه النغمات. نفس الموجات، إذا رسمناها مقابل <bdi class="m">ln x</bdi>، تبني درج الأوليات في الصورة 5: لهذا يقال إن الأوليات «لحن» تعزفه أصفار زيتا. وفرضية ريمان تقول إن كل النغمات لها نفس «الارتفاع الأساسي» ½.'],
+    ['The zeros of the zeta function, <bdi class="m">½ + iγ</bdi>, have "frequencies" γ: 14.13, 21.02, 25.01, …','We play each zero as a tone of <bdi class="m">15 × γ</bdi> hertz (Hz), with loudness <bdi class="m">1 / |ρ|</bdi> as in the explicit formula.','The drawn wave is the sum of these tones. The same waves, plotted against <bdi class="m">ln x</bdi>, build the prime staircase in picture 5: that is why the primes are called a melody played by the zeta zeros. The Riemann hypothesis says every tone has the same "base level" ½.']]];
+  const cnt7=new Array(7).fill(0);let hist=[];
+  const isPn=n=>n<=MAX?S[n]===1:false;
+  const step=()=>{const n=mN++;let on=isPn(n);hist.push(n);if(hist.length>40)hist.shift();
+    if(mMode===0){on?blip(880,.09,'triangle',.3):blip(180,.03,'sine',.04)}
+    if(mMode===1&&on){cnt7[n%7]++;blip(SCALE[n%7],.25,'triangle',.28)}
+    if(mMode===2){let hit=false;for(const p of DR)if(n%p===0&&n!==p){hit=true;blip(DF[p],.07,'square',.05)}if(!hit&&n>1)blip(n<=23?DF[n]*2:1046.5,.18,'triangle',.25)}
+    draw()};
+  const draw=()=>{const[g,w,h]=sized($('cv'));g.fillStyle='#0b2d31';g.fillRect(0,0,w,h);g.font='11px system-ui';g.textAlign='center';
+    if(mMode<2){const cw=(w-20)/40;hist.forEach((n,i)=>{const pr=isPn(n),x=10+i*cw,last=i===hist.length-1;g.fillStyle=pr?(mMode===1?`hsl(${n%7/7*360},80%,62%)`:'#ffc94a'):'#ffffff14';const bh=pr?h*.55:h*.12;g.fillRect(x+1,h/2-bh/2,cw-2,bh);if(last){g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(x,h/2-bh/2-4,cw,bh+8)}g.fillStyle='#ffffffaa';if(pr||last)g.fillText(n,x+cw/2,h/2+bh/2+14)});
+      if(mMode===1){const nm=t(['دو','ري','مي','فا','صول','لا','سي'].join(','),'C,D,E,F,G,A,B').split(','),tot=cnt7.reduce((a,b)=>a+b,0)||1;for(let r=0;r<7;r++){const x=10+r*(w-20)/7;g.fillStyle=`hsl(${r/7*360},80%,62%)`;g.fillRect(x+4,h-30,((w-20)/7-8)*cnt7[r]/Math.max(...cnt7,1),10);g.fillStyle='#fff';g.textAlign='left';g.fillText(`${r}: ${nm[r]} ${cnt7[r]} (${(cnt7[r]/tot*100).toFixed(0)}%)`,x+4,h-36)}}}
+    if(mMode===2){const cols=40,cw=(w-60)/cols,rh=(h-30)/(DR.length+1),start=Math.max(1,mN-cols);g.textAlign='right';DR.forEach((p,j)=>{g.fillStyle='#ffffffaa';g.fillText(p,44,18+j*rh+rh/2)});g.fillText(t('أولي','prime'),44,18+DR.length*rh+rh/2);
+      for(let k=0;k<cols;k++){const n=start+k;if(n>=mN)break;const x=54+k*cw;let hit=false;DR.forEach((p,j)=>{if(n%p===0&&n!==p){hit=true;g.fillStyle=`hsl(${j*40},70%,60%)`;g.beginPath();g.arc(x+cw/2,18+j*rh+rh/2,Math.min(cw,rh)*.3,0,7);g.fill()}});if(!hit&&n>1){g.fillStyle='#ffc94a';g.fillRect(x+2,18+DR.length*rh+4,cw-4,rh-8)}if(n===mN-1){g.strokeStyle='#fff';g.strokeRect(x,10,cw,h-16)}}}
+    if(mMode===3){const ws=G.slice(0,mZ).map(y=>[y,1/Math.hypot(.5,y)]),sm=ws.reduce((a,b)=>a+b[1],0);g.strokeStyle='#7fd4ff';g.lineWidth=1.5;g.beginPath();for(let i=0;i<=800;i++){const tt=i/800*.25;let v=0;for(const[y,a]of ws)v+=a*Math.cos(2*Math.PI*15*y*tt);const x=10+i/800*(w-20),yy=h/2-v/sm*(h*.4);i?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke();
+      g.fillStyle='#ffffffaa';g.textAlign='left';g.fillText(ws.slice(0,8).map(([y])=>(15*y).toFixed(0)+' Hz').join(' · ')+(mZ>8?' …':''),12,16)}
+    const n=mN-1;$('cap').innerHTML=mMode===3?t(`${mZ} نغمة من أول ${mZ} صفر لدالة زيتا، أدناها <bdi class="m">15 × ${G[0].toFixed(2)} ≈ ${(15*G[0]).toFixed(0)}</bdi> هرتز.`,`${mZ} tones from the first ${mZ} zeta zeros; the lowest is <bdi class="m">15 × ${G[0].toFixed(2)} ≈ ${(15*G[0]).toFixed(0)}</bdi> Hz.`):n<2?t('اضغط تشغيل.','Press play.'):t(`العدد ${F(n)}: ${isPn(n)?'<b>أولي</b>'+(mMode===1?`، باقيه على 7 = ${n%7}`:''):'مركّب = '+fac(n).join(' × ')}.`,`Number ${F(n)}: ${isPn(n)?'<b>prime</b>'+(mMode===1?`, remainder mod 7 = ${n%7}`:''):'composite = '+fac(n).join(' × ')}.`);
+    $('wy').innerHTML=why(W5[mMode][0],W5[mMode][1])};
+  const chord=()=>{stopAudio();const c=actx(),m=c.createGain();m.gain.value=.25;m.connect(c.destination);const ws=G.slice(0,mZ),sm=ws.reduce((a,y)=>a+1/Math.hypot(.5,y),0);for(const y of ws){const o=c.createOscillator(),gg=c.createGain();o.frequency.value=15*y;gg.gain.value=(1/Math.hypot(.5,y))/sm;o.connect(gg).connect(m);o.start();osc.push(o)}};
+  toggle('mp',t('شغّل','Play'),()=>{actx();if(mMode===3){chord();return}timer=setInterval(step,1000/mRate)});
+  const prevStop=onStop;onStop=()=>{stopAudio();prevStop&&prevStop()};
+  document.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{stop();mMode=+b.dataset.mm;mN=2;tab5()});
+  if($('mr')){$('mr').oninput=e=>{mRate=+e.target.value;$('mrv').textContent=mRate+'/'+t('ث','s');if(running){clearInterval(timer);timer=setInterval(step,1000/mRate)}};$('m0').onclick=()=>{mN=2;hist=[];cnt7.fill(0);draw()}}
+  if($('mz'))$('mz').oninput=e=>{mZ=+e.target.value;$('mzv').textContent=mZ;if(running)chord();draw()};
+  draw();return draw}
+
+const FN=[tab0,tab1,tab2,tab3,tab4,tab5];let cur=null;
 function render(){onStop=null;stopSpin();Z=1;PX=PY=0;$('tabs').innerHTML=TABS.map((x,i)=>`<button data-t="${i}" role="tab" aria-pressed="${i===TAB}">${i+1}. ${t(x[0],x[1])}</button>`).join('');document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{stop();TAB=+b.dataset.t;history.replaceState(null,'','#'+TAB);render()});cur=FN[TAB]();addZoom()}
 addEventListener('resize',()=>cur&&cur());
 function setLang(en){const h=document.documentElement;h.classList.toggle('en',en);h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';document.title=en?'Prime atlas: how mathematicians see the primes':'أطلس الأعداد الأولية: كيف يرى العلماء الأوليات';render()}
 $('lang').onclick=()=>{stop();setLang(!L())};
-const h=+location.hash.slice(1);if(h>=0&&h<5)TAB=h;
+const h=+location.hash.slice(1);if(h>=0&&h<6)TAB=h;
 setLang(new URLSearchParams(location.search).get('lang')!=='ar');
 window.__atlas={go:i=>{TAB=i;render()}};
 }
