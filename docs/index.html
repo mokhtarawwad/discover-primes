@@ -512,7 +512,7 @@ let PT=0,anim=0,prog=1,raf=0,gk=12;
 const cv=$('ptCv'),COL={ink:'#14262a',teal:'#0d474d',red:'#e02745',gold:'#d99a00',grid:'#14262a22',band:'#ffc94a33'};
 let ptRun=false,ptMs=1600;function lab(){const b=$('ptP');if(b)b.innerHTML=ptRun?`⏸ ${t('إيقاف مؤقت','Pause')}`:`▶ ${PT===0?t('من 10² إلى 10²⁴','10² to 10²⁴'):prog>=1?t('شغّل مرة أخرى','Play again'):t('متابعة','Resume')}`}
 function pause(){cancelAnimationFrame(raf);clearInterval(anim);ptRun=false;lab()}
-function play(ms,resume){cancelAnimationFrame(raf);ptMs=ms;const from=resume&&prog<1?prog:0,t0=performance.now()-from*ms;ptRun=true;lab();const f=n=>{prog=Math.min(1,(n-t0)/ms);drawPT();if(prog<1)raf=requestAnimationFrame(f);else if(PT!==0){ptRun=false;lab()}};raf=requestAnimationFrame(f)}
+function play(ms,resume){cancelAnimationFrame(raf);ptMs=ms;const from=resume&&prog<1?prog:0,t0=performance.now()-from*ms;ptRun=true;lab();const f=n=>{prog=Math.max(0,Math.min(1,(n-t0)/ms));drawPT();if(prog<1)raf=requestAnimationFrame(f);else if(PT!==0){ptRun=false;lab()}};raf=requestAnimationFrame(f)}
 function axes(g,w,h,x0,x1,y0,y1,xl,yl,fmtx,fmty){const L=46,R=10,T=12,B=30,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(h-T-B);
   g.strokeStyle=COL.grid;g.fillStyle=COL.ink;g.font='11px system-ui,sans-serif';g.lineWidth=1;g.textAlign='center';
   for(const v of xl){g.beginPath();g.moveTo(X(v),T);g.lineTo(X(v),h-B);g.stroke();g.fillText(fmtx(v),X(v),h-B+14)}
