@@ -14,6 +14,8 @@ This is an educational article. It presents nothing new to mathematics: everythi
 
 > 📄 **Scientific report:** the same work written as a paper (abstract, method, results, verification, limitations), with a plain-language note under each section: [REPORT.md](REPORT.md) · [interactive version](https://mokhtarawwad.github.io/discover-primes/paper.html)
 
+> 🔭 **Prime atlas:** the five pictures mathematicians use to see primes (factorization diagrams, polar spirals, the Ulam spiral, gaps, and Riemann's waves), each interactive with a step-by-step "why": [atlas.html](https://mokhtarawwad.github.io/discover-primes/atlas.html)
+
 ## What this article explains, proves and gives you
 
 | | |
