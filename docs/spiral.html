@@ -131,6 +131,8 @@ footer{background:var(--deep);padding-top:10px;flex:none}
 #tabs{display:flex;border-radius:8px;overflow:hidden;background:var(--deep)}#tabs button{min-height:34px;padding:0 13px;font-size:13px;white-space:nowrap;border-radius:0}#tabs [aria-pressed=true]{background:var(--hot);color:#2a2000;font-weight:600}
 header{justify-content:space-between}header #twB{min-height:34px;padding:0 12px;font-size:13px;border-radius:8px;background:var(--deep);flex:none;margin-inline-start:auto}header #twB[aria-pressed=true]{background:#e02745;color:#fff;font-weight:600}
 header #more{min-height:34px;padding:0 12px;font-size:13px;border-radius:8px;background:var(--deep);flex:none}header #more[aria-expanded=true]{background:var(--ink);color:#0d2f33}
+#tabs button{flex:none}
+@media(max-width:620px){header{flex-wrap:wrap;row-gap:6px}#tabs{order:9;flex:1 1 100%;overflow-x:auto;scrollbar-width:none}#tabs button{flex:1 0 auto}}
 @media(max-width:400px){#tabs button{padding:0 9px}}
 #set>div{flex:1 1 300px}.top1{display:flex;gap:8px}.top1 #modes{flex:1;max-width:none;background:var(--bg)!important}.top1 form{background:var(--bg)}.top1 form{border-radius:8px;flex:none}.top1 #q{width:70px;height:30px;padding:0 8px;font-size:13px}#set .line{padding:0}#set .row{padding:0}
 main .forms #form{display:none}
